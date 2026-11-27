@@ -52,7 +52,7 @@ Explanations
 Assert.assertFalse(button.isDisabled());
 ```
 We can assert whether the control is disabled. The different BELLATRIX Android component classes contain lots of these properties which are a representation of the most important app component attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. This is so because most unit testing frameworks are created for much simpler and shorter unit tests. In next chapter, there is information how BELLATRIX solves the problems with the introduction of **validate** methods. If the bellow assertion fails the following message is displayed:
-```
+```text
 Expected :false
 Actual   :true
 ```
@@ -61,7 +61,7 @@ You can guess what happened, but you do not have information which element faile
 Assert.assertTrue(checkBox.isChecked());
 ```
 Asserts that the checkbox is checked. On fail the following message is displayed:
-```
+```text
 Expected :true
 Actual   :false
 ```

@@ -71,7 +71,7 @@ button.above(checkBox).equal(105).validate();
 ```
 Assert with the exact distance between them.
 All layout assertion methods throw AssertionError if the check is not successful with beautified troubleshooting message:
-```
+```text
 Button (id containing button) should be above of CheckBox (id containing check1) = 105 px
 ```
 ```java

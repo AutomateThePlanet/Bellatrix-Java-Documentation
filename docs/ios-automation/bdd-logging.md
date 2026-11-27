@@ -44,7 +44,7 @@ There cases when you need to show your colleagues or managers what tests do you 
 
 After the test is executed the following log is created:
 
-```
+```text
 Start Test
 Start Test
 Class = BDDLoggingTests Name = CommonAssertionsIOSControls

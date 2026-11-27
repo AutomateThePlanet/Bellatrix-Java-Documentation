@@ -13,6 +13,11 @@ BELLATRIX Test Automation Framework
 
 BELLATRIX is web, desktop, mobile and API test automation framework. It is cross-platform, easily customizable and extensible, increasing tests’ reliability.
 
+<div class="docs-callout">
+<p><span class="docs-callout-label">New</span><strong>BELLATRIX Agent:</strong> ask your AI coding agent (Claude Code, GitHub Copilot, Cursor and others) to write and run BELLATRIX tests for you. Start with <a href="/use-with-ai-agents/">Use with AI Agents</a> or read the <a href="https://bellatrix.solutions/agent/">AI Agent documentation</a>. What is new in each release: <a href="https://bellatrix.solutions/roadmap/">release notes</a>.</p>
+</div>
+
+
 In order to deliver seamless user experience, we keep the same structure in the documentation and our Ready-To-Go projects.
 This documentation will walk you through the process [**installation**](https://docs.java.bellatrix.solutions/general-information/
 )

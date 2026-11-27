@@ -37,7 +37,7 @@ Running Tests through CLI
 2. Open the CMD there.
 3. Execute the following command:
 
-```
+```bash
 mvn clean test
 ```
 For applying filters and other more advanced configuration check the official documentation [**official documentation**](https://junit.org/junit5/docs/current/user-guide/#running-tests-console-launcher)

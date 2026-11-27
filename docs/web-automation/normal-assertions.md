@@ -51,7 +51,7 @@ Explanations
 Assert.assertEquals(couponCodeTextField.getPlaceholder(), "Coupon code");
 ```
 We can assert the default text in the coupon text fiend through the BELLATRIX component **getPlaceholder** method. The different BELLATRIX web component classes contain lots of these methods which are a representation of the most important HTML element attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. This is so because most unit testing frameworks are created for much simpler and shorter unit tests. In next chapter, there is information how BELLATRIX solves the problems with the introduction of **validate** methods. If the bellow assertion fails the following message is displayed:
-```
+```text
 Expected :Discount code
 Actual   :Coupon code
 ```
@@ -60,7 +60,7 @@ You can guess what happened, but you do not have information which element faile
 Assert.assertTrue(applyCouponButton.isVisible());
 ```
 Here we assert that the apply coupon button is visible on the page. On fail the following message is displayed:
-```
+```text
 Expected :true
 Actual   :false
 ```
