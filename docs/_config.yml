@@ -13,12 +13,14 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: Bellatrix Docs
+title: BELLATRIX Java Docs
+# badge on every page heading (shared layout, see _layouts/default.html)
+docs_label: "Java docs"
 email: aangelov@bellatrix.solutions
 description: >- # this means to ignore newlines until "baseurl:"
   Here you can find rich documentation about the different features and configurations of Bellatrix Test Framework.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "http://docs.java.bellatrix.solutions" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://docs.java.bellatrix.solutions" # the base hostname & protocol for your site, e.g. http://example.com
 #twitter_username: jekyllrb
 #github_username:  jekyll
 permalink: /:title
