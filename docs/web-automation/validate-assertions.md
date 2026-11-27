@@ -47,12 +47,12 @@ Explanations
 couponCodeTextField.validatePlaceholderIs("Coupon code");
 ```
 We can assert the default text in the coupon text field through the BELLATRIX element getPlaceholder method. The different BELLATRIX web elements classes contain lots of these properties which are a representation of the most important HTML element attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. This is so because most unit testing frameworks are created for much simpler and shorter unit tests. There is information in next chapter how BELLATRIX solves If the commented assertion fails the following message is displayed:
-```
+```text
 Expected :Discount code
 Actual   :Coupon code
 ```
 You can guess what happened, but you do not have information which element failed and on which page. If we use the **validate** methods, BELLATRIX waits some time for the condition to pass. After this period if it is not successful, a beautified meaningful exception message is displayed:
-```
+```text
 The component's placeholder should be 'Discount code' but was 'Coupon code'. The test failed on URL: http://demos.bellatrix.solutions/cart/
 ```
 
@@ -63,13 +63,13 @@ Button applyCouponButton = App.ElementCreateService.CreateByValueContaining<Butt
 applyCouponButton.validateIsVisible();
 ```
 Assert that the apply coupon button exists and is visible on the page. On fail the following message is displayed:
-```
+```text
 Expected :true
 Actual   :false
 ```
 Cannot learn much about what happened.
 Now if we use the **validateIsVisible** method and the check does not succeed the following error message is displayed:
-```
+```text
 The control should be visible but wasn't. The test failed on URL: http://demos.bellatrix.solutions/cart/
 ```
 To all exception messages, the current URL is displayed, which improves the troubleshooting.

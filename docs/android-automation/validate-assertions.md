@@ -49,12 +49,12 @@ Explanations
 button.validateNotDisabled();
 ```
 We can assert whether the control is disabled. The different BELLATRIX Android components classes contain lots of these properties which are a representation of the most important app component attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. If the below assertion fails the following message is displayed:
-```
+```text
 Expected :false
 Actual   :true
 ```
 You can guess what happened, but you do not have information which component failed and on which page. If we use the **validate** methods, BELLATRIX waits some time for the condition to pass. After this period if it is not successful, a beautified meaningful exception message is displayed:
-```
+```text
 The Button (id containing button) shouldn't be disabled but was. The test failed on activity: .view.Controls1
 ```
 ```java

@@ -94,7 +94,7 @@ There are cases when you need to show your colleagues or managers what tests do 
 
 After the test is executed the following log is created:
 
-```
+```text
 Start Test
 class = BDDLoggingTests name = purchaseRocketWithLogs
 selecting 'Sort by price: low to high' from Select (name ending with orderby)
@@ -131,7 +131,7 @@ clicking RadioButton (for containing payment_method_cheque)
 ```
 
 You can notice that since we use **validate** assertions not the regular one they also present in the log:
-```
+```text
 validating Span (xpath = //*[@class='order-total']//span) inner text is '95.00€'
 ```
 

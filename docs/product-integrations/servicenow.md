@@ -102,20 +102,20 @@ var serviceNowPage = new ServiceNowPage();
 ```
 Creates a new instance of the ServiceNowPage object, which provides access to ServiceNow-specific functionality and page elements
 
-```javalines
+```java
 serviceNowPage.loginSection().login();
 ```
 Performs the initial login to ServiceNow using the configured credentials. This establishes the authenticated session required for impersonation operations
         
-```javalines
+```java
 serviceNowPage.impersonateUser("User Impersonate");
- ```
+```
 Initiates the impersonation process for the specified user. This method:
    - Navigates to the user impersonation interface in ServiceNow
    - Searches for the target user "User Impersonate"
    - Activates the impersonation session
 
-```javalines
+```java
 serviceNowPage.assertUserImpersonate("User Impersonate");
 ```
 Validates that the impersonation was successful by:
@@ -927,32 +927,32 @@ Before proceeding with Bellatrix ServiceNow module, verify that the following pr
 ##### Modify the following in `serviceNowProjectSettings`:
 
 - **Instance:**
-    ```jsonlines
+    ```json
   {
     "instance": "instance"
   }
     ```
 
 - **Platform Release:**
-    ```jsonlines
+    ```json
     "platformRelease": "release"
     ```
 
 - **Polaris Enabled Flag:**
-    ```jsonlines
+    ```json
     "isPolarisEnabled": "true"
     ```
 
 - **Credentials Options:**
 
   **Option 4.1: Hardcoded Credentials**
-    ```jjsonlines
+    ```json
     "userName": "user",
     "password": "pass"
     ```
 
   **Option 4.2: Use Environment Variables**
-    ```jsonlines
+    ```json
     "userName": "{env_servicenow-username-instance}",
     "password": "{env_servicenow-password-instance}"
     ```

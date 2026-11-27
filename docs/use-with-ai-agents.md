@@ -21,7 +21,7 @@ The full guide is at [bellatrix.solutions/agent](https://bellatrix.solutions/age
 Install the CLI
 ---------------
 Once per machine. The CLI is a .NET tool, so you need the .NET SDK 8 or later even for Java projects. It is the [Bellatrix.Cli](https://www.nuget.org/packages/Bellatrix.Cli) package on NuGet:
-```
+```bash
 dotnet tool install -g Bellatrix.Cli
 bellatrix --version
 ```
@@ -30,7 +30,7 @@ The last command prints the version, for example `{"version":"3.2.0"}`. Details,
 Set Up Your Agent
 -----------------
 In the root of your test repository, run:
-```
+```bash
 bellatrix init --agent claude --language java --domains desktop,web,mobile
 ```
 Replace `claude` with your agent and keep only the app types you test. `init` writes the BELLATRIX skills and helper agents into your repository, in your agent's own layout. Supported agents and app types: [Support matrix](https://bellatrix.solutions/agent/support-matrix/). All options: [Set up your agent](https://bellatrix.solutions/agent/init/).
@@ -38,12 +38,12 @@ Replace `claude` with your agent and keep only the app types you test. `init` wr
 Set Up the Maven Project
 ------------------------
 The skills target BELLATRIX-Java (Java 19). It is not on Maven Central yet, so install it from source once:
-```
+```bash
 cd BELLATRIX-Java
 mvn -B -q install -DskipTests -pl bellatrix.web,bellatrix.desktop,bellatrix.android,bellatrix.ios -am
 ```
 Then depend on the module for your app type:
-```
+```xml
 <dependency>
     <groupId>solutions.bellatrix</groupId>
     <artifactId>bellatrix.web</artifactId> <!-- or bellatrix.desktop / bellatrix.android / bellatrix.ios -->
@@ -55,9 +55,15 @@ Then depend on the module for your app type:
 Ask Your Agent
 --------------
 Then ask your agent, for example:
-- *Write a BELLATRIX test for TC-1006 Convert 1 meter to feet in the Windows Calculator.*
-- *Automate TC-1006.*
-- *Run TC-1006 in Calculator first and show me the locators you found.*
+```prompt
+Write a BELLATRIX test for TC-1006 Convert 1 meter to feet in the Windows Calculator.
+```
+```prompt
+Automate TC-1006.
+```
+```prompt
+Run TC-1006 in Calculator first and show me the locators you found.
+```
 
 See [Automate a test case](https://bellatrix.solutions/agent/automate-test-case/) for how to write the test case and what the agent does with it.
 
