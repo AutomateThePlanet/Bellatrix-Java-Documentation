@@ -1,4 +1,6 @@
 ---
+seo_title: "BELLATRIX Java Docs: Test Automation Framework"
+seo_description: "Official BELLATRIX Java documentation: build maintainable web, Android, iOS, desktop and API regression tests with Selenium and Appium."
 # same content as /overview/ (the page the navigation links): canonical and og:url point there (_includes/head-seo.html)
 canonical_url: /overview/
 layout: default

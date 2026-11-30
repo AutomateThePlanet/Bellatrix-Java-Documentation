@@ -19,6 +19,8 @@ docs_label: "Java docs"
 # structured data and social cards (_includes/head-seo.html)
 code_repository: "https://github.com/AutomateThePlanet/BELLATRIX-Java"
 programming_language: "Java"
+seo_site: java
+seo_language: "Java"
 social_image: "/images/bellatrix_illustration_white.png"
 email: aangelov@bellatrix.solutions
 description: >- # this means to ignore newlines until "baseurl:"
