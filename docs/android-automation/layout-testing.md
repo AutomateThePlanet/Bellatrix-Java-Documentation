@@ -53,9 +53,9 @@ public void testPageLayout() {
 
     button.inside(mainElement).validate();
 
-    button.height().lessThan(100);
-    button.width().greaterThan(50);
-    button.width().lessThan(80);
+    button.height().lessThan(100).validate();
+    button.width().greaterThan(50).validate();
+    button.width().lessThan(80).validate();
 }
 ```
 
@@ -100,15 +100,16 @@ secondCheckBox.alignedVerticallyCentered(checkBox).validate();
 secondCheckBox.alignedVerticallyRight(checkBox).validate();
 ```
 Assert that the components are aligned vertically only from the left side.
-```csharp
-button.AssertInsideOf(mainElement);
+```java
+button.inside(mainElement).validate();
 ```
 You can check that some component is inside in another. Assert that the button is present in the main view component.
-```csharp
-button.AssertHeightLessThan(100);
-button.AssertWidthBetween(50, 80);
+```java
+button.height().lessThan(100).validate();
+button.width().greaterThan(50).validate();
+button.width().lessThan(80).validate();
 ```
-Verify the height and width of components.
+Verify the height and width of components. To check that a size is within a range, combine **greaterThan** and **lessThan**.
 
 BDD Logging
 -----------
@@ -126,6 +127,9 @@ All Available Layout Validation Methods
 - bottomInside
 - rightInside
 - leftInside
+- inside
+- height
+- width
 
 ### Comparison Methods ###
 - equal
@@ -140,9 +144,9 @@ All Available Layout Validation Methods
 - alignedHorizontallyCentered
 - alignedHorizontallyBottom
 - alignedVerticallyAll
-- alignedVerticallyTop
+- alignedVerticallyLeft
 - alignedVerticallyCentered
-- alignedVerticallyBottom
+- alignedVerticallyRight
 
 ### Build Validation ###
 - validate
