@@ -192,7 +192,7 @@ You can use the App Create method to get an instance of it.
 mainPage.goTo();
 ```
 Opens the page's Android activity screen.
-```csharp
+```java
 mainPage.transferItem("Item2", "bellatrix", "topsecret");
 ```
 After you have the instance, you can directly start using the action methods of the page. As you can see the test became much shorter and more readable. The additional code pays off in future when changes are made to the page, or you need to reuse some of the methods.

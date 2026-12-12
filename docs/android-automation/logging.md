@@ -25,7 +25,7 @@ public class LoggingTests extends AndroidTest {
 
 Explanations
 ------------
-```csharp
+```java
 Log.info("$$$ Before clicking the button $$$");
 ```
 Sometimes is useful to add information to the generated test log. To do it you can use the BELLATRIX built-in logger through the **Log** class's static methods.

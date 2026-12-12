@@ -105,7 +105,7 @@ sortDropDown.above(protonRocketAnchor).lessThan(50).validate();
 sortDropDown.above(protonRocketAnchor).lessThanOrEqual(43).validate();
 ```
 For each available method the validation bulder also has comparisons such as >, >=, <, <=.
-```csharp
+```java
 saturnVAnchor.right(sortDropDown).validate();
 sortDropDown.left(saturnVAnchor).validate();
 ```
@@ -141,7 +141,7 @@ saturnVRating.width().greaterThan(50).validate();
 saturnVRating.width().lessThan(70).validate();
 ```
 Verify the height and width of elements.
-```csharp
+```java
 saturnVRating.inside(SpecialComponents.getViewport());
 saturnVRating.inside(SpecialComponents.getScreen());
 ```

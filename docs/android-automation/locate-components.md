@@ -109,12 +109,12 @@ app().create().byName(Button.class, "name");
 ```
 Searches the component by its name.
 ### byAndroidUIAutomator ###
-```csharp
+```java
 app().create().byAndroidUIAutomator(Button.class, "ui-automator-expression");
 ```
 Searches the component by Android UIAutomator expression.
 ### byXPath ###
-```csharp
+```java
 app().create().byXPath(Button.class, "//*[@title='Add to cart']");
 ```
 Searches the component by XPath locator.

@@ -52,15 +52,15 @@ Backgrounds the app for the specified number of seconds.
 app().appService().resetApp();
 ```
 Resets the app.
-```csharp
+```java
 Assert.assertTrue(app().appService().isAppInstalled("com.example.android.apis"));
 ```
 Checks whether the app with the specified app package is installed.
-```csharp
+```java
 app().appService().installApp(appPath);
 ```
 Installs the APK file on the device.
-```csharp
+```java
 app().appService().removeApp("com.example.android.apis");
 ```
 Uninstalls the app with the specified app package.

@@ -195,7 +195,7 @@ public class Asserts extends PageAsserts<Map> {
 
 Page Object Example Explanations
 --------------------------------
-```csharp
+```java
 public class CartPage extends WebPage<Map, Asserts>
 ```
 All BELLATRIX page objects are implemented as a package with three different classes which means that you have separate files for different parts of it – actions, elements and assertions. This makes the maintainability and readability of these classes much better. Also, you can easily locate what you need. You can always create BELLATRIX page objects yourself by extending the WebPage class.
@@ -307,7 +307,7 @@ cartPage.asserts().totalPrice("95.00");
 cartPage.map().proceedToCheckout().click();
 ```
 Removing all elements and some implementation details from the test made it much more clear and readable. This is one of the strategies to follow for long-term successful automated testing.
-```csharp
+```java
 var purchaseInfo = new PurchaseInfo();
 purchaseInfo.setFirstName("In");
 purchaseInfo.setLastName("Deepthought");
