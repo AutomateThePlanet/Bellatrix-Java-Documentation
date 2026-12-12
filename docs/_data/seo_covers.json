@@ -228,6 +228,9 @@
   "Covers all available ToBe methods and toExist.",
   "Covers all available ToBe methods."
  ],
+ "/desktop-automation/common-controls/": [
+  "Covers List of all desktop components."
+ ],
  "/desktop-automation/page-objects/": [
   "Covers non-page-object test example, how to create BELLATRIX page object, page object example and page methods file.",
   "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
