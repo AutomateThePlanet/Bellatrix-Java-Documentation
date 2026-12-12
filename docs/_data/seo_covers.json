@@ -61,7 +61,7 @@
   "Covers Playwright."
  ],
  "/web-automation/simple-components/": [
-  "Covers full list of all supported web components."
+  "Covers full List of all supported web components."
  ],
  "/web-automation/complex-components/": [
   "Covers tables, general methods, cells’ related methods and rows’ related methods.",
@@ -133,7 +133,7 @@
   "Covers all available toBe methods."
  ],
  "/android-automation/android-components/": [
-  "Covers full list of all supported Android controls."
+  "Covers full List of all supported Android controls."
  ],
  "/android-automation/page-objects/": [
   "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
@@ -181,10 +181,7 @@
   "Covers all available toBe methods."
  ],
  "/ios-automation/common-controls/": [
-  "Covers full list of all supported iOS controls."
- ],
- "/ios-automation/bdd-logging/": [
-  "Covers configuration."
+  "Covers full List of all supported iOS controls."
  ],
  "/ios-automation/page-objects/": [
   "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
@@ -193,9 +190,9 @@
   "Covers non-page-object test example."
  ],
  "/ios-automation/layout-testing/": [
-  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
-  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
-  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging, all available layout validation methods, position validations and size validations.",
+  "Covers BDD logging, all available layout validation methods and position validations.",
+  "Covers BDD logging and all available layout validation methods.",
   "Covers BDD logging."
  ],
  "/ios-automation/troubleshooting-screenshots-on-fail/": [
@@ -204,14 +201,14 @@
  "/ios-automation/troubleshooting-video-recording/": [
   "Covers configuration."
  ],
- "/ios-automation/logging/": [
-  "Covers configuration."
+ "/ios-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plug-ins."
  ],
  "/ios-automation/folder-and-file-structure/": [
-  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
-  "Covers NuGet dependencies, EditorConfig and StyleCop.",
-  "Covers NuGet dependencies and EditorConfig.",
-  "Covers NuGet dependencies."
+  "Covers Maven dependencies, EditorConfig, test framework settings and base test class.",
+  "Covers Maven dependencies, EditorConfig and test framework settings.",
+  "Covers Maven dependencies and EditorConfig.",
+  "Covers Maven dependencies."
  ],
  "/desktop-automation/": [
   "Covers additional create methods, screenshots on fail, video recording on fail and 15+ desktop components.",
@@ -220,30 +217,27 @@
   "Covers additional create methods."
  ],
  "/desktop-automation/locate-elements/": [
-  "Covers available create methods, CreateByTag, CreateById and CreateByXpath.",
-  "Covers available create methods, CreateByTag and CreateById.",
-  "Covers available create methods and CreateByTag.",
+  "Covers available create methods, byTag, byIdContaining and byXPath.",
+  "Covers available create methods, byTag and byIdContaining.",
+  "Covers available create methods and byTag.",
   "Covers available create methods."
  ],
  "/desktop-automation/locate-and-wait-elements/": [
-  "Covers all available ToBe methods, ToExists, ToNotExists and ToBeVisible.",
-  "Covers all available ToBe methods, ToExists and ToNotExists.",
-  "Covers all available ToBe methods and ToExists.",
+  "Covers all available ToBe methods, toExist, toNotExist and toBeVisible.",
+  "Covers all available ToBe methods, toExist and toNotExist.",
+  "Covers all available ToBe methods and toExist.",
   "Covers all available ToBe methods."
  ],
- "/desktop-automation/bdd-logging/": [
-  "Covers configuration."
- ],
  "/desktop-automation/page-objects/": [
-  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and page methods file.",
   "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
   "Covers non-page-object test example and how to create BELLATRIX page object.",
   "Covers non-page-object test example."
  ],
  "/desktop-automation/layout-testing/": [
-  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
-  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
-  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging, all available layout validation methods, validation properties and comparison methods.",
+  "Covers BDD logging, all available layout validation methods and validation properties.",
+  "Covers BDD logging and all available layout validation methods.",
   "Covers BDD logging."
  ],
  "/desktop-automation/troubleshooting-screenshots-on-fail/": [
@@ -253,18 +247,17 @@
   "Covers configuration."
  ],
  "/desktop-automation/static-analysis/": [
-  "Covers BELLATRIX coding standards modules, .editorconfig and StyleCop.",
   "Covers BELLATRIX coding standards modules and .editorconfig.",
   "Covers BELLATRIX coding standards modules."
  ],
- "/desktop-automation/logging/": [
-  "Covers configuration."
+ "/desktop-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plug-ins."
  ],
  "/desktop-automation/folder-and-file-structure/": [
-  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
-  "Covers NuGet dependencies, EditorConfig and StyleCop.",
-  "Covers NuGet dependencies and EditorConfig.",
-  "Covers NuGet dependencies."
+  "Covers Maven dependencies, EditorConfig, test framework settings and base test class.",
+  "Covers Maven dependencies, EditorConfig and test framework settings.",
+  "Covers Maven dependencies and EditorConfig.",
+  "Covers Maven dependencies."
  ],
  "/product-integrations/": [
   "Covers Allure, ReportPortal, AWS services and email testing services.",
