@@ -1,0 +1,321 @@
+{
+ "/overview/": [
+  "Covers BELLATRIX test automation framework."
+ ],
+ "/general-information/": [
+  "Covers simple installation, running tests through CLI, supported code editors and other supported editors.",
+  "Covers simple installation, running tests through CLI and supported code editors.",
+  "Covers simple installation and running tests through CLI.",
+  "Covers simple installation."
+ ],
+ "/general-information/usage/": [
+  "Covers simple installation, release strategy and checking out a specific tag (release version).",
+  "Covers simple installation and release strategy.",
+  "Covers simple installation."
+ ],
+ "/general-information/system-requirements/": [
+  "Covers supported code editors, other supported editors and SDKs and frameworks prerequisites.",
+  "Covers supported code editors and other supported editors.",
+  "Covers supported code editors."
+ ],
+ "/general-information/contributing/": [
+  "Covers contributing to our project, making changes, submitting contributions and code review.",
+  "Covers contributing to our project, making changes and submitting contributions.",
+  "Covers contributing to our project and making changes.",
+  "Covers contributing to our project."
+ ],
+ "/use-with-ai-agents/": [
+  "Covers install the CLI, set up your agent, set up the Maven project and ask your agent.",
+  "Covers install the CLI, set up your agent and set up the Maven project.",
+  "Covers install the CLI and set up your agent.",
+  "Covers install the CLI."
+ ],
+ "/web-automation/": [
+  "Covers wait for components, cookies service, 30+ web components and web extendability.",
+  "Covers wait for components, cookies service and 30+ web components.",
+  "Covers wait for components and cookies service.",
+  "Covers wait for components."
+ ],
+ "/web-automation/control-browser/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/locate-components/": [
+  "Covers available create().by methods, create().byIdEndingWith, create().byTag and create().byId.",
+  "Covers available create().by methods, create().byIdEndingWith and create().byTag.",
+  "Covers available create().by methods and create().byIdEndingWith.",
+  "Covers available create().by methods."
+ ],
+ "/web-automation/locate-and-wait-for-components/": [
+  "Covers all available toBe methods, toExist, toBeVisible and toBeClickable.",
+  "Covers all available toBe methods, toExist and toBeVisible.",
+  "Covers all available toBe methods and toExist.",
+  "Covers all available toBe methods."
+ ],
+ "/web-automation/browser-service/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/dialog-service/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/javascript-service/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/simple-components/": [
+  "Covers full list of all supported web components."
+ ],
+ "/web-automation/complex-components/": [
+  "Covers tables, general methods, cells’ related methods and rows’ related methods.",
+  "Covers tables, general methods and cells’ related methods.",
+  "Covers tables and general methods.",
+  "Covers tables."
+ ],
+ "/web-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and page methods file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/web-automation/layout-testing/": [
+  "Covers BDD logging, all available layout validation methods, validation properties and comparison methods.",
+  "Covers BDD logging, all available layout validation methods and validation properties.",
+  "Covers BDD logging and all available layout validation methods.",
+  "Covers BDD logging."
+ ],
+ "/web-automation/troubleshooting-full-page-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/web-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-grid/": [
+  "Covers configuration and Playwright.",
+  "Covers configuration."
+ ],
+ "/web-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plugins."
+ ],
+ "/web-automation/folder-and-file-structure/": [
+  "Covers test framework settings."
+ ],
+ "/web-automation/playwright/": [
+  "Covers browser management, services, WebTest and WebPage.",
+  "Covers browser management, services and WebTest.",
+  "Covers browser management and services.",
+  "Covers browser management."
+ ],
+ "/web-automation/selenium-vs-playwright/": [
+  "Covers elements and components, HTTP traffic, speed of execution and BrowserContext vs clearing cookies.",
+  "Covers elements and components, HTTP traffic and speed of execution.",
+  "Covers elements and components and HTTP traffic.",
+  "Covers elements and components."
+ ],
+ "/web-automation/shadow-dom/": [
+  "Covers points of concern, BELLATRIX solution and inner logic.",
+  "Covers points of concern and BELLATRIX solution.",
+  "Covers points of concern."
+ ],
+ "/android-automation/": [
+  "Covers additional create methods, screenshots on fail, video recording on fail and 15+ Android components.",
+  "Covers additional create methods, screenshots on fail and video recording on fail.",
+  "Covers additional create methods and screenshots on fail.",
+  "Covers additional create methods."
+ ],
+ "/android-automation/locate-components/": [
+  "Covers available create().by methods, byId, byIdContaining and byDescription.",
+  "Covers available create().by methods, byId and byIdContaining.",
+  "Covers available create().by methods and byId.",
+  "Covers available create().by methods."
+ ],
+ "/android-automation/locate-and-wait-for-components/": [
+  "Covers all available toBe methods, toExist, toBeVisible and toBeClickable.",
+  "Covers all available toBe methods, toExist and toBeVisible.",
+  "Covers all available toBe methods and toExist.",
+  "Covers all available toBe methods."
+ ],
+ "/android-automation/android-components/": [
+  "Covers full list of all supported Android controls."
+ ],
+ "/android-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/android-automation/layout-testing/": [
+  "Covers BDD logging, all available layout validation methods, validation properties and comparison methods.",
+  "Covers BDD logging, all available layout validation methods and validation properties.",
+  "Covers BDD logging and all available layout validation methods.",
+  "Covers BDD logging."
+ ],
+ "/android-automation/troubleshooting-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/android-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/android-automation/execute-tests-grid/": [
+  "Covers configuration."
+ ],
+ "/android-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plugins."
+ ],
+ "/android-automation/folder-and-file-structure/": [
+  "Covers test framework settings."
+ ],
+ "/ios-automation/": [
+  "Covers additional create methods, screenshots on fail, video recording on fail and 15+ iOS components.",
+  "Covers additional create methods, screenshots on fail and video recording on fail.",
+  "Covers additional create methods and screenshots on fail.",
+  "Covers additional create methods."
+ ],
+ "/ios-automation/locate-components/": [
+  "Covers available create.by() methods, byId, byName and byValueContaining.",
+  "Covers available create.by() methods, byId and byName.",
+  "Covers available create.by() methods and byId.",
+  "Covers available create.by() methods."
+ ],
+ "/ios-automation/locate-and-wait-for-components/": [
+  "Covers all available toBe methods, toExist, toBeVisible and toBeClickable.",
+  "Covers all available toBe methods, toExist and toBeVisible.",
+  "Covers all available toBe methods and toExist.",
+  "Covers all available toBe methods."
+ ],
+ "/ios-automation/common-controls/": [
+  "Covers full list of all supported iOS controls."
+ ],
+ "/ios-automation/bdd-logging/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/ios-automation/layout-testing/": [
+  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
+  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
+  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging."
+ ],
+ "/ios-automation/troubleshooting-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/logging/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/folder-and-file-structure/": [
+  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
+  "Covers NuGet dependencies, EditorConfig and StyleCop.",
+  "Covers NuGet dependencies and EditorConfig.",
+  "Covers NuGet dependencies."
+ ],
+ "/desktop-automation/": [
+  "Covers additional create methods, screenshots on fail, video recording on fail and 15+ desktop components.",
+  "Covers additional create methods, screenshots on fail and video recording on fail.",
+  "Covers additional create methods and screenshots on fail.",
+  "Covers additional create methods."
+ ],
+ "/desktop-automation/locate-elements/": [
+  "Covers available create methods, CreateByTag, CreateById and CreateByXpath.",
+  "Covers available create methods, CreateByTag and CreateById.",
+  "Covers available create methods and CreateByTag.",
+  "Covers available create methods."
+ ],
+ "/desktop-automation/locate-and-wait-elements/": [
+  "Covers all available ToBe methods, ToExists, ToNotExists and ToBeVisible.",
+  "Covers all available ToBe methods, ToExists and ToNotExists.",
+  "Covers all available ToBe methods and ToExists.",
+  "Covers all available ToBe methods."
+ ],
+ "/desktop-automation/bdd-logging/": [
+  "Covers configuration."
+ ],
+ "/desktop-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/desktop-automation/layout-testing/": [
+  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
+  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
+  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging."
+ ],
+ "/desktop-automation/troubleshooting-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/desktop-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/desktop-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules, .editorconfig and StyleCop.",
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
+ "/desktop-automation/logging/": [
+  "Covers configuration."
+ ],
+ "/desktop-automation/folder-and-file-structure/": [
+  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
+  "Covers NuGet dependencies, EditorConfig and StyleCop.",
+  "Covers NuGet dependencies and EditorConfig.",
+  "Covers NuGet dependencies."
+ ],
+ "/product-integrations/": [
+  "Covers Allure, ReportPortal, AWS services and email testing services.",
+  "Covers Allure, ReportPortal and AWS services.",
+  "Covers Allure and ReportPortal.",
+  "Covers Allure."
+ ],
+ "/product-integrations/allure-test-results/": [
+  "Covers what Allure is, installation and configuration.",
+  "Covers what Allure is and installation.",
+  "Covers what Allure is."
+ ],
+ "/product-integrations/reportportal-test-results/": [
+  "Covers what ReportPortal is, installation and configuration.",
+  "Covers what ReportPortal is and installation.",
+  "Covers what ReportPortal is."
+ ],
+ "/product-integrations/aws-rekognition/": [
+  "Covers what AWS Rekognition is."
+ ],
+ "/product-integrations/aws-s3/": [
+  "Covers what Amazon S3 is."
+ ],
+ "/product-integrations/aws-secrets-manager/": [
+  "Covers what AWS secrets Manager is."
+ ],
+ "/product-integrations/mailslurp/": [
+  "Covers what Mailslurp is."
+ ],
+ "/product-integrations/testmail/": [
+  "Covers what Testmail is."
+ ],
+ "/product-integrations/jira-zephyr/": [
+  "Covers what Jira Zephyr is and config.",
+  "Covers what Jira Zephyr is."
+ ],
+ "/product-integrations/twilio/": [
+  "Covers what Twilio is and config.",
+  "Covers what Twilio is."
+ ],
+ "/product-integrations/visual-regression-tracker/": [
+  "Covers what Visual Regression Tracker is and config.",
+  "Covers what Visual Regression Tracker is."
+ ],
+ "/product-integrations/healenium/": [
+  "Covers what Healenium is."
+ ],
+ "/product-integrations/servicenow/": [
+  "Covers what ServiceNow is, usage - login to ServiceNow instance, usage - user impersonation in ServiceNow and usage - ServiceNow record form.",
+  "Covers what ServiceNow is, usage - login to ServiceNow instance and usage - user impersonation in ServiceNow.",
+  "Covers what ServiceNow is and usage - login to ServiceNow instance.",
+  "Covers what ServiceNow is."
+ ]
+}
