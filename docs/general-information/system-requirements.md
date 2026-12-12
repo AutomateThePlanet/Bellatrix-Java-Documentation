@@ -18,11 +18,8 @@ Supported Code Editors
 ----------------------
 The recommended code editor for writing BELLATRIX tests is IntelliJ
 
-NOTE: After the support for .NET Framework 5.0 and higher, Microsoft officially not support .NET Core development in older versions of Visual Studio 2015, 2017 and so on.
-
 ### Other Supported Editors: ###
 - Visual Studio Code
-- IntelliJ
 - NetBeans
 - Eclipse
 

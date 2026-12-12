@@ -14,11 +14,11 @@ anchors:
 ---
 Overview
 --------
-Customize and extend our cross-platform .NET framework to perfectly fit your needs. Start on top of hundreds of best practice features and integrations.
+Customize and extend our cross-platform Java framework to perfectly fit your needs. Start on top of hundreds of best practice features and integrations.
 
 Contains the full source code of BELLATRIX Test Automation Framework and Templates for faster usage
 
-BELLATRIX is not a single thing it contains multiple framework libraries, extensions and tools. The tool is built to be cross-platform, however some of the features can be used under Windows since they are written for Visual Studio.
+BELLATRIX is not a single thing it contains multiple framework libraries, extensions and tools. The tool is built to be cross-platform, however the desktop module works only under Windows since it automates Windows applications through WinAppDriver.
 
 Simple Installation
 ------------------

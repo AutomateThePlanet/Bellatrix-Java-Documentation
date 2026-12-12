@@ -14,11 +14,11 @@ anchors:
 ---
 Overview
 --------
-Customize and extend our cross-platform .NET framework to perfectly fit your needs. Start on top of hundreds of best practice features and integrations.
+Customize and extend our cross-platform Java framework to perfectly fit your needs. Start on top of hundreds of best practice features and integrations.
 
 Contains the full source code of BELLATRIX Test Automation Framework and Templates for faster usage
 
-BELLATRIX is not a single thing it contains multiple framework libraries, extensions and tools. The tool is built to be cross-platform, however some of the features can be used under Windows since they are written for Visual Studio.
+BELLATRIX is not a single thing it contains multiple framework libraries, extensions and tools. The tool is built to be cross-platform, however the desktop module works only under Windows since it automates Windows applications through WinAppDriver.
 
 Simple Installation
 ------------------
@@ -48,11 +48,8 @@ Supported Code Editors
 ----------------------
 The recommended code editor for writing BELLATRIX tests is IntelliJ
 
-NOTE: After the support for .NET Framework 5.0 and higher, Microsoft officially not support .NET Core development in older versions of Visual Studio 2015, 2017 and so on.
-
 ### Other Supported Editors: ###
 - Visual Studio Code
-- IntelliJ
 - NetBeans
 - Eclipse
 
