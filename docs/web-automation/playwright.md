@@ -30,19 +30,19 @@ For your convenience, BELLATRIX Playwright covers entirely the logic for creatin
 Services
 ------------
 
-In the same way as the components mentioned bellow, the different actions you can perform against the browser itself are 'categorized' in services: **BrowserService** for tab navigation, url, title, content, and navigation like back and forward; **CookiesService**; **DialogService**; **InteractionsService** for complex actions like moving the mouse, typing letter by letter on the keyboard, etc.; **JavaScriptService**; **NavigationService** for navigating to web pages or local pages.
+In the same way as the components mentioned bellow, the different actions you can perform against the browser itself are 'categorized' in services: **BrowserService** for tab navigation, url, title, content, and navigation like back and forward; **CookiesService**; **DialogService**; **JavaScriptService**; **NavigationService** for navigating to web pages or local pages; **NetworkService**.
 
-All of the services are available through the **App** object, which is available in every test class extending **WebTest** and every POM class extending **WebPage**.
+All of the services are available through the **App** object, returned by the **app()** method, which is available in every test class extending **WebTest** and every POM class extending **WebPage**.
 
 WebTest
 ------------
-By extending this test class, for NUnit or MSTest, you gain full access to the features of BELLATRIX, including: control of the browser lifecycle, plugins, logging, screenshot on fail, video-recording, etc.
+By extending this test class, for JUnit 5 (**solutions.bellatrix.playwright.infrastructure.junit.WebTest**) or TestNG (**solutions.bellatrix.playwright.infrastructure.testng.WebTest**), you gain full access to the features of BELLATRIX, including: control of the browser lifecycle, plugins, logging, screenshot on fail, video-recording, etc.
 
 WebPage
 ------------
-By extending this class in your Page Object Models, you gain full access to the services in **App**, and common assertions for the url.
+By extending this class in your Page Object Models, you gain full access to the services in **App** through the **app()** method, and to the **create()**, **browser()** and **navigate()** services directly.
 
-Page Object Models are recommended because of code-reusability. To create components, you use the Create service of the App object.
+Page Object Models are recommended because of code-reusability. To create components, you use the **create()** service of the **App** object.
 
 Components
 ------------

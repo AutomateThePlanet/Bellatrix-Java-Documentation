@@ -47,21 +47,7 @@ public class ToHaveStyleWaitStrategy extends WaitStrategy {
 ```
 Find the element and check the current value in the style attribute. The internal **waitUntil** will wait until the value changes in the specified time.
 
-<!-- The next and final step is to create an extension method for all UI elements.
-
-```csharp
-public static class UntilElementsExtensions
-{
-    public static TElementType ToHasSpecificStyle<TElementType>(this TElementType element, string style, int? timeoutInterval = null, int? sleepInterval = null)
-        where TElementType : Element
-    {
-        var until = new WaitToHasStyleStrategy(style, timeoutInterval, sleepInterval);
-        element.ValidateState(until);
-        return element;
-    }
-}
-```
-After UntilHasStyle is created, it is important to be passed on to the element’s EnsureState method. -->
+Java has no extension methods, so there is no extra step: you pass an instance of the new strategy to the component's **ensureState** method.
 
 Usage
 ------------

@@ -35,27 +35,6 @@ public class IdStartingWithFindStrategy extends FindStrategy {
 ```
 In the **convert** method, we use a standard WebDriver **By** locator, and in this case we implement our requirements through a little CSS.
 
-<!-- To ease the usage of the locator, we need to create methods in ComponentCreateService and WebComponent classes.
-
-```csharp
-public static class ElementCreateExtensions
-{
-    public static ElementsList<TElement> CreateAllByIdStartingWith<TElement>(this Element element, string idEnding)
-        where TElement : Element => new ElementsList<TElement>(new FindIdStartingWithStrategy(idEnding), element.WrappedElement);
-}
-```
-
-```csharp
-public static class ElementRepositoryExtensions
-{
-    public static TElement CreateByIdStartingWith<TElement>(this ElementCreateService repository, string idPrefix, bool shouldCache = false)
-        where TElement : Element => repository.Create<TElement, FindIdStartingWithStrategy>(new FindIdStartingWithStrategy(idPrefix), shouldCache);
-
-    public static ElementsList<TElement> CreateAllByIdStartingWith<TElement>(this ElementCreateService repository, string idPrefix)
-        where TElement : Element => new ElementsList<TElement>(new FindIdStartingWithStrategy(idPrefix), null);
-}
-``` -->
-
 Usage
 ------------
 ```java
@@ -73,4 +52,15 @@ public class NewFindLocatorsTests extends WebTest {
 You can use the new **FindStrategy** in the default **create().by** and **create().allBy** methods like in this example:
 ```java
 var promotionsLink = app().create().by(Anchor.class, new IdStartingWithFindStrategy("promo"));
+```
+
+To find all components that match the new locator, pass it to **create().allBy**:
+```java
+var promotionLinks = app().create().allBy(Anchor.class, new IdStartingWithFindStrategy("promo"));
+```
+To search inside another component, pass the strategy class and its constructor argument to the component's **create** and **createAll** methods. BELLATRIX creates the strategy for you, so its constructor must be public.
+```java
+var mainContent = app().create().byId(Div.class, "main");
+var promotionsLink = mainContent.create(IdStartingWithFindStrategy.class, Anchor.class, "promo");
+var allPromotionLinks = mainContent.createAll(IdStartingWithFindStrategy.class, Anchor.class, "promo");
 ```
