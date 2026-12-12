@@ -42,7 +42,7 @@ Explanations
         appActivity = ".view.ControlsMaterialDark",
         lifecycle = Lifecycle.RESTART_EVERY_TIME)
 ```
-To use BELLATRIX tests in a grid, you should use the ExecutionBrowser annotation to set additional parameters.
+To use BELLATRIX tests in a grid, you should use the ExecutionApp annotation to set additional parameters.
 
 Configuration
 -------------

@@ -56,7 +56,7 @@ To create a custom test workflow plugin:
 
 - Create a new class that extends the 'Plugin' base class.
 - Then override some of the workflow's methods adding there your logic.
-- Register the workflow plugin using the **addPlugin** method of the **BaseTest** class.
+- Register the workflow plugin using the **addPlugin** method in the **configure** method of your test class.
 
 ```java
 @Override
@@ -68,7 +68,7 @@ You can override all mentioned test workflow method hooks in your custom handler
 ```java
 public class CustomTestCaseExtensionTests extends WebTest {
     @Override
-    public void configure() {
+    protected void configure() {
         super.configure();
         addPlugin(AssociatedPlugin.class);
     }
@@ -80,42 +80,39 @@ public class CustomTestCaseExtensionTests extends WebTest {
     }
 }
 ```
-Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **addPlugin** method of the **BaseTest** class.
+Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **addPlugin** method inside the **configure** method. Always call **super.configure()** first, it registers the default plugins of the base class.
 
 Screenshot and Video Generation Plugins
 ---------------------------------------
-You can use event listeners to plug in the screenshots and video generation on fail.
-To do a post-screenshot generation action, use the **SCREENSHOT_GENERATED** event listener of the **ScreenshotPlugin** class.
-To do a post-video generation action, use the **VIDEO_GENERATED** event listener of the **VideoPlugin** class.
-Bellow you can find a sample usage from BELLATRIX Allure plugin.
+You can plug in your logic after the screenshots and videos on fail are generated.
+To do a post-screenshot generation action, add a listener to the **SCREENSHOT_GENERATED** event of the **ScreenshotPlugin** class. The event arguments give you the file path through **getScreenshotPath()**.
+To do a post-video generation action, add a listener to the **VIDEO_GENERATED** event of the **VideoPlugin** class. The event arguments give you the file path through **getVideoPath()**.
+A convenient place for the subscription is a class that extends **Listener**, registered with **addListener** in the **configure** method of your test class (or of a common base class that extends **WebTest**). Screenshots and videos on fail are turned on with the **screenshotsOnFailEnabled** and **videosOnFailEnabled** keys of the **webSettings** section in **testFrameworkSettings.<env>.json**.
 ```java
-public class AllureWorkflowPlugin extends Plugin {
-    private String testContainerId;
-    private String testResultId;
-    private boolean hasStarted;
-
-    public void addScreenshotListener() {
-        ScreenshotPlugin.SCREENSHOT_GENERATED.addListener(this::screenshotGenerated);
-    }
-
-    public void addVideoListener() {
-        VideoPlugin.VIDEO_GENERATED.addListener(this::videoGenerated);
-    }
-
-    public void screenshotGenerated(ScreenshotPluginEventArgs e) {
-        var file = new File(e.getScreenshotPath());
-        if (file.exists()) {
-            Allure.addAttachment("image on fail", "image/png", file.toString());
+public class FailureArtifactsListener extends Listener {
+    private static final Consumer<ScreenshotPluginEventArgs> SCREENSHOT_GENERATED_HANDLER = e -> {
+        if (new File(e.getScreenshotPath()).exists()) {
+            Log.info("screenshot on fail saved to %s", e.getScreenshotPath());
         }
-    }
+    };
 
-    public void videoGenerated(VideoPluginEventArgs e) {
-        var file = new File(e.getVideoPath());
-        if (file.exists()) {
-            Allure.addAttachment("video on fail", "video/mpg", file.toString());
+    private static final Consumer<VideoPluginEventArgs> VIDEO_GENERATED_HANDLER = e -> {
+        if (new File(e.getVideoPath()).exists()) {
+            Log.info("video on fail saved to %s", e.getVideoPath());
         }
-    }
+    };
 
-    // rest of the code...
+    @Override
+    public void addListener() {
+        ScreenshotPlugin.SCREENSHOT_GENERATED.addListener(SCREENSHOT_GENERATED_HANDLER);
+        VideoPlugin.VIDEO_GENERATED.addListener(VIDEO_GENERATED_HANDLER);
+    }
+}
+```
+```java
+@Override
+protected void configure() {
+    super.configure();
+    addListener(FailureArtifactsListener.class);
 }
 ```

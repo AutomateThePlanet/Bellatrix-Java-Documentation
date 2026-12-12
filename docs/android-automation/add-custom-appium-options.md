@@ -14,7 +14,7 @@ Example
 ```java
 public class CustomAppiumDriverCapabilities extends AndroidTest {
     @Override
-    public void configure() {
+    protected void configure() {
         super.configure();
         app().addDriverOptions("locale", "fr_CA");
         app().addDriverOptions("language", "fr");
