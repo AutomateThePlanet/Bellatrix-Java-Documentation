@@ -8,54 +8,32 @@ permalink: /api-automation/logging/
 anchors:
   example: Example
   explanations: Explanations
-  configuration: Configuration
 ---
 Example
 -------
-```csharp
-[TestMethod]
-public void GetAlbumById()
-{
-    var request = new RestRequest("api/Albums/10");
+```java
+public class LoggingTests extends ApiTest {
+    @Test
+    public void getAlbumById() {
+        Log.info("Before GET request. CUSTOM MESSAGE ###");
+        var album = RestAssured.given()
+                .baseUri(getBaseUri())
+                .basePath(getBasePath())
+                .get("api/Albums/10")
+                .as(Album.class);
 
-    var client = App.GetApiClientService();
-    
-    Logger.LogInformation("Before GET request. CUSTOM MESSAGE ###");
-    var response = client.Get<Albums>(request);
-
-    Assert.AreEqual(10, response.Data.AlbumId);
+        Assert.assertEquals(album.getAlbumId(), 10);
+    }
 }
 ```
 
 Explanations
 ------------
-By default, you can see the logs in the output window of each test. Also, a file called logs.txt is generated in the folder with the DLLs of your tests. If you execute your tests in CI with some CLI test runner the logs are printed there as well. **outputTemplate** - controls how the message is formatted. You can add additional info such as timestamp and much more. For more info visit- [https://github.com/serilog/serilog/wiki/Formatting-Output](https://github.com/serilog/serilog/wiki/Formatting-Output)
-```csharp
-Logger.LogInformation("Before GET request. CUSTOM MESSAGE ###");
+```java
+Log.info("Before GET request. CUSTOM MESSAGE ###");
 ```
-Sometimes is useful to add information to the generated test log. To do it you can use the BELLATRIX built-in logger through accessing it via static **Logger** class.
-
-Generated Log, as you can see the above custom message is added to the log.
-
-```text
-[11:14:08] Start Test
-[11:14:08] Class = LoggingTests Name = GetAlbumById
-[11:14:09] Before GET request. CUSTOM MESSAGE ###
-[11:14:09] Making GET request against resource api/Albums/10
-[11:14:09] Response of request GET against resource api/Albums/10 - Completed
+Sometimes is useful to add information to the generated test log. To do it you can use the BELLATRIX built-in logger through the static methods of the **Log** class (**solutions.bellatrix.core.utilities.Log**). **Log.info** writes the message to the standard output, so you see it in the output of your test run, in the IDE or in the CI console. **Log.error** writes to the standard error output. Both methods accept a format string with arguments, the same way as **String.format**.
+```java
+Log.info("Album with ID %d requested.", 10);
 ```
-
-Configuration
--------------
-```json
-"logging": {
-    "isEnabled": "true",
-    "isConsoleLoggingEnabled": "true",
-    "isDebugLoggingEnabled": "true",
-    "isEventLoggingEnabled": "false",
-    "isFileLoggingEnabled": "true",
-    "outputTemplate":  "{Message:lj}{NewLine}",
-    "addUrlToBddLogging": "false"
-}
-```
-In the **testFrameworkSettings.json** file find a section called **logging**, responsible for controlling the logs generation. You can disable the logs entirely. There are different places where the logs are populated.
+Each logged message is also broadcast to the **LOGGED_INFO** (or **LOGGED_ERROR**) and **LOGGED_ENTRY** event listeners of the **Log** class, so a plugin can forward the messages to another system.

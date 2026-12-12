@@ -12,125 +12,82 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[Browser(BrowserType.Chrome, Lifecycle.RestartEveryTime, shouldCaptureHttpTraffic: true)]
-public class CaptureHttpTrafficTests : WebTest
-{
-    [TestMethod]
-    public void CaptureTrafficTests()
-    {
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
+```java
+@ExecutionBrowser(browser = Browser.CHROME, lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class CaptureHttpTrafficTests extends WebTest {
+    @Test
+    public void captureTrafficTests() {
+        app().navigate().to("http://demos.bellatrix.solutions/");
 
-        Select sortDropDown = App.ElementCreateService.CreateByNameEndingWith<Select>("orderby");
-        Anchor protonMReadMoreButton = 
-		App.ElementCreateService.CreateByInnerTextContaining<Anchor>("Read more");
-        Anchor addToCartFalcon9 = 
-        App.ElementCreateService.CreateByAttributesContaining<Anchor>("data-product_id", "28").ToBeClickable();
-        Anchor viewCartButton = 
-		App.ElementCreateService.CreateByClassContaining<Anchor>("added_to_cart wc-forward").ToBeClickable();
+        Select sortDropDown = app().create().byNameEnding(Select.class, "orderby");
+        Anchor protonMReadMoreButton = app().create().byInnerTextContaining(Anchor.class, "Read more");
+        Anchor addToCartFalcon9 = app().create().byAttributeContaining(Anchor.class, "data-product_id", "28").toBeClickable();
+        Anchor viewCartButton = app().create().byClassContaining(Anchor.class, "added_to_cart wc-forward").toBeClickable();
 
-        sortDropDown.SelectByText("Sort by price: low to high");
-        protonMReadMoreButton.Hover();
-        addToCartFalcon9.Focus();
-        addToCartFalcon9.Click();
-        viewCartButton.Click();
+        sortDropDown.selectByText("Sort by price: low to high");
+        protonMReadMoreButton.hover();
+        addToCartFalcon9.focus();
+        addToCartFalcon9.click();
+        viewCartButton.click();
 
-        App.ProxyService.AssertNoErrorCodes();
+        ProxyServer.assertNoErrorCodes();
 
-        App.ProxyService.AssertNoLargeImagesRequested();
+        ProxyServer.assertNoLargeImagesRequested();
 
-        App.ProxyService.AssertRequestMade("http://demos.bellatrix.solutions/favicon.ico");
+        ProxyServer.assertRequestMade("http://demos.bellatrix.solutions/favicon.ico");
     }
 
-    [TestMethod]
-    public void RedirectRequestsTest()
-    {
-        App.ProxyService.SetUrlToBeRedirectedTo(
-		"http://demos.bellatrix.solutions/favicon.ico", 
-		"https://www.automatetheplanet.com/wp-content/uploads/2016/12/logo.svg");
+    @Test
+    public void blockRequestsTest() {
+        ProxyServer.blockRequestByUrl("http://demos.bellatrix.solutions/favicon.ico");
 
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
+        app().navigate().to("http://demos.bellatrix.solutions/");
 
-        Select sortDropDown = App.ElementCreateService.CreateByNameEndingWith<Select>("orderby");
-        Anchor protonMReadMoreButton = App.ElementCreateService.CreateByInnerTextContaining<Anchor>("Read more");
-        Anchor addToCartFalcon9 = 
-		App.ElementCreateService.CreateByAttributesContaining<Anchor>("data-product_id", "28").ToBeClickable();
-        Anchor viewCartButton = 
-		App.ElementCreateService.CreateByClassContaining<Anchor>("added_to_cart wc-forward").ToBeClickable();
+        Anchor addToCartFalcon9 = app().create().byAttributeContaining(Anchor.class, "data-product_id", "28").toBeClickable();
+        Anchor viewCartButton = app().create().byClassContaining(Anchor.class, "added_to_cart wc-forward").toBeClickable();
 
-        sortDropDown.SelectByText("Sort by price: low to high");
-        protonMReadMoreButton.Hover();
-        addToCartFalcon9.Focus();
-        addToCartFalcon9.Click();
-        viewCartButton.Click();
-    }
+        addToCartFalcon9.click();
+        viewCartButton.click();
 
-    [TestMethod]
-    public void BlockRequestsTest()
-    {
-        App.ProxyService.SetUrlToBeBlocked("http://demos.bellatrix.solutions/favicon.ico");
-
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
-
-        Select sortDropDown = App.ElementCreateService.CreateByNameEndingWith<Select>("orderby");
-        Anchor protonMReadMoreButton = 
-		App.ElementCreateService.CreateByInnerTextContaining<Anchor>("Read more");
-        Anchor addToCartFalcon9 = 
-		App.ElementCreateService.CreateByAttributesContaining<Anchor>("data-product_id", "28").ToBeClickable();
-        Anchor viewCartButton = 
-		App.ElementCreateService.CreateByClassContaining<Anchor>("added_to_cart wc-forward").ToBeClickable();
-
-        sortDropDown.SelectByText("Sort by price: low to high");
-        protonMReadMoreButton.Hover();
-        addToCartFalcon9.Focus();
-        addToCartFalcon9.Click();
-        viewCartButton.Click();
-
-        App.ProxyService.AssertRequestNotMade("http://demos.bellatrix.solutions/welcome");
+        ProxyServer.assertRequestNotMade("http://demos.bellatrix.solutions/welcome", HttpMethod.GET);
     }
 }
 ```
 
 Explanations
 ------------
-Capture HTTP traffic is one of the most requested features for WebDriver. However by design WebDriver does not include such feature. Happily, for you, we added it to BELLATRIX.
-```csharp
-[Browser(BrowserType.Chrome, Lifecycle.RestartEveryTime, shouldCaptureHttpTraffic: true)]
+Capturing HTTP traffic is one of the most requested features for WebDriver. However, by design WebDriver does not include such a feature. BELLATRIX adds it through a BrowserMob proxy, exposed by the **ProxyServer** class (package **solutions.bellatrix.web.infrastructure**).
+
+When capturing is turned on in the configuration (see below), BELLATRIX starts the proxy together with the browser, routes the browser through it and records every request and response. The proxy is stopped when the browser is closed. The assertion and blocking methods are static methods of **ProxyServer**.
+```java
+ProxyServer.assertNoErrorCodes();
 ```
-By default, the proxy is not used in your tests even if it is enabled. You need to set the shouldCaptureHttpTraffic to true in the **Browser** attribute. After that, each request and response made by the browser is captured, and you have the option to modify it or make assertions against it.
-```csharp
-App.ProxyService.AssertNoErrorCodes();
+Asserts that none of the captured responses has an error status code (above 400). This way you can catch problems with images or CSS files that were not loaded.
+```java
+ProxyServer.assertNoLargeImagesRequested();
 ```
-You can access the proxy through the BELLATRIX **App** service. The proxy service includes several useful assert methods. The first one asserts that no error codes are present in the requests. This way we can catch problems with not loaded images or CSS files.
-```csharp
-App.ProxyService.AssertNoLargeImagesRequested();
+Asserts that no image larger than 40,000 bytes was downloaded. Use it to make sure that your images are optimised.
+```java
+ProxyServer.assertRequestMade("http://demos.bellatrix.solutions/favicon.ico");
 ```
-Make sure that our images size is optimised.
-```csharp
-App.ProxyService.AssertRequestMade("http://demos.bellatrix.solutions/favicon.ico");
+Asserts that a request was made to a URL that contains the given text.
+```java
+ProxyServer.blockRequestByUrl("http://demos.bellatrix.solutions/favicon.ico");
 ```
-Check if some specific request is made.
-```csharp
-App.ProxyService.SetUrlToBeRedirectedTo(
-		"http://demos.bellatrix.solutions/favicon.ico", 
-		"https://www.automatetheplanet.com/wp-content/uploads/2016/12/logo.svg");
+Blocks the requests that match the given URL pattern (a regular expression); the proxy answers them with status code 407. To make pages load faster, you can block services that you do not need in test environments, for example analytics scripts. An overload takes an **HttpMethod** to block only one method, and **ProxyServer.clearblockRequestList()** removes all blocks.
+```java
+ProxyServer.assertRequestNotMade("http://demos.bellatrix.solutions/welcome", HttpMethod.GET);
 ```
-You can set various URLs to be redirected. This is useful if you do not have access to production code and want to use a mock service instead.
-```csharp
-App.ProxyService.SetUrlToBeBlocked("http://demos.bellatrix.solutions/favicon.ico");
-```
-To make web pages load faster, you can block some not required services- for example analytics scripts, you do not need them in test environments.
-```csharp
-App.ProxyService.AssertRequestNotMade("http://demos.bellatrix.solutions/welcome");
-```
-Check that no request is made to specific URL.
+Asserts that no request with the given method (**org.openqa.selenium.remote.http.HttpMethod**) was made to a URL that contains the given text.
+
+**ProxyServer** has more methods for working with the captured traffic: **getCapturedEntries()** returns all HAR entries, **clearHistory()** starts a new capture, **getRequestByUrl** and **getResponseByUrl** deserialize the JSON body of a matching request or response to your model class, and **waitForRequest** and **waitForResponse** wait until a matching request or response is captured.
 
 Configuration
 -------------
 ```json
-"webProxySettings": {
-     "isEnabled": "true"
+"webSettings": {
+    "executionType": "regular",
+    "shouldCaptureHttpTraffic": "true"
 }
 ```
-To turn it on you need to **testFrameworkSettings.json** file and set the isEnabled to true.
+To turn the capturing on, open the **testFrameworkSettings.<env>.json** file and set **shouldCaptureHttpTraffic** to **true** in the **webSettings** section. The setting applies to all tests. The proxy is used only when the browser runs locally (**executionType** set to **regular**), not in a grid or a cloud provider.

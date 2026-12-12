@@ -11,47 +11,36 @@ anchors:
 ---
 Introduction
 ------------
-The test workflow plugins are way to execute your logic before each test. For example- log something in 3rd party system on test failures, creating custom logs and so on. In the example you can find a plugin that integrates a **ManualTestCase** attribute for the automated tests, containing the ID to the corresponding manual test case. The main purpose of the test workflow is to fail the test if the **ManualTestCase** attribute is not set.
- 
+The test workflow plugins are way to execute your logic before each test. For example, log something in 3rd party system on test failures, creating custom logs and so on. In the example you can find a plugin that integrates a **ManualTestCase** annotation for the automated tests, containing the ID to the corresponding manual test case. The main purpose of the test workflow plugin is to stop the test if the **ManualTestCase** annotation is not set.
+
 Example
 -------
-```csharp
-[AttributeUsage(AttributeTargets.Method)]
-public class ManualTestCaseAttribute : Attribute
-{
-    public ManualTestCaseAttribute(int testCaseId) => TestCaseId = testCaseId;
-
-    public int TestCaseId { get; set; }
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface ManualTestCase {
+    int id() default 0;
 }
 ```
-```csharp
-public class AssociatedTestWorkflowPlugin : TestWorkflowPlugin
-{
-    protected override void PreTestInit(object sender, TestWorkflowPluginEventArgs e)
-    {
-        base.PreTestInit(sender, e);
-        ValidateManualTestCaseAttribute(e.TestMethodMemberInfo);
+```java
+public class AssociatedPlugin extends Plugin {
+    @Override
+    public void preBeforeTest(TestResult result, Method memberInfo) {
+        validateManualTestCaseAttribute(memberInfo);
     }
 
-    private void ValidateManualTestCaseAttribute(MemberInfo memberInfo)
-    {
-        if (memberInfo == null)
-        {
-            throw new ArgumentNullException();
-        }
+    @Override
+    public void beforeTestFailed(Exception e) throws Exception {
+        throw e;
+    }
 
-        var methodBrowserAttributes = memberInfo.GetCustomAttributes<ManualTestCaseAttribute>(true).ToList();
-        if (methodBrowserAttributes.Count == 0)
-        {
-            throw new ArgumentException("No manual test case is associated with the BELLATRIX test.");
+    private void validateManualTestCaseAttribute(Method memberInfo) {
+        var manualTestCase = memberInfo.getDeclaredAnnotation(ManualTestCase.class);
+        if (manualTestCase == null) {
+            throw new IllegalArgumentException("No manual test case is associated with the BELLATRIX test.");
         }
-        else if (methodBrowserAttributes.Count > 1)
-        {
-            throw new ArgumentException("You cannot associate two manual test cases with a single BELLATRIX test.");
-        }
-        else if (methodBrowserAttributes.First().TestCaseId <= 0)
-        {
-            throw new ArgumentException("The associated manual test case ID cannot be <= 0.");
+        if (manualTestCase.id() <= 0) {
+            throw new IllegalArgumentException("The associated manual test case ID cannot be <= 0.");
         }
     }
 }
@@ -59,46 +48,42 @@ public class AssociatedTestWorkflowPlugin : TestWorkflowPlugin
 
 Explanations
 ------------
-```csharp
-public class AssociatedTestWorkflowPlugin : TestWorkflowPlugin
+```java
+public class AssociatedPlugin extends Plugin
 ```
 To create a custom test workflow plugin:
 
-- Create a new class that derives from the 'TestWorkflowPlugin' base class.
-- Then override some of the workflow's protected methods adding there your logic.
-- Register the workflow plugin using the AddTestWorkflowPlugin method of the App service.
+- Create a new class that extends the **Plugin** base class (**solutions.bellatrix.core.plugins.Plugin**).
+- Then override some of the workflow's methods adding there your logic.
+- Register the workflow plugin using the **addPlugin** method of the BELLATRIX base test class.
 
-```csharp
-protected override void PreTestInit(object sender, TestWorkflowPluginEventArgs e)
-{
-    base.PreTestInit(sender, e);
-    ValidateManualTestCaseAttribute(e.TestMethodMemberInfo);
+```java
+@Override
+public void preBeforeTest(TestResult result, Method memberInfo) {
+    validateManualTestCaseAttribute(memberInfo);
 }
 ```
-You can override all mentioned test workflow method hooks in your custom handlers. The method uses reflection to find out if the ManualTestCase attribute is set to the run test. If the attribute is not set or is set more than once an exception is thrown. The logic executes before the actual test run, during the **PreTestInit** phase.
-```csharp
-[TestClass]
-public class CustomTestCaseExtensionTests : APITest
-{
-    public override void TestInit()
-    {
-        App.AddTestWorkflowPlugin<AssociatedTestCaseExtension>();
+You can override all test workflow method hooks of the **Plugin** class in your custom plugins. The method uses reflection to find out if the **ManualTestCase** annotation is set to the run test. If the annotation is not set or its ID is not positive, an exception is thrown. The logic executes before the actual test run, during the **preBeforeTest** phase.
+```java
+@Override
+public void beforeTestFailed(Exception e) throws Exception {
+    throw e;
+}
+```
+BELLATRIX catches the exceptions thrown in the before-test phase and passes them to the **beforeTestFailed** method of all plugins. By default the method does nothing. Throw the exception again so that it reaches TestNG, which reports the failure of the before-test configuration and skips the test.
+```java
+public class CustomTestCaseExtensionTests extends ApiTest {
+    @Override
+    protected void configure() {
+        super.configure();
+        addPlugin(AssociatedPlugin.class);
     }
 
-    [TestMethod]
-    [ManualTestCase(1532)]
-    public void PurchaseRocketWithGloballyOverridenMethods()
-    {
+    @Test
+    @ManualTestCase(id = 1532)
+    public void getAlbumById() {
         // ...
     }
 }
 ```
-Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **App** service's method **AddTestWorkflowPlugin**.
-```csharp
-[AssemblyInitialize]
-public static void AssemblyInitialize(TestContext testContext)
-{
-    App.AddTestWorkflowPlugin<AssociatedTestCaseExtension>();
-}
-```
-It doesn't need to be added multiple times as will happen here with the **TestInit** method. Usually this is done in the **TestsInitialize** file in the **AssemblyInitialize** method.
+Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **addPlugin** method in the **configure** method of the test class. BELLATRIX calls **configure** before the **beforeAll** method of the class.

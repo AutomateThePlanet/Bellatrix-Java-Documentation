@@ -12,108 +12,92 @@ anchors:
 ---
 Example
 -------
-```csharp
-[Browser(BrowserType.Chrome, DesktopWindowSize._1280_1024,  Lifecycle.RestartEveryTime)]
-[TestClass]
-public class StyleTestingTests : WebTest
-{
-    [TestMethod]
-    [TestCategory(Categories.CI)]
-    public void TestStyles()
-    {
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
+```java
+@ExecutionBrowser(browser = Browser.CHROME, lifecycle = Lifecycle.RESTART_EVERY_TIME, width = 1280, height = 1024)
+public class StyleTestingTests extends WebTest {
+    @Test
+    public void testStyles() {
+        app().navigate().to("http://demos.bellatrix.solutions/");
 
-        Select sortDropDown = App.ElementCreateService.CreateByNameEndingWith<Select>("orderby");
-        Anchor protonRocketAnchor = App.ElementCreateService.CreateByAttributesContaining<Anchor>("href", "/proton-rocket/");
-        Anchor saturnVAnchor = App.ElementCreateService.CreateByAttributesContaining<Anchor>("href", "/saturn-v/");
+        Select sortDropDown = app().create().byNameEnding(Select.class, "orderby");
+        Anchor protonRocketAnchor = app().create().byAttributeContaining(Anchor.class, "href", "/proton-rocket/");
 
-        sortDropDown.AssertFontSize("14px");
-        sortDropDown.AssertFontWeight("400");
-        sortDropDown.AssertFontFamily("Source Sans Pro");
+        sortDropDown.validateStyle(CssStyle.FONT_SIZE, "14px");
+        sortDropDown.validateStyle(CssStyle.FONT_WEIGHT, "400");
 
-        protonRocketAnchor.AssertColor("rgba(150, 88, 138, 1)");
-        protonRocketAnchor.AssertBackgroundColor("rgba(0, 0, 0, 0)");
-        protonRocketAnchor.AssertBorderColor("rgb(150, 88, 138)");
+        protonRocketAnchor.validateStyle(CssStyle.COLOR, "rgba(150, 88, 138, 1)");
+        protonRocketAnchor.validateStyle(CssStyle.BACKGROUND_COLOR, "rgba(0, 0, 0, 0)");
+        protonRocketAnchor.validateStyle(CssStyle.BORDER_COLOR, "rgb(150, 88, 138)");
 
-        protonRocketAnchor.AssertTextAlign("center");
-        protonRocketAnchor.AssertVerticalAlign("baseline");
+        protonRocketAnchor.validateStyle(CssStyle.TEXT_ALIGN, "center");
+        protonRocketAnchor.validateStyle(CssStyle.VERTICAL_ALIGN, "baseline");
+
+        Assert.assertEquals(protonRocketAnchor.getStyle(CssStyle.TEXT_ALIGN), "center");
     }
 }
 ```
 
 Explanations
 -------
-Style testing is a module from BELLATRIX that allows you to test the CSS styles of your website, such as background, border, other colors, font size, size, weight, and many others.
-```csharp
-sortDropDown.AssertFontSize("14px");
+Style testing allows you to test the CSS styles of your website, such as background, border and text colors, font size, family and weight, alignment, margins, paddings and many others. The style methods are available on every BELLATRIX web component.
+```java
+sortDropDown.validateStyle(CssStyle.FONT_SIZE, "14px");
 ```
-Assert the font size of the drop-down.
-```csharp
-protonRocketAnchor.AssertBackgroundColor("rgba(0, 0, 0, 0)");
+**validateStyle** checks the computed value of a CSS property of the component. The **CssStyle** enum (package **solutions.bellatrix.web.components.enums**) lists the supported properties, for example **FONT_SIZE**, **FONT_FAMILY**, **COLOR**, **BACKGROUND_COLOR**, **BORDER_COLOR**, **TEXT_ALIGN**, **MARGIN_TOP** or **PADDING_LEFT**. Like the other **validate** methods, it waits up to the **validationsTimeout** for the expected value, and on failure the message contains the property, the component and the URL of the page.
+```java
+protonRocketAnchor.validateStyle(CssStyle.BACKGROUND_COLOR, "rgba(0, 0, 0, 0)");
 ```
-Assert the background color of the anchor.
+The value is compared as the browser returns it. Colors come back in the **rgb** or **rgba** format, not as hex codes or color names.
+```java
+Assert.assertEquals(protonRocketAnchor.getStyle(CssStyle.TEXT_ALIGN), "center");
+```
+**getStyle** returns the computed value of a property, if you want to use it in your own assertions. For a CSS property that is not in **CssStyle**, use **getCssValue** with the name of the property, for example **getCssValue("text-decoration-line")**.
 
 Advanced Usages
 ------------
- In the case where you have a style guide for how different elements should look like consistently in your app, you can create a base class containing the tests for checking these styles. For example, you can have a base class for buttons, anchors, tables, and so on. After that, instead of copy-pasting these tests each time, you can derive from these base classes and navigate to the particular page, which should be checked.
-```csharp
-[Browser(BrowserType.Chrome, DesktopWindowSize._1280_1024,  Lifecycle.RestartEveryTime)]
-public abstract class AnchorsStyleTests : WebTest
-{
-    protected virtual ElementsList<Anchor> Anchors =>
-        App.ElementCreateService.CreateAllByTag<Anchor>("a");
-
-    [Test]
-    public void Anchors_Displayed_WithFontSize14()
-    {
-        Anchors.ForEach(c => c.AssertFontSize("14px"));
+If you have a style guide that says how the elements of your app should look, you can create a base class with the style tests, for example for buttons, anchors or tables. Instead of copy-pasting these tests, you derive from the base class and point it to the page to be checked.
+```java
+@ExecutionBrowser(browser = Browser.CHROME, lifecycle = Lifecycle.RESTART_EVERY_TIME, width = 1280, height = 1024)
+public abstract class AnchorsStyleTests extends WebTest {
+    protected List<Anchor> getAnchors() {
+        return app().create().allByTag(Anchor.class, "a");
     }
 
-    [Test]
-    public void Anchors_Displayed_WithColor0971A1()
-    {
-        Anchors.ForEach(c => c.AssertColor("rgba(9, 113, 161, 1)"));
+    @Test
+    public void anchors_Displayed_WithFontSize14() {
+        getAnchors().forEach(a -> a.validateStyle(CssStyle.FONT_SIZE, "14px"));
     }
 
-    [Test]
-    public void Anchors_Displayed_WithNoBackgroundColor()
-    {
-        Anchors.ForEach(c => c.AssertBackgroundColor("rgba(0, 0, 0, 0)"));
+    @Test
+    public void anchors_Displayed_WithColor0971A1() {
+        getAnchors().forEach(a -> a.validateStyle(CssStyle.COLOR, "rgba(9, 113, 161, 1)"));
     }
 
-    [Test]
-    public void Anchors_Displayed_WithFontWeight400()
-    {
-        Anchors.ForEach(c => c.AssertFontWeight("400"));
+    @Test
+    public void anchors_Displayed_WithNoBackgroundColor() {
+        getAnchors().forEach(a -> a.validateStyle(CssStyle.BACKGROUND_COLOR, "rgba(0, 0, 0, 0)"));
     }
 
-    [Test]
-    public void Anchors_Displayed_WithFontFamilyHelvetica()
-    {
-        Anchors.ForEach(c => c.AssertFontFamily("Helvetica, Arial, sans-serif"));
+    @Test
+    public void anchors_Displayed_WithFontWeight400() {
+        getAnchors().forEach(a -> a.validateStyle(CssStyle.FONT_WEIGHT, "400"));
     }
 }
 ```
- The class is marked as abstract, and as you can see, we haven't placed the **TestClass** attribute on top of it. The reason is that we don't want to execute the tests in the abstract class but rather in the child classes. Also, we added a protected virtual property for locating all anchors on the page, which will be most probably overridden in the child class- e.g., the locator may be different.
-```csharp
-[TestFixture]
-[ScreenshotOnFail(true)]
-public class MultiPickerPopupAnchorStyleTests : AnchorsStyleTests
-{
-    private BasicPickersPage _basicPickersPage;
-    protected override ElementsList<Anchor> Anchors
-        => new ElementsList<Anchor>()
-        {
-            _basicPickersPage.MultiPicker.Popup.Footer.CancelLink,
-            _basicPickersPage.MultiPicker.Popup.PopupSearch.CancelAdvancedSearchLink,
-        };
+The class is **abstract**, so TestNG does not run it on its own; its tests run in every class that extends it. The **getAnchors** method locates all anchors on the page, and a child class can override it when only some anchors should be checked.
+```java
+public class CartPageAnchorsStyleTests extends AnchorsStyleTests {
+    @Override
+    protected void beforeEach() throws Exception {
+        app().navigate().to("http://demos.bellatrix.solutions/cart/");
+    }
 
-    public override void TestsAct()
-    {
-        _basicPickersPage = App.GoTo<BasicPickersPage>();
-        _basicPickersPage.MultiPicker.PickerButton.Click();
+    @Override
+    protected List<Anchor> getAnchors() {
+        return List.of(
+                app().create().byLinkText(Anchor.class, "Return to shop"),
+                app().create().byLinkText(Anchor.class, "Blog"));
     }
 }
 ```
-Here we use the advanced feature of the BELLATRIX ElementList control, which allows you to initialize it with already found elements. In our case, we use the page object locators to find the anchors. Also, we override the Anchors property, which is used in our base style tests. The last thing we do is that in the TestsAct (executed only once for all tests in the class)- navigate to the particular area that we want to style check.
- The class is marked as **TestFixture**, and as you will see, the tests will be displayed separately for each child class. Moreover, since we use the inheritance, we reuse the style tests instead of copy-pasting them.
+The child class navigates to the page under test in **beforeEach**, the BELLATRIX hook that runs before each test, and overrides **getAnchors** with the anchors it wants to check. The inherited style tests run separately for each child class, so you reuse them instead of copy-pasting them.

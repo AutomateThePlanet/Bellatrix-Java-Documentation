@@ -11,51 +11,75 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-public class CreateSimpleRequestTests : APITest
-{
-    [TestMethod]
-    public void GetAlbumById()
-    {
-        var request = new RestRequest("api/Albums/10");
-        
-        var client = App.GetApiClientService();
+```java
+public class CreateSimpleRequestTests extends ApiTest {
+    @Test
+    public void getAlbumById() {
+        var response = RestAssured.given()
+                .baseUri(getBaseUri())
+                .basePath(getBasePath())
+                .get("api/Albums/10");
 
-        var response = client.Get<Albums>(request);
+        var album = response.as(Album.class);
 
-        Assert.AreEqual(10, response.Data.AlbumId);
+        Assert.assertEquals(album.getAlbumId(), 10);
+    }
+}
+```
+```java
+public class Album {
+    private int albumId;
+    private String title;
+    private int artistId;
+
+    public int getAlbumId() {
+        return albumId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public int getArtistId() {
+        return artistId;
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-[TestClass]
+```java
+public class CreateSimpleRequestTests extends ApiTest
 ```
-This is the main attribute that you need to mark each class that contains MSTest tests.
-```csharp
-public class CreateSimpleRequestTests : APITest
+All BELLATRIX API test classes should extend the **ApiTest** base class. For TestNG import it from **solutions.bellatrix.api.infrastructure.testng**, for JUnit from **solutions.bellatrix.api.infrastructure.junit**. This way your tests run in the BELLATRIX test workflow and can use its plugins and hooks.
+```java
+@Test
 ```
-All API BELLATRIX test classes should inherit from the **APItest** base class. This way you can use all built-in BELLATRIX tools and functionality.
-```csharp
-[TestMethod]
+All TestNG tests should be marked with the **@Test** annotation.
+```java
+var response = RestAssured.given()
+        .baseUri(getBaseUri())
+        .basePath(getBasePath())
+        .get("api/Albums/10");
 ```
-All MSTest tests should be marked with the **TestMethod** attribute.
-```csharp
-var request = new RestRequest("api/Albums/10");
+BELLATRIX Java API tests send their requests with [REST Assured](https://rest-assured.io/), which comes with the **bellatrix.api** dependency. The **getBaseUri** and **getBasePath** methods of **ApiTest** read the base URI and the base path of your API from the **apiSettings** section of the **testFrameworkSettings.<environment>.json** file. In the **get** method you pass only the rest of the URL.
+```json
+"apiSettings": {
+    "baseUri": "http://localhost:60715/",
+    "basePath": "",
+    "headers": []
+}
 ```
-The base URL of your application is set in **testFrameworkSettings.json** under **apiSettings** sections- **baseUrl**. For creating a request you need to point the second part of the URL.
-```csharp
-var client = App.GetApiClientService();
+**ApiTest** reads the **headers** list before each test, so keep the key in the section, even as an empty list.
+```java
+var album = response.as(Album.class);
 ```
-Use BELLATRIX App class to get a web client instance. We use it to make requests.
-```csharp
-var response = client.Get<Albums>(request);
+The **as** method converts the JSON response to the specified Java class. **Album** is a plain Java class with the same fields as the JSON response. REST Assured uses the JSON library on your classpath for the conversion; **bellatrix.core** depends on Gson.
+```java
+Assert.assertEquals(album.getAlbumId(), 10);
 ```
-Use generic **Get** method to make a GET request. In the **<> **brackets we place the type of the response. BELLATRIX will automatically convert the JSON or XML response to the specified type.
-```csharp
-Assert.AreEqual(10, response.Data.AlbumId);
-```
-After you have the response object, you can make all kinds of assertions.
+After you have the response object, you can make all kinds of assertions. The TestNG **Assert** methods take the actual value first and the expected value second.

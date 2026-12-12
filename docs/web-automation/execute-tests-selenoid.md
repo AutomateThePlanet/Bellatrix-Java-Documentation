@@ -43,72 +43,47 @@ To check the current local Selenoid hub status navigate to http://127.0.0.1:4444
 
 Example
 -------
-```csharp
-[TestClass]
-[Selenoid(BrowserType.Chrome, "77", Lifecycle.RestartEveryTime, recordVideo: true, enableVnc: true, saveSessionLogs: true)]
-public class SeleniumGridTests : WebTest
-{
-    [TestMethod]
-    public void PromotionsPageOpened_When_PromotionsButtonClicked()
-    {
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
+```java
+@ExecutionBrowser(browser = Browser.CHROME, lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class SelenoidTests extends WebTest {
+    @Test
+    public void promotionsPageOpened_When_PromotionsButtonClicked() {
+        app().navigate().to("http://demos.bellatrix.solutions/");
 
-        var promotionsLink = App.ElementCreateService.CreateByLinkText<Anchor>("Promotions");
+        var promotionsLink = app().create().byLinkText(Anchor.class, "Promotions");
 
-        promotionsLink.Click();
-    }
-
-    [TestMethod]
-    [Selenoid(BrowserType.Chrome, "76", Lifecycle.RestartEveryTime, recordVideo: true, enableVnc: true,  saveSessionLogs: false)]
-    public void BlogPageOpened_When_PromotionsButtonClicked()
-    {
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
-
-        var blogLink = App.ElementCreateService.CreateByLinkText<Anchor>("Blog");
-
-        blogLink.Click();
+        promotionsLink.click();
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-[Selenoid(BrowserType.Chrome, "77", Lifecycle.RestartEveryTime, recordVideo: true, enableVnc: true, saveSessionLogs: true)]
-```
-To use BELLATRIX with Selenoid, you should use the **Selenoid** attribute instead of Browser. **Selenoid** has the same parameters as Browser but adds to additional ones- browser version, record video and save logs. As with the Browser attribute you can override the class behavior on Test level.
-```csharp
-[TestMethod]
-[Selenoid(BrowserType.Chrome, "76", Lifecycle.RestartEveryTime, recordVideo: true, enableVnc: true,  saveSessionLogs: false)]
-public void BlogPageOpened_When_PromotionsButtonClicked()
-{
-    App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
-
-    var blogLink = App.ElementCreateService.CreateByLinkText<Anchor>("Blog");
-
-    blogLink.Click();
-}
-```
-As mentioned if you use the Selenoid attribute on method level it overrides the class settings.
-```csharp
-[Selenoid(BrowserType.Chrome, "76", 1000, 500, Lifecycle.RestartEveryTime)]
-```
-```csharp
-[Selenoid(BrowserType.Chrome, "76", MobileWindowSize._320_568, Lifecycle.RestartEveryTime)]
-```
-```csharp
-[Selenoid(BrowserType.Chrome, "76", TabletWindowSize._600_1024, Lifecycle.RestartEveryTime)]
-```
-As you can see with the Remote attribute we can change the browser window size again.
+The test code is the same as for a local run: whether the browser starts locally or in Selenoid is decided only by the configuration described below. The **ExecutionBrowser** annotation on the class sets the browser type and the lifecycle (and optionally the window **width** and **height**) for all tests in the class. As with local runs, you can also place **ExecutionBrowser** on a test method to override the class settings for that test.
 
 Configuration
 -------------
+In the **testFrameworkSettings.<env>.json** file, set the **executionType** in the **webSettings** section to **selenoid**.
 ```json
-"remote": {
-     "pageLoadTimeout": "30",
-     "scriptTimeout": "1",
-     "artificialDelayBeforeAction": "0",
-     "gridUri":  "http://127.0.0.1:4444/wd/hub"
+"webSettings": {
+    "executionType": "selenoid"
 }
 ```
-You can find a dedicated section about Selenium grid in **testFrameworkSettings.json** file under the **webSettings** section. There you can set the grid URL and set some additional timeouts.
+Then add an entry to the **gridSettings** array whose **providerName** is **selenoid**. Set **url** to your Selenoid hub. Every key in **arguments** is added as a capability of the new browser session, so you can turn on the Selenoid features you need, such as VNC, video recording and logs.
+```json
+"gridSettings": [
+    {
+        "providerName": "selenoid",
+        "url": "http://127.0.0.1:4444/wd/hub",
+        "arguments": [
+            {
+                "screenResolution": "1280x800",
+                "enableVNC": "true",
+                "enableVideo": "true",
+                "enableLog": "true",
+                "name": "bellatrix_run"
+            }
+        ]
+    }
+]
+```

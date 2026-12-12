@@ -1,172 +1,88 @@
 ---
 layout: default
 title:  "Common Controls"
-excerpt: "Learn how to use BELLATRIX common Android controls."
+excerpt: "Learn how to use the BELLATRIX desktop components."
 date:   2018-10-22 06:50:17 +0200
-parent: android-automation
+parent: desktop-automation
 permalink: /desktop-automation/common-controls/
 anchors:
   example: Example
   explanations: Explanations
-  full-list-of-all-supported-android-controls: List of All Android Controls
+  list-of-all-desktop-components: List of All Desktop Components
 ---
 Example
 -------
-```csharp
-[TestMethod]
-public void CommonActionsWithAndroidControls()
-{
-    var button = App.ElementCreateService.CreateByIdContaining<Button>("button");
+```java
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class CommonControlsTests extends DesktopTest {
+    @Test
+    public void commonActionsWithDesktopControls_Wpf() {
+        var checkBox = app().create().byName(CheckBox.class, "BellaCheckBox");
+        checkBox.check();
+        Assert.assertTrue(checkBox.isChecked());
 
-    button.Click();
+        var comboBox = app().create().byAutomationId(ComboBox.class, "select");
+        comboBox.selectByText("Item2");
+        Assert.assertEquals(comboBox.getText(), "Item2");
 
-    var radioButton = App.ElementCreateService.CreateByIdContaining<RadioButton>("radio2");
+        var textField = app().create().byAutomationId(TextField.class, "textBox");
+        textField.setText("BELLATRIX");
+        Assert.assertEquals(textField.getText(), "BELLATRIX");
 
-    Assert.AreEqual(false, radioButton.IsDisabled);
+        var radioButton = app().create().byName(RadioButton.class, "RadioButton");
+        radioButton.click();
+        Assert.assertTrue(radioButton.isChecked());
 
-    var checkBox = App.ElementCreateService.CreateByIdContaining<CheckBox>("check1");
+        var button = app().create().byName(Button.class, "E Button");
+        Assert.assertFalse(button.isDisabled());
+        button.click();
 
-    checkBox.Check();
-
-    Assert.IsTrue(checkBox.IsChecked);
-
-    checkBox.Uncheck();
-
-    Assert.IsFalse(checkBox.IsChecked);
-
-    var comboBox = App.ElementCreateService.CreateByIdContaining<ComboBox>("spinner1");
-
-    comboBox.SelectByText("Jupiter");
-
-    Assert.AreEqual("Jupiter", comboBox.GetText());
-
-    var label = App.ElementCreateService.CreateByText<Label>("textColorPrimary");
-
-    Assert.IsTrue(label.IsPresent);
-
-    var password = App.ElementCreateService.CreateByDescription<Password>("passwordBox");
-
-    password.SetPassword("topsecret");
-
-    var textField = App.ElementCreateService.CreateByIdContaining<TextField>("edit");
-
-    textField.SetText("BELLATRIX");
-
-    Assert.AreEqual("BELLATRIX", textField.GetText());
-
-    radioButton.Click();
-
-    Assert.IsTrue(radioButton.IsChecked);
-
-    App.AppService.StartActivity(Constants.AndroidNativeAppAppExamplePackage, ".view.SeekBar1");
-    var seekBar = App.ElementCreateService.CreateByClass<SeekBar>("android.widget.SeekBar");
-
-    seekBar.Set(9);
-
-    seekBar.ToExists().WaitToBe();
+        var label = app().create().byAutomationId(Label.class, "ResultLabelId");
+        Assert.assertTrue(label.isVisible());
+    }
 }
 ```
 
 Explanations
 ------------
-As mentioned before BELLATRIX exposes 18+ Android controls. All of them implement Proxy design pattern which means that they are not located immediately when they are created. Another benefit is that each of them includes only the actions that you should be able to do with the specific control and nothing more. For example, you cannot type into a button. Moreover, this way all of the actions has meaningful names- Type not **SendKeys** as in vanilla WebDriver.
-```csharp
-var button = App.ElementCreateService.CreateByName<Button>("E Button");
+BELLATRIX gives you a dedicated class for each common desktop control. All of them extend **DesktopComponent** and implement the Proxy design pattern, which means that they are not located immediately when they are created, only when you perform the first action on them. Each class exposes only the actions that make sense for the control: you can **check** a **CheckBox**, but you cannot type into a **Button**.
+```java
+var checkBox = app().create().byName(CheckBox.class, "BellaCheckBox");
+checkBox.check();
 ```
-Create methods accept a generic parameter the type of the Android control. Then only the methods for this specific control are accessible. Here we tell BELLATRIX to find your element by ID containing the value 'button'.
-```csharp
-button.Click();
+The create methods take the component class as their first argument, so only the methods of this control are available. Here we tell BELLATRIX to find the check box by name. The other create methods are described in [Locate Components](../locate-elements/).
+```java
+comboBox.selectByText("Item2");
+Assert.assertEquals(comboBox.getText(), "Item2");
 ```
-Clicks the button. At this moment BELLATRIX locates the element.
-```csharp
-var radioButton = App.ElementCreateService.CreateByIdContaining<RadioButton>("radio2");
+Selects an item of the combo box by its text and reads the current text back.
+```java
+Assert.assertFalse(button.isDisabled());
 ```
-Locating the radio button control using ID containing the value 'radio2'.
-```csharp
-Assert.AreEqual(false, radioButton.IsDisabled);
-```
-Most Android controls have properties such as checking whether the radio button is enabled or not.
-```csharp
-var checkBox = App.ElementCreateService.CreateByIdContaining<CheckBox>("check1");
-checkBox.Check();
-```
-Checking and unchecking the CheckBox with id = 'check1'
-```csharp
-Assert.IsTrue(checkBox.IsChecked);
-```
-Asserting whether the check was successful.
-```csharp
-var comboBox = App.ElementCreateService.CreateByIdContaining<ComboBox>("spinner1");
-comboBox.SelectByText("Jupiter");
-```
-Select a value in ComboBox but text.
-```csharp
-Assert.AreEqual("Jupiter", comboBox.GetText());
-```
-Get the current ComboBox text through **GetText** method.
-```csharp
-var seekBar = App.ElementCreateService.CreateByClass<SeekBar>("android.widget.SeekBar");
-seekBar.Set(9);
-```
-Moves the SeekBar.
-```csharp
-seekBar.ToExists().WaitToBe();
-```
-Wait for the element to exists.
-```csharp
-var label = App.ElementCreateService.CreateByText<Label>("textColorPrimary");
-Assert.IsTrue(label.IsPresent);
-```
-See if the element is present or not using the **IsPresent** property.
-```csharp
-var password = App.ElementCreateService.CreateByDescription<Password>("passwordBox");
-password.SetPassword("topsecret");
-var textField = App.ElementCreateService.CreateByIdContaining<TextField>("edit");
-textField.SetText("Bellatrix");
-```
-Instead of using the non-meaningful method **SendKeys**, BELLATRIX gives you more readable tests through proper methods and properties names. In this case, we set the text in the password field using the **SetPassword** method and **SetText** for regular text fields.
-```csharp
-var radioButton = App.ElementCreateService.CreateByIdContaining<RadioButton>("radio2");
-radioButton.Click();
- Assert.IsTrue(radioButton.IsChecked);
-```
-Select the radio button.
+Most controls tell you whether they are disabled through **isDisabled**, and every component has **isVisible**. More on asserting these values is in [Normal Assertions](../normal-assertions/).
 
+List of All Desktop Components
+------------------------------
+All classes are in the **solutions.bellatrix.desktop.components** package.
 
-Full List of All Supported Android Controls
----------------------------------------
-### Element ###
-- By
-- GetAttribute
-- ScrollToVisible
-- Create
-- CreateAll
-- WaitToBe
-- IsPresent
-- IsVisible
-- ElementName
-- PageName
-- Location
-- Size
+| Component | Main methods |
+|---|---|
+| `Anchor` | `click()`, `getText()` |
+| `Button` | `click()`, `getText()`, `isDisabled()` |
+| `CheckBox` | `check()`, `uncheck()`, `isChecked()`, `isDisabled()` |
+| `ComboBox` | `selectByText(String)`, `getText()`, `isDisabled()` |
+| `DateInput` | `setDate(int year, int month, int day)`, `getDate()`, `isDisabled()` |
+| `Expander` | `click()`, `isDisabled()` |
+| `Image` | methods of `DesktopComponent` only |
+| `Label` | `getText()` |
+| `ListBox` | `isDisabled()` |
+| `Menu` | methods of `DesktopComponent` only |
+| `PasswordField` | `setPassword(String)`, `getPassword()`, `isDisabled()` |
+| `Progress` | methods of `DesktopComponent` only |
+| `RadioButton` | `click()`, `isChecked()`, `isDisabled()` |
+| `Tabs` | methods of `DesktopComponent` only |
+| `TextArea` | `setText(String)`, `getText()`, `isDisabled()` |
+| `TextField` | `setText(String)`, `getText()`, `isDisabled()` |
+| `TimeInput` | `setTime(int hours, int minutes)`, `getTime()`, `isDisabled()` |
 
-**Note**: *All other controls have access to the above methods and properties*
-
-Element | Available properties
------------- | -------------
-Button | Click, GetText, IsDisabled
-CheckBox | Check, Uncheck, GetText, IsDisabled, IsChecked
-ComboBox | SelectByText, GetText, IsDisabled
-Grid<TElement> | GetAll
-Image | *same as element*
-ImageButton | Click, GetText, IsDisabled
-Label | GetText
-Number | SetNumber, GetNumber, IsDisabled
-Password | GetPassword, SetPassword, IsDisabled
-Progress | IsDisabled
-RadioButton | Click, IsDisabled, IsChecked, GetText
-RadioGroup | ClickByText, ClickByIndex, GetChecked, GetAll
-SeekBar | Set, IsDisabled
-Switch | TurnOn, TurnOff, GetText, IsDisabled, IsOn
-Tabs<TElement> | GetAll
-TextField | SetText, GetText, IsDisabled
-ToggleButton | TurnOn, TurnOff, GetText, IsDisabled, IsOn
+Every component also inherits the **DesktopComponent** methods, for example **hover()**, **isVisible()**, **getAttribute(String)**, **getLocation()**, **getSize()**, the wait methods such as **toBeVisible()** and **toExist()**, and the **createBy...** methods for finding child components. The actions of each component fire hooks that you can subscribe to, see [Extensibility – Component Action Hooks](../extensibility-element-action-hooks/).

@@ -11,315 +11,196 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-public class AllRequestTypesTests : APITest
-{
-    private ApiClientService _apiClientService;
-    private Fixture _fixture;
+```java
+public class AllRequestTypesTests extends ApiTest {
+    @Test
+    public void contentPopulated_When_GetAlbums() {
+        var response = request().get("api/Albums");
 
-    public override void TestInit()
-    {
-        _fixture = FixtureFactory.Create();
-        _apiClientService = App.GetApiClientService();
+        Assert.assertNotNull(response.asString());
     }
 
-    [TestMethod]
-    public void ContentPopulated_When_GetAlbums()
-    {
-        var request = new RestRequest("api/Albums");
+    @Test
+    public void dataPopulatedAsList_When_GetAlbums() {
+        var albums = request().get("api/Albums").as(Album[].class);
 
-        var response = _apiClientService.Get(request);
-
-        Assert.IsNotNull(response.Content);
+        Assert.assertEquals(albums.length, 347);
     }
 
-    [TestMethod]
-    public void DataPopulatedAsList_When_GetGenericAlbums()
-    {
-        var request = new RestRequest("api/Albums");
+    @Test
+    public void dataPopulated_When_GetAlbumById() {
+        var album = request().get("api/Albums/10").as(Album.class);
 
-        var response = _apiClientService.Get<List<Albums>>(request);
-
-        Assert.AreEqual(347, response.Data.Count);
+        Assert.assertEquals(album.getAlbumId(), 10);
     }
 
-    [TestMethod]
-    [TestCategory(Categories.CI)]
-    [TestCategory(Categories.API)]
-    public void DataPopulatedAsList_When_GetGenericAlbumsById()
-    {
-        var request = new RestRequest("api/Albums/10");
+    @Test
+    public void contentPopulated_When_GetAlbumById() {
+        var response = request().get("api/Albums/10");
 
-        var response = _apiClientService.Get<Albums>(request);
-
-        Assert.AreEqual(10, response.Data.AlbumId);
+        Assert.assertNotNull(response.asString());
     }
 
-    [TestMethod]
-    public void ContentPopulated_When_GetGenericAlbumsById()
-    {
-        var request = new RestRequest("api/Albums/10");
+    @Test
+    public void dataUpdated_When_PutModifiedContent() {
+        var album = request().get("api/Albums/11").as(Album.class);
 
-        var response = _apiClientService.Get<Albums>(request);
+        String updatedTitle = UUID.randomUUID().toString();
+        album.setTitle(updatedTitle);
 
-        Assert.IsNotNull(response.Content);
+        request().contentType(ContentType.JSON)
+                .body(album)
+                .put("api/Albums/11");
+
+        var updatedAlbum = request().get("api/Albums/11").as(Album.class);
+
+        Assert.assertEquals(updatedAlbum.getTitle(), updatedTitle);
     }
 
-    [TestMethod]
-    public void DataPopulatedAsGenres_When_PutModifiedContent()
-    {
-        var request = new RestRequest("api/Albums/11");
+    @Test
+    public void contentPopulated_When_NewGenreInsertedViaPost() {
+        var newGenre = createUniqueGenre();
 
-        var getResponse = _apiClientService.Get<Albums>(request);
+        var response = request().contentType(ContentType.JSON)
+                .body(newGenre)
+                .post("api/Genres");
 
-        var putRequest = new RestRequest("api/Albums/11");
-
-        string updatedTitle = Guid.NewGuid().ToString();
-        getResponse.Data.Title = updatedTitle;
-
-        putRequest.AddJsonBody(getResponse.Data);
-
-        _apiClientService.Put<Albums>(putRequest);
-
-        var getUpdatedResponse = _apiClientService.Get<Albums>(request);
-
-        Assert.AreEqual(updatedTitle, getUpdatedResponse.Data.Title);
+        Assert.assertNotNull(response.asString());
     }
 
-    [TestMethod]
-    public void ContentPopulated_When_PutModifiedContent()
-    {
-        var request = new RestRequest("api/Albums/11");
+    @Test
+    public void dataPopulated_When_NewGenreInsertedViaPost() {
+        var newGenre = createUniqueGenre();
 
-        var getResponse = _apiClientService.Get<Albums>(request);
+        var createdGenre = request().contentType(ContentType.JSON)
+                .body(newGenre)
+                .post("api/Genres")
+                .as(Genre.class);
 
-        var putRequest = new RestRequest("api/Albums/11");
-        string updatedTitle = Guid.NewGuid().ToString();
-        getResponse.Data.Title = updatedTitle;
-        putRequest.AddJsonBody(getResponse.Data);
-
-        _apiClientService.Put(putRequest);
-
-        var getUpdatedResponse = _apiClientService.Get<Albums>(request);
-
-        Assert.IsNotNull(getUpdatedResponse.Content);
+        Assert.assertEquals(createdGenre.getName(), newGenre.getName());
     }
 
-    [TestMethod]
-    public void ContentPopulated_When_NewAlbumInsertedViaPost()
-    {
-        var newAlbum = CreateUniqueGeneres();
+    @Test
+    public void artistDeleted_When_PerformDeleteRequest() {
+        var newArtist = createUniqueArtist();
+        request().contentType(ContentType.JSON)
+                .body(newArtist)
+                .post("api/Artists");
 
-        var request = new RestRequest("api/Genres");
-        request.AddJsonBody(newAlbum);
+        var response = request().delete("api/Artists/" + newArtist.getArtistId());
 
-        var response = _apiClientService.Post(request);
-
-        Assert.IsNotNull(response.Content);
+        Assert.assertEquals(response.statusCode() / 100, 2);
     }
 
-    [TestMethod]
-    public void DataPopulatedAsGenres_When_NewAlbumInsertedViaPost()
-    {
-        var newAlbum = CreateUniqueGeneres();
-
-        var request = new RestRequest("api/Genres");
-        request.AddJsonBody(newAlbum);
-
-        var response = _apiClientService.Post<Genres>(request);
-
-        Assert.AreEqual(newAlbum.Name, response.Data.Name);
+    private RequestSpecification request() {
+        return RestAssured.given()
+                .baseUri(getBaseUri())
+                .basePath(getBasePath());
     }
 
-    [TestMethod]
-    public void ArtistsDeleted_When_PerformDeleteRequest()
-    {
-        var newArtist = CreateUniqueArtists();
-        var request = new RestRequest("api/Artists");
-        request.AddJsonBody(newArtist);
-        _apiClientService.Post<Artists>(request);
-
-        var deleteRequest = new RestRequest($"api/Artists/{newArtist.ArtistId}");
-        var response = _apiClientService.Delete(deleteRequest);
-
-        Assert.IsTrue(response.IsSuccessful);
+    private Artist createUniqueArtist() {
+        var artists = request().get("api/Artists").as(Artist[].class);
+        var newArtist = new Artist();
+        newArtist.setName(app().getFaker().name().fullName());
+        newArtist.setArtistId(Arrays.stream(artists).mapToInt(Artist::getArtistId).max().orElse(0) + 1);
+        return newArtist;
     }
 
-    [TestMethod]
-    public void ArtistsDeleted_When_PerformGenericDeleteRequest()
-    {
-        var newArtist = CreateUniqueArtists();
-        var request = new RestRequest("api/Artists");
-        request.AddJsonBody(newArtist);
-        _apiClientService.Post<Artists>(request);
-
-        var deleteRequest = new RestRequest($"api/Artists/{newArtist.ArtistId}");
-        var response = _apiClientService.Delete<Artists>(deleteRequest);
-
-        Assert.IsNotNull(response.Data);
-    }
-
-    [TestMethod]
-    public async void ArtistsDeleted_When_PerformGenericDeleteRequestAsync()
-    {
-        var newArtist = CreateUniqueArtists();
-        var request = new RestRequest("api/Artists");
-        request.AddJsonBody(newArtist);
-
-        await _apiClientService.PostAsync<Artists>(request);
-
-        var deleteRequest = new RestRequest($"api/Artists/{newArtist.ArtistId}");
-        
-        var response = await _apiClientService.DeleteAsync<Artists>(deleteRequest);
-
-        Assert.IsNotNull(response.Data);
-    }
-
-    private Artists CreateUniqueArtists()
-    {
-        var getResponse = _apiClientService.Get<List<Artists>>(new RestRequest("api/Artists"));
-        var newArtists = new Artists
-                         {
-                             Name = _fixture.Create<string>(),
-                             ArtistId = getResponse.Data.OrderBy(x => x.ArtistId).Last().ArtistId + 1,
-                         };
-        return newArtists;
-    }
-
-    private Genres CreateUniqueGeneres()
-    {
-        var getResponse = _apiClientService.Get<List<Genres>>(new RestRequest("api/Genres"));
-        var newAlbum = new Genres
-                       {
-                           Name = _fixture.Create<string>(),
-                           GenreId = getResponse.Data.OrderBy(x => x.GenreId).Last().GenreId + 1,
-                       };
-        return newAlbum;
+    private Genre createUniqueGenre() {
+        var genres = request().get("api/Genres").as(Genre[].class);
+        var newGenre = new Genre();
+        newGenre.setName(app().getFaker().music().genre());
+        newGenre.setGenreId(Arrays.stream(genres).mapToInt(Genre::getGenreId).max().orElse(0) + 1);
+        return newGenre;
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-[TestMethod]
-public void ContentPopulated_When_GetAlbums()
-{
-    var request = new RestRequest("api/Albums");
-
-    var response = _apiClientService.Get(request);
-
-    Assert.IsNotNull(response.Content);
+```java
+private RequestSpecification request() {
+    return RestAssured.given()
+            .baseUri(getBaseUri())
+            .basePath(getBasePath());
 }
 ```
-Make a Get request but not convert the response to C# object. The response is returned in its native format- JSON or XML.
-```csharp
-[TestMethod]
-public void DataPopulatedAsList_When_GetGenericAlbums()
-{
-    var request = new RestRequest("api/Albums");
+All requests in the test class start from the same REST Assured request specification. **getBaseUri** and **getBasePath** come from the **ApiTest** base class and return the values of the **apiSettings** section of **testFrameworkSettings.<environment>.json**. The **get**, **post**, **put** and **delete** methods of the specification make the request against the rest of the URL that you pass. **Album**, **Genre** and **Artist** are plain Java classes with the fields of the JSON responses and getters and setters for them.
+```java
+@Test
+public void contentPopulated_When_GetAlbums() {
+    var response = request().get("api/Albums");
 
-    var response = _apiClientService.Get<List<Albums>>(request);
-
-    Assert.AreEqual(347, response.Data.Count);
+    Assert.assertNotNull(response.asString());
 }
 ```
-BELLATRIX can return list of objects. You can access the response's list through Data property.
-```csharp
-var response = _apiClientService.Get<Albums>(request);
-```
-Making GET request and return C# response object.
-```csharp
-[TestMethod]
-public void ContentPopulated_When_GetGenericAlbumsById()
-{
-    var request = new RestRequest("api/Albums/10");
+Make a GET request without converting the response to a Java object. **asString** returns the body in its native format, JSON or XML.
+```java
+@Test
+public void dataPopulatedAsList_When_GetAlbums() {
+    var albums = request().get("api/Albums").as(Album[].class);
 
-    var response = _apiClientService.Get<Albums>(request);
-    
-    Assert.IsNotNull(response.Content);
+    Assert.assertEquals(albums.length, 347);
 }
 ```
-Even when you use the generic methods you have access to the original text response through the Content property.
-```csharp
-[TestMethod]
-public void DataPopulatedAsGenres_When_PutModifiedContent()
-{
-    var request = new RestRequest("api/Albums/11");
+To convert a JSON array, pass an array type to the **as** method. You get a Java array of the converted objects.
+```java
+var album = request().get("api/Albums/10").as(Album.class);
+```
+Make a GET request and convert the response to a Java object. Even then you can keep the response object and read the original text body through **asString**, as in the **contentPopulated_When_GetAlbumById** test.
+```java
+@Test
+public void dataUpdated_When_PutModifiedContent() {
+    var album = request().get("api/Albums/11").as(Album.class);
 
-    var getResponse = _apiClientService.Get<Albums>(request);
+    String updatedTitle = UUID.randomUUID().toString();
+    album.setTitle(updatedTitle);
 
-    var putRequest = new RestRequest("api/Albums/11");
+    request().contentType(ContentType.JSON)
+            .body(album)
+            .put("api/Albums/11");
 
-    string updatedTitle = Guid.NewGuid().ToString();
-    getResponse.Data.Title = updatedTitle;
+    var updatedAlbum = request().get("api/Albums/11").as(Album.class);
 
-    putRequest.AddJsonBody(getResponse.Data);
-
-    _apiClientService.Put<Albums>(putRequest);
-
-    var getUpdatedResponse = _apiClientService.Get<Albums>(request);
-
-    Assert.AreEqual(updatedTitle, getUpdatedResponse.Data.Title);
+    Assert.assertEquals(updatedAlbum.getTitle(), updatedTitle);
 }
 ```
-First we get an existing album. After that we change the Title and create a PUT request. You need to add the changes as JSON body. Use the generic Put method to create a PUT request.
-```csharp
-[TestMethod]
-public void ContentPopulated_When_NewAlbumInsertedViaPost()
-{
-    var newAlbum = CreateUniqueGeneres();
+First we get an existing album. After that we change the title and create a PUT request. Set the content type to JSON and pass the changed object to the **body** method; REST Assured serializes it to JSON. Use the **put** method to make the PUT request.
+```java
+@Test
+public void contentPopulated_When_NewGenreInsertedViaPost() {
+    var newGenre = createUniqueGenre();
 
-    var request = new RestRequest("api/Genres");
-    request.AddJsonBody(newAlbum);
+    var response = request().contentType(ContentType.JSON)
+            .body(newGenre)
+            .post("api/Genres");
 
-    var response = _apiClientService.Post(request);
-
-    Assert.IsNotNull(response.Content);
+    Assert.assertNotNull(response.asString());
 }
 ```
-Create a new album. Create a POST request and add the new object as JSON body. Use the non-generic Post method to make the POST request. Access the native text response through Content property.
-```csharp
-var response = _apiClientService.Post<Genres>(request);
+Create a new genre. Create a POST request and add the new object as JSON body. Use the **post** method to make the POST request. Read the native text response through **asString**.
+```java
+var createdGenre = request().contentType(ContentType.JSON)
+        .body(newGenre)
+        .post("api/Genres")
+        .as(Genre.class);
 ```
-Use the generic Post version to get a converted response to C# object.
-```csharp
-[TestMethod]
-public void ArtistsDeleted_When_PerformDeleteRequest()
-{
-    var newArtist = CreateUniqueArtists();
-    var request = new RestRequest("api/Artists");
-    request.AddJsonBody(newArtist);
-    _apiClientService.Post<Artists>(request);
-    
-    var deleteRequest = new RestRequest($"api/Artists/{newArtist.ArtistId}");
-    var response = _apiClientService.Delete(deleteRequest);
+Call **as** on the POST response to convert it to a Java object.
+```java
+@Test
+public void artistDeleted_When_PerformDeleteRequest() {
+    var newArtist = createUniqueArtist();
+    request().contentType(ContentType.JSON)
+            .body(newArtist)
+            .post("api/Artists");
 
-    Assert.IsTrue(response.IsSuccessful);
+    var response = request().delete("api/Artists/" + newArtist.getArtistId());
+
+    Assert.assertEquals(response.statusCode() / 100, 2);
 }
 ```
-First create a new artist and post it. Create a delete request to remove it.
-```csharp
-var deleteRequest = new RestRequest($"api/Artists/{newArtist.ArtistId}");
-var response = _apiClientService.Delete<Artists>(deleteRequest);
+First create a new artist and post it. Then make a DELETE request to remove it and check that the status code is in the 2xx range.
+```java
+newGenre.setName(app().getFaker().music().genre());
 ```
-Use a generic version of the Delete to convert the response to C# object.
-```csharp
-[TestMethod]
-public async void ArtistsDeleted_When_PerformGenericDeleteRequestAsync()
-{
-    var newArtist = CreateUniqueArtists();
-    var request = new RestRequest("api/Artists");
-    request.AddJsonBody(newArtist);
-
-    await _apiClientService.PostAsync<Artists>(request);
-
-    var deleteRequest = new RestRequest($"api/Artists/{newArtist.ArtistId}");
-
-    var response = await _apiClientService.DeleteAsync<Artists>(deleteRequest);
-
-    Assert.IsNotNull(response.Data);
-}
-```
-All BELLATRIX client API methods have an async version. Your test should be marked as async. Use the PostAsync. Should use the await operator. Use the DeleteAsync. Should use the await operator.
+The **app()** method of **ApiTest** gives you the BELLATRIX **App** service. Its **getFaker** method returns a [Java Faker](https://github.com/DiUS/java-faker) instance that you can use to generate unique test data.

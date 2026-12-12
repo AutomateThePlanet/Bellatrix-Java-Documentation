@@ -12,92 +12,54 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[BrowserStack(BrowserType.Chrome,
-    "62",
-    "Windows",
-    "10",
-    Lifecycle.ReuseIfStarted,
-    captureNetworkLogs: true,
-    captureVideo: true,
-    consoleLogType: BrowserStackConsoleLogType.Verbose,
-    debug: true,
-    build: "myUniqueBuildName")]
-public class BrowserStackTests : WebTest
-{
-    [TestMethod]
-    public void PromotionsPageOpened_When_PromotionsButtonClicked()
-    {
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
+```java
+@ExecutionBrowser(browser = Browser.CHROME, lifecycle = Lifecycle.REUSE_IF_STARTED)
+public class BrowserStackTests extends WebTest {
+    @Test
+    public void promotionsPageOpened_When_PromotionsButtonClicked() {
+        app().navigate().to("http://demos.bellatrix.solutions/");
 
-        var promotionsLink = App.ElementCreateService.CreateByLinkText<Anchor>("Promotions");
+        var promotionsLink = app().create().byLinkText(Anchor.class, "Promotions");
 
-        promotionsLink.Click();
-    }
-
-    [TestMethod]
-    [BrowserStack(BrowserType.Chrome, "62", "Windows", "10", DesktopWindowSize._1280_1024, Lifecycle.ReuseIfStarted)]
-    public void BlogPageOpened_When_PromotionsButtonClicked()
-    {
-        App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
-
-        var blogLink = App.ElementCreateService.CreateByLinkText<Anchor>("Blog");
-
-        blogLink.Click();
+        promotionsLink.click();
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-[BrowserStack(BrowserType.Chrome,
-    "62",
-    "Windows",
-    "10",
-    Lifecycle.ReuseIfStarted,
-    captureNetworkLogs: true,
-    captureVideo: true,
-    consoleLogType: BrowserStackConsoleLogType.Verbose,
-    debug: true,
-    build: "myUniqueBuildName")]
-```
-To execute BELLATRIX tests in BrowserStack cloud, you should use the BrowserStack attribute instead of Browser. BrowserStack has the same parameters as Browser but adds to additional ones- browser version, platform type, platform version, captureNetworkLogs, consoleLogType, build and debug. The last five are optional and have default values. As with the Browser attribute you can override the class behaviour on Test level.
-```csharp
-[TestMethod]
-[BrowserStack(BrowserType.Chrome, "62", "Windows", "10", DesktopWindowSize._1280_1024, Lifecycle.ReuseIfStarted)]
-public void BlogPageOpened_When_PromotionsButtonClicked()
-{
-    App.NavigationService.Navigate("http://demos.bellatrix.solutions/");
-
-    var blogLink = App.ElementCreateService.CreateByLinkText<Anchor>("Blog");
-
-    blogLink.Click();
-}
-```
-As mentioned if you use the BrowserStack attribute on method level it overrides the class settings.
-```csharp
-[BrowserStack(BrowserType.Chrome, "62", "Windows", "10", 1000, 500, Lifecycle.ReuseIfStarted)]
-```
-```csharp
-[BrowserStack(BrowserType.Chrome, "62", "Windows", "10", MobileWindowSize._320_568, Lifecycle.ReuseIfStarted)]
-```
-```csharp
-[BrowserStack(BrowserType.Chrome, "62", "Windows", "10", TabletWindowSize._600_1024, Lifecycle.ReuseIfStarted)]
-```
-As you can see with the BrowserStack attribute we can change the browser window size again.
+The test code is the same as for a local run. Whether the browser starts locally, in a Selenium Grid or in BrowserStack is decided only by the configuration described below. The **ExecutionBrowser** annotation sets the browser type, the lifecycle and, optionally, the window **width** and **height**, just like in every other test class. BELLATRIX sets the BrowserStack session name to the full name of the test (class and method).
 
 Configuration
 -------------
+In the **testFrameworkSettings.<env>.json** file, set the **executionType** in the **webSettings** section to **browserstack**.
 ```json
-"browserStack": {
-   "pageLoadTimeout": "30",
-   "scriptTimeout": "1",
-   "artificialDelayBeforeAction": "0",
-   "gridUri":  "http://hub-cloud.browserstack.com/wd/hub/",
-   "user": "soioa1",
-   "key":  "pnFG3Ky2yLZ5muB1p46P"
+"webSettings": {
+    "executionType": "browserstack"
 }
 ```
-You can find a dedicated section about SauceLabs in **testFrameworkSettings.json** file under the **webSettings** section. There you can set the grid URL, credentials and set some additional timeouts.
+Then add an entry to the **gridSettings** array whose **providerName** matches the execution type.
+```json
+"gridSettings": [
+    {
+        "providerName": "browserstack",
+        "url": "https://{env_browserstack_user}:{env_browserstack_key}@hub.browserstack.com/wd/hub",
+        "optionsName": "bstack:options",
+        "arguments": [
+            {
+                "os": "Windows",
+                "osVersion": "11",
+                "browserVersion": "latest",
+                "resolution": "1280x800",
+                "projectName": "bellatrix",
+                "buildName": "{randomNumber}",
+                "debug": "true"
+            }
+        ]
+    }
+]
+```
+- **url** is the BrowserStack hub. A **{env_<name>}** placeholder in the URL is replaced with the value of the environment variable **<name>** (written in lower case), so your user name and access key stay out of the file.
+- **optionsName** is the name of the capability that holds the BrowserStack options, **bstack:options**.
+- Every key in **arguments** is added to **bstack:options**. A value that starts with **{env_** is read from an environment variable as well.
+- For every argument whose name contains **build**, BELLATRIX uses the build name from the **buildName** system property (for example **-DbuildName=nightly**) or, when it is not set, the **buildName** property in **application.properties**. If that value is **{randomNumber}**, BELLATRIX generates a unique build name. Set one of the two when you use a build argument.
