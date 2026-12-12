@@ -12,36 +12,32 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-public class VideoRecordingTests : DesktopTest
-{
-  [TestMethod]
-  public void MessageChanged_When_ButtonHovered_Wpf()
-  {
-      var button = App.ElementCreateService.CreateByName<Button>("E Button");
+```java
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class VideoRecordingTests extends DesktopTest {
+    @Test
+    public void messageChanged_When_ButtonHovered_Wpf() {
+        var button = app().create().byName(Button.class, "E Button");
 
-      button.Hover();
+        button.hover();
 
-      var label = App.ElementCreateService.CreateByName<Button>("ebuttonHovered");
-      Assert.AreEqual("ebuttonHovered", label.InnerText);
-  }
+        var label = app().create().byName(Button.class, "ebuttonHovered");
+        Assert.assertEquals(label.getText(), "ebuttonHovered");
+    }
 }
 ```
 
 Explanations
 ------------
-If it is turned on the engine will capture video for every test and keep them in case the test failed.
+If it is turned on the engine will capture video for every test and keep them in case the test failed. The videos are recorded by the **DesktopVideoPlugin**, which the **DesktopTest** base class registers for you.
 
 Configuration
 -------------
-If you open the **testFrameworkSettings.json** file, you find the **videoRecordingSettings** section that controls this behaviour.
+If you open the **testFrameworkSettings.\<env\>.json** file, you find the video properties under the **desktopSettings** section that control this behaviour.
 ```json
-"videoRecordingSettings": {
-       "isEnabled": "true",
-        "waitAfterFinishRecordingMilliseconds": "500",
-        "filePath": "C:\\Troubleshooting\\Videos"
+"desktopSettings": {
+    "videosOnFailEnabled": "true",
+    "videosSaveLocation": "${user.home}/BELLATRIX/videos"
 }
 ```
-You can turn off the making of videos for all tests and specify where the videos to be saved. **waitAfterFinishRecordingMilliseconds** adds some time to the end of the test, making the video not going black immediately. In the extensibility chapters read more about how you can create custom video recorder or change the saving strategy.
+You can turn off the making of videos for all tests and specify where the videos to be saved. In the extensibility chapters read more about how you can create custom video recorder or change the saving strategy.

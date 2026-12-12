@@ -9,382 +9,141 @@ anchors:
   example: Example
   explanations: Explanations
   bdd-logging: BDD Logging
-  all-available-layout-assertion-methods: All Available Methods
+  all-available-layout-validation-methods: All Available Methods
 ---
 Example
 -------
-```csharp
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-public class LayoutTestingTests : DesktopTest
-{
-    [TestMethod]
-    public void CommonActionsWithDesktopControls_Wpf()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("E Button");
-        var calendar = App.ElementCreateService.CreateByAutomationId<Calendar>("calendar");
-        var radioButton = App.ElementCreateService.CreateByName<RadioButton>("RadioButton");
-        var selectedRadioButton = App.ElementCreateService.CreateByName<RadioButton>("SelectedRadioButton");
+```java
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class LayoutTestingTests extends DesktopTest {
+    @Test
+    public void commonActionsWithDesktopControls_Wpf() {
+        var button = app().create().byName(Button.class, "E Button");
+        var calendar = app().create().byAutomationId(DesktopComponent.class, "calendar");
+        var calendarDay = calendar.createByClass(Button.class, "CalendarDayButton");
+        var radioButton = app().create().byName(RadioButton.class, "RadioButton");
+        var selectedRadioButton = app().create().byName(RadioButton.class, "SelectedRadioButton");
 
-        button.AssertAboveOf(calendar);
+        button.above(calendar).validate();
 
-        button.AssertAboveOf(calendar, 106);
-        button.AssertAboveOfGreaterThan(calendar, 100);
-        button.AssertAboveOfGreaterThanOrEqual(calendar, 106);
-        button.AssertAboveOfLessThan(calendar, 110);
-        button.AssertAboveOfLessThanOrEqual(calendar, 106);
+        button.above(calendar).equal(106).validate();
+        button.above(calendar).greaterThan(100).validate();
+        button.above(calendar).greaterThanOrEqual(106).validate();
+        button.above(calendar).lessThan(110).validate();
+        button.above(calendar).lessThanOrEqual(106).validate();
 
-        button.AssertNearTopOfGreaterThan(calendar, 100);
-        button.AssertNearTopOfGreaterThanOrEqual(calendar, 106);
-        button.AssertNearTopOfLessThan(calendar, 107);
-        button.AssertNearTopOfLessThanOrEqual(calendar, 106);
+        calendar.below(button).validate();
+        selectedRadioButton.below(radioButton).validate();
 
-        button.AssertAboveOfApproximate(calendar, 105, percent: 10);
+        radioButton.alignedHorizontallyTop(button).validate();
 
-        button.AssertAboveOfBetween(calendar, 100, 115);
+        radioButton.alignedVerticallyLeft(selectedRadioButton).validate();
+        radioButton.alignedVerticallyCentered(selectedRadioButton).validate();
+        radioButton.alignedVerticallyRight(selectedRadioButton).validate();
 
-        saturnVAnchor.AssertNearBottomRightOf(sortDropDown);
-        sortDropDown.AssertNearTopLeftOf(saturnVAnchor);
+        calendarDay.inside(calendar).validate();
 
-        LayoutAssert.AssertAlignedHorizontallyAll(button, button1);
-        LayoutAssert.AssertAlignedHorizontallyCentered(protonRocketAnchor, protonMAnchor, saturnVAnchor);
-        LayoutAssert.AssertAlignedHorizontallyBottom(protonRocketAnchor, protonMAnchor, saturnVAnchor);
-        
-        LayoutAssert.AssertAlignedVerticallyLeft(radioButton, selectedRadioButton);
-
-        LayoutAssert.AssertAlignedVerticallyCentered(radioButton, selectedRadioButton);
-        LayoutAssert.AssertAlignedVerticallyRight(radioButton, selectedRadioButton);
-
-        firstNumber.AssertInsideOf(calendar);
-
-        button.AssertHeightLessThan(100);
-        button.AssertWidthBetween(70, 80);
+        button.height().lessThan(100).validate();
     }
 }
 ```
 
 Explanations
 ------------
-Layout testing is a module from BELLATRIX that allows you to test the responsiveness of your app.
-```csharp
-using Bellatrix.Layout;
+Layout testing is a module from BELLATRIX that allows you to test the position and the size of the controls of your app. The layout validation methods are available on every desktop component, because **DesktopComponent** extends **LayoutComponentValidationsBuilder** from the **bellatrix.layout** module, which comes with the desktop module. You do not need any additional imports in your tests.
+```java
+button.above(calendar).validate();
 ```
-You need to add a using statement to Bellatrix.Layout
-```csharp
-[App(Constants.WpfAppPath, MobileWindowSize._360_640,  Lifecycle.RestartEveryTime)]
-```
-```csharp
-[App(Constants.WpfAppPath, TabletWindowSize._600_1024,  Lifecycle.RestartEveryTime)]
-```
-```csharp
-[App(Constants.WpfAppPath, width: 600, height: 900, behavior: Lifecycle.RestartEveryTime)]
-```
-```csharp
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-```
-After that 100 assertion extensions methods are available to you to check the exact position of your desktop elements. App attribute gives you the option to resize your browser window so that you can test the rearrangement of the elements on your screens. To make it, even more, easier for you, we included a couple of enums containing the most popular desktop, mobile and tablet resolutions. Of course, you always have the option to set a custom size.
-```csharp
-button.AssertAboveOf(calendar);
-```
-Depending on what you want to check, BELLATRIX gives lots of options. You can test px perfect or just that some element is below another. Check that the button is above the calendar.
-```csharp
-button.AssertAboveOf(calendar, 106);
+Depending on what you want to check, BELLATRIX gives lots of options. You can test px perfect or just that some element is below another. Check that the button is above the calendar. Each check starts with a builder method such as **above** and is executed by the **validate()** method at the end of the chain.
+```java
+button.above(calendar).equal(106).validate();
 ```
 Assert with the exact distance between them.
-All layout assertion methods throw LayoutAssertFailedException if the check is not successful with beatified troubleshooting message:
-/########################################
-
-            control (Name = E Button) should be 41 px above of control (name = calendar) but was 42 px.
-
-/########################################
-```csharp
-button.AssertAboveOfGreaterThan(calendar, 100);
-button.AssertAboveOfGreaterThanOrEqual(calendar, 106);
-button.AssertAboveOfLessThan(calendar, 110);
-button.AssertAboveOfLessThanOrEqual(calendar, 106);
+All layout validation methods throw **AssertionError** if the check is not successful, with a troubleshooting message such as:
+```text
+Button (name = E Button) should be above of DesktopComponent (automationId calendar) = 106 px expected [true] but found [false]
 ```
-For each available method you have variations of it such as, >, >=, <, <=, between and approximate to some expected value by specified %.
-```csharp
-button.AssertNearTopOfGreaterThan(calendar, 100);
-button.AssertNearTopOfGreaterThanOrEqual(calendar, 106);
-button.AssertNearTopOfLessThan(calendar, 107);
-button.AssertNearTopOfLessThanOrEqual(calendar, 106);
+```java
+button.above(calendar).greaterThan(100).validate();
+button.above(calendar).greaterThanOrEqual(106).validate();
+button.above(calendar).lessThan(110).validate();
+button.above(calendar).lessThanOrEqual(106).validate();
 ```
-All assertions have alternative names containing the word 'Near'. We added them to make your tests more readable depending on your preference.
-```csharp
-button.AssertAboveOfApproximate(calendar, 105, percent: 10);
+For each available method you have comparisons such as >, >=, <, <=.
+```java
+calendar.below(button).validate();
+selectedRadioButton.below(radioButton).validate();
 ```
-The expected distance is ~40px with 10% tolerance
-```csharp
-button.AssertAboveOfBetween(calendar, 100, 115);
+You can assert the position of elements against each other in the directions above, below, right and left.
+```java
+radioButton.alignedHorizontallyTop(button).validate();
 ```
-The expected px distance is between 100 and 115 px.
-```csharp
-saturnVAnchor.AssertNearBottomRightOf(sortDropDown);
-sortDropDown.AssertNearTopLeftOf(saturnVAnchor);
+You can test whether different elements are aligned correctly.
+```java
+radioButton.alignedVerticallyLeft(selectedRadioButton).validate();
+radioButton.alignedVerticallyCentered(selectedRadioButton).validate();
+radioButton.alignedVerticallyRight(selectedRadioButton).validate();
 ```
-You can assert the position of elements again each other in all directions- above, below, right, left, top right, top left, below left, below right.
-```csharp
-LayoutAssert.AssertAlignedHorizontallyAll(button, button1);
-LayoutAssert.AssertAlignedHorizontallyCentered(protonRocketAnchor, protonMAnchor, saturnVAnchor);
-LayoutAssert.AssertAlignedHorizontallyBottom(protonRocketAnchor, protonMAnchor, saturnVAnchor);
-```
-You can tests whether different elements are aligned correctly.
-```csharp
-LayoutAssert.AssertAlignedVerticallyLeft(radioButton, selectedRadioButton);
-LayoutAssert.AssertAlignedVerticallyCentered(radioButton, selectedRadioButton);
-LayoutAssert.AssertAlignedVerticallyRight(radioButton, selectedRadioButton);
-```
-You can check vertical alignment as well.
-```csharp
-firstNumber.AssertInsideOf(calendar);
+You can check vertical alignment as well. You can pass as many elements as you like.
+```java
+calendarDay.inside(calendar).validate();
 ```
 You can check that some element is inside in another.
-```csharp
-button.AssertHeightLessThan(100);
-button.AssertWidthBetween(70, 80);
+```java
+button.height().lessThan(100).validate();
 ```
-Verify the height and width of elements.
+Verify the height of elements.
 
 BDD Logging
 -----------
-All layout assertion methods have full BDD logging support. Below you can find the generated BDD log. Of course if you use BELLATRIX page objects the log looks even better as mentioned in previous chapters.
+All layout validation methods broadcast a readable message after a successful check. The **DesktopTest** base class does not print these messages by default. To add them to the test log, call **LayoutValidationsBddLogging.addPlugin()**, for example in the **beforeAll** method of your test class.
 
-```text
->Start Test
->Class = LayoutTestingTests Name = TestPageLayout
->Assert control (Name = Transfer Button) is above of control (automationId = calendar).
->Assert control (Name = Transfer Button) is 42 px above of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is >40 px above of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is >=41 px above of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is <50 px above of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is <=43 px above of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is >40 px near top of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is >=41 px near top of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is <50 px near top of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is <=43 px near top of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is 40 px above of control (automationId = TransferCalendar). (10% tolerance)
->Assert control (Name = Transfer Button) is 30-50 px above of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is near bottom of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is near right of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is near top of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is near left of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is left inside of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is right inside of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is top inside of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) is bottom inside of control (automationId = TransferCalendar).
->Assert control (Name = Transfer Button) height is <100 px.
->Assert control (Name = Transfer Button) width is 50-70 px.
+```java
+@Override
+protected void beforeAll() throws Exception {
+    LayoutValidationsBddLogging.addPlugin();
+}
 ```
 
-All Available Layout Assertion Methods
+Then the log contains entries such as:
+
+```text
+validate Button (name = E Button) is above of DesktopComponent (automationId calendar)
+validate Button (name = E Button) is above of DesktopComponent (automationId calendar) = 106 px
+validate Button (name = E Button) is above of DesktopComponent (automationId calendar) > 100 px
+```
+
+All Available Layout Validation Methods
 --------------------------------------
 
-### AssertWidth ###
-- AssertWidthBetween
-- AssertWidthGreaterThan
-- AssertWidthGreaterThanOrEqual
-- AssertWidthLessThan
-- AssertWidthLessThanOrEqual
-- AssertWidthApproximate
+### Validation Properties ###
+- above
+- below
+- right
+- left
+- inside
+- topInside
+- bottomInside
+- rightInside
+- leftInside
+- height
 
-### AssertHeight ###
-- AssertHeightBetween
-- AssertHeightGreaterThan
-- AssertHeightGreaterThanOrEqual
-- AssertHeightLessThan
-- AssertHeightLessThanOrEqual
-- AssertHeightApproximate
+### Comparison Methods ###
+- equal
+- greaterThan
+- greaterThanOrEqual
+- lessThan
+- lessThanOrEqual
 
-### AssertAboveOf ###
-- AssertAboveOf
-- AssertAboveOfBetween
-- AssertAboveOfGreaterThan
-- AssertAboveOfGreaterThanOrEqual
-- AssertAboveOfLessThan
-- AssertAboveOfLessThanOrEqual
-- AssertAboveOfApproximate
+### Alignment Validation ###
+- alignedHorizontallyAll
+- alignedHorizontallyTop
+- alignedHorizontallyCentered
+- alignedHorizontallyBottom
+- alignedVerticallyAll
+- alignedVerticallyLeft
+- alignedVerticallyCentered
+- alignedVerticallyRight
 
-### AssertBelowOf ###
-- AssertBelowOf
-- AssertBelowOfBetween
-- AssertBelowOfGreaterThan
-- AssertBelowOfGreaterThanOrEqual
-- AssertBelowOfLessThan
-- AssertBelowOfLessThanOrEqual
-- AssertBelowOfApproximate
-
-### AssertRightOf ###
-- AssertRightOf
-- AssertRightOfBetween
-- AssertRightOfGreaterThan
-- AssertRightOfGreaterThanOrEqual
-- AssertRightOfLessThan
-- AssertRightOfLessThanOrEqual
-- AssertRightOfApproximate
-
-### AssertLeftOf ### 
-- AssertLeftOfBetween
-- AssertLeftOfGreaterThan
-- AssertLeftOfGreaterThanOrEqual
-- AssertLeftOfLessThan
-- AssertLeftOfLessThanOrEqual
-- AssertLeftOfApproximate
-
-### AssertNearTopOf ### 
-- AssertNearTopOf
-- AssertNearTopOfBetween
-- AssertNearTopOfGreaterThan
-- AssertNearTopOfGreaterThanOrEqual
-- AssertNearTopOfLessThan
-- AssertNearTopOfLessThanOrEqual
-- AssertNearTopOfApproximate
-
-### AssertNearLeftOf ### 
-- AssertNearLeftOf
-- AssertNearLeftOfBetween
-- AssertNearLeftOfGreaterThan
-- AssertNearLeftOfGreaterThanOrEqual
-- AssertNearLeftOfLessThan
-- AssertNearLeftOfLessThanOrEqual
-- AssertNearLeftOfApproximate
-
-### AssertNearRightOf ###
-- AssertNearRightOf
-- AssertNearRightOfBetween
-- AssertNearRightOfGreaterThan
-- AssertNearRightOfGreaterThanOrEqual
-- AssertNearRightOfLessThan
-- AssertNearRightOfLessThanOrEqual
-- AssertNearRightOfApproximate
-
-### AssertNearTopLeftOf ### 
-- AssertNearTopLeftOf
-- AssertNearTopLeftOfBetween
-- AssertNearTopLeftOfGreaterThan
-- AssertNearTopLeftOfGreaterThanOrEqual
-- AssertNearTopLeftOfLessThan
-- AssertNearTopLeftOfLessThanOrEqual
-- AssertNearTopLeftOfApproximate
-
-### AssertNearTopRightOf ### 
-- AssertNearTopRightOf
-- AssertNearTopRightOfBetween
-- AssertNearTopRightOfGreaterThan
-- AssertNearTopRightOfGreaterThanOrEqual
-- AssertNearTopRightOfLessThan
-- AssertNearTopRightOfLessThanOrEqual
-- AssertNearTopRightOfApproximate
-
-### AssertNearBottomOf ### 
-- AssertNearBottomOf
-- AssertNearBottomOfBetween
-- AssertNearBottomOfGreaterThan
-- AssertNearBottomOfGreaterThanOrEqual
-- AssertNearBottomOfLessThan
-- AssertNearBottomOfLessThanOrEqual
-- AssertNearBottomOfApproximate
-
-### AssertNearBottomLeftOf ### 
-- AssertNearBottomLeftOfBetween
-- AssertNearBottomLeftOfGreaterThan
-- AssertNearBottomLeftOfGreaterThanOrEqual
-- AssertNearBottomLeftOfLessThan
-- AssertNearBottomLeftOfLessThanOrEqual
-- AssertNearBottomLeftOfApproximate
-
-### AssertNearBottomRightOf ### 
-- AssertNearBottomRightOf
-- AssertNearBottomRightOfBetween
-- AssertNearBottomRightOfGreaterThan
-- AssertNearBottomRightOfGreaterThanOrEqual
-- AssertNearBottomRightOfLessThan
-- AssertNearBottomRightOfLessThanOrEqual
-- AssertNearBottomRightOfApproximate
-
-### AssertTopInsideOf ### 
-- AssertTopInsideOf
-- AssertTopInsideOfBetween
-- AssertTopInsideOfGreaterThan
-- AssertTopInsideOfGreaterThanOrEqual
-- AssertTopInsideOfLessThan
-- AssertTopInsideOfLessThanOrEqual
-- AssertTopInsideOfApproximate
-
-### AssertBottomInsideOf ### 
-- AssertBottomInsideOf
-- AssertBottomInsideOfBetween
-- AssertBottomInsideOfGreaterThan
-- AssertBottomInsideOfGreaterThanOrEqual
-- AssertBottomInsideOfLessThan
-- AssertBottomInsideOfLessThanOrEqual
-- AssertBottomInsideOfApproximate
-
-### AssertRightInsideOf ### 
-- AssertRightInsideOf
-- AssertRightInsideOfBetween
-- AssertRightInsideOfGreaterThan
-- AssertRightInsideOfGreaterThanOrEqual
-- AssertRightInsideOfLessThan
-- AssertRightInsideOfLessThanOrEqual
-- AssertRightInsideOfApproximate
-
-### AssertLeftInsideOf ### 
-- AssertLeftInsideOf
-- AssertLeftInsideOfBetween
-- AssertLeftInsideOfGreaterThan
-- AssertLeftInsideOfGreaterThanOrEqual
-- AssertLeftInsideOfLessThan
-- AssertLeftInsideOfLessThanOrEqual
-- AssertLeftInsideOfApproximate
-
-### AssertTopLeftInsideOf ### 
-- AssertTopLeftInsideOf
-- AssertTopLeftInsideOfBetween
-- AssertTopLeftInsideOfGreaterThan
-- AssertTopLeftInsideOfGreaterThanOrEqual
-- AssertTopLeftInsideOfLessThan
-- AssertTopLeftInsideOfLessThanOrEqual
-- AssertTopLeftInsideOfApproximate
-
-### AssertTopRightInsideOf ### 
-- AssertTopRightInsideOf
-- AssertTopRightInsideOfBetween
-- AssertTopRightInsideOfGreaterThan
-- AssertTopRightInsideOfGreaterThanOrEqual
-- AssertTopRightInsideOfLessThan
-- AssertTopRightInsideOfLessThanOrEqual
-- AssertTopRightInsideOfApproximate
-
-### AssertBottomLeftInsideOf ### 
-- AssertBottomLeftInsideOfBetween
-- AssertBottomLeftInsideOfGreaterThan
-- AssertBottomLeftInsideOfGreaterThanOrEqual
-- AssertBottomLeftInsideOfLessThan
-- AssertBottomLeftInsideOfLessThanOrEqual
-- AssertBottomLeftInsideOfApproximate
-
-### AssertBottomRightInsideOf ### 
-- AssertBottomRightInsideOfLessThan
-- AssertBottomRightInsideOfLessThanOrEqual
-- AssertBottomRightInsideOfApproximate
-- AssertBottomRightInsideOfBetween
-- AssertBottomRightInsideOfGreaterThan
-- AssertBottomRightInsideOfGreaterThanOrEqual
-
-### AssertCenteredInsideOf ### 
-- AssertCenteredInsideOf
-- AssertCenteredInsideOfBetween
-- AssertCenteredInsideOfGreaterThan
-- AssertCenteredInsideOfGreaterThanOrEqual
-- AssertCenteredInsideOfLessThan
-- AssertCenteredInsideOfLessThanOrEqual
-- AssertCenteredInsideOfApproximate
-
-### AssertAlignedVerticallyAll ### 
-- AssertAlignedVerticallyCentered
-- AssertAlignedVerticallyRight
-- AssertAlignedVerticallyLeft
-- AssertAlignedHorizontallyAll
-- AssertAlignedHorizontallyCentered
-- AssertAlignedHorizontallyTop
-- AssertAlignedHorizontallyBottom
+### Build Validation ###
+- validate

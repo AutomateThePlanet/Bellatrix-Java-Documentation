@@ -11,74 +11,56 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestMethod]
-public void CommonActionsWithDesktopControls_Wpf()
-{
-    var calendar = App.ElementCreateService.CreateByAutomationId<Calendar>("calendar");
+```java
+@Test
+public void commonActionsWithDesktopControls_Wpf() {
+    var button = app().create().byName(Button.class, "E Button");
 
-    calendar.ValidateIsNotDisabled();
+    button.validateNotDisabled();
 
-    var checkBox = App.ElementCreateService.CreateByName<CheckBox>("BellaCheckBox");
+    var checkBox = app().create().byName(CheckBox.class, "BellaCheckBox");
 
-    checkBox.Check();
+    checkBox.check();
 
-    checkBox.ValidateIsChecked();
+    checkBox.validateIsChecked();
 
-    var comboBox = App.ElementCreateService.CreateByAutomationId<ComboBox>("select");
+    var comboBox = app().create().byAutomationId(ComboBox.class, "select");
 
-    comboBox.SelectByText("Item2");
+    comboBox.selectByText("Item2");
 
-    Assert.AreEqual("Item2", comboBox.InnerText);
+    comboBox.validateTextIs("Item2");
 
-    var label = App.ElementCreateService.CreateByName<Label>("Result Label");
+    var radioButton = app().create().byName(RadioButton.class, "RadioButton");
 
-    label.ValidateIsVisible();
+    radioButton.click();
 
-    var radioButton = App.ElementCreateService.CreateByName<RadioButton>("RadioButton");
-
-    radioButton.Click();
-
-    radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2);
-
-	Bellatrix.Assertions.Assert.Multiple(
-        () => radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2),
-        () => checkBox.ValidateIsChecked(),
-        () => Assert.AreEqual("Item2", comboBox.InnerText));
+    radioButton.validateIsChecked();
 }
 ```
 
 Explanations
 ------------
-```csharp
-calendar.ValidateIsNotDisabled();
-//Assert.AreEqual(false, calendar.IsDisabled);
+```java
+button.validateNotDisabled();
+// Assert.assertFalse(button.isDisabled());
 ```
-We can assert weather the control is disabled. The different BELLATRIX desktop elements classes contain lots of these properties which are a representation of the most important app element attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. This is so because most unit testing frameworks are created for much simpler and shorter unit tests. In next chapter, there is information how BELLATRIX solves the problems with the introduction of Validate methods. If the bellow assertion fails the following message is displayed: "*Message: Assert.AreEqual failed. Expected:<false>. Actual:<true>.*" You can guess what happened, but you do not have information which element failed and on which page. 
-If we use the Validate extension methods, BELLATRIX waits some time for the condition to pass. After this period if it is not successful, a beatified meaningful exception message is displayed: "*The control should be disabled but it was NOT.*"
-```csharp
- var checkBox = App.ElementCreateService.CreateByName<CheckBox>("BellaCheckBox");
+We can assert whether the control is disabled. The different BELLATRIX desktop component classes contain lots of these methods which are a representation of the most important app element attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. This is so because most unit testing frameworks are created for much simpler and shorter unit tests. If the commented assertion fails the following message is displayed: "*expected [false] but found [true]*". You can guess what happened, but you do not have information which element failed and on which page.
+If we use the **validate** methods and the condition is not met, BELLATRIX fails the test with an **AssertionError** that names the component and its locator.
+```java
+var checkBox = app().create().byName(CheckBox.class, "BellaCheckBox");
 
-checkBox.ValidateIsChecked();
+checkBox.validateIsChecked();
 ```
-Here we assert that the checkbox is checked. On fail the following message is displayed: "*Message: Assert.IsTrue failed.*" Cannot learn much about what happened.
-Now if we use the ValidateIsChecked method and the assertion does not succeed the following error message is displayed: "*The control should be checked but was NOT.*"
-```csharp
-var label = App.ElementCreateService.CreateByName<Label>("Result Label");
-label.ValidateIsVisible();
+Here we assert that the checkbox is checked. With a normal assertion, on fail the following message is displayed: "*expected [true] but found [false]*". Cannot learn much about what happened.
+Now if we use the **validateIsChecked** method and the assertion does not succeed the following error message is displayed: "*The CheckBox (name = BellaCheckBox) should be 'checked' but wasn't. The test failed*"
+```java
+var comboBox = app().create().byAutomationId(ComboBox.class, "select");
+comboBox.validateTextIs("Item2");
 ```
-See if the element is present or not using the IsPresent property.
-```csharp
-var radioButton = App.ElementCreateService.CreateByName<RadioButton>("RadioButton");
-radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2);
+Assert that the proper item is selected from the combobox items.
+```java
+var radioButton = app().create().byName(RadioButton.class, "RadioButton");
+radioButton.validateIsChecked();
 ```
-By default, all Validate methods have 5 seconds timeout. However, you can specify a custom timeout and sleep interval (period for checking again).
-```csharp
-Bellatrix.Assertions.Assert.Multiple(
-        () => radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2),
-        () => checkBox.ValidateIsChecked(),
-        () => Assert.AreEqual("Item2", comboBox.InnerText));
-```
-You can execute multiple validate assertions failing only once viewing all results.
-
-BELLATRIX provides you with a full BDD logging support for Validate assertions and gives you a way to hook your logic in multiple places.
+The validate methods do not accept a timeout argument. How long BELLATRIX waits before it fails the validation is controlled by the **validationsTimeout** and **sleepInterval** values (in seconds) in the **desktopSettings.timeoutSettings** section of the **testFrameworkSettings.\<env\>.json** file.
+BELLATRIX provides you with a full BDD logging support for **validate** assertions and gives you a way to hook your logic in multiple places.

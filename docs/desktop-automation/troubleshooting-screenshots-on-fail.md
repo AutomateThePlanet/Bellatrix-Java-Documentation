@@ -12,34 +12,32 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[App(Constants.WpfAppPath, AppBehavior.RestartEveryTime)]
-public class AppScreenshotsOnFailTests : DesktopTest
-{
-    [TestMethod]
-    public void MessageChanged_When_ButtonHovered_Wpf()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("E Button");
+```java
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class AppScreenshotsOnFailTests extends DesktopTest {
+    @Test
+    public void messageChanged_When_ButtonHovered_Wpf() {
+        var button = app().create().byName(Button.class, "E Button");
 
-        button.Hover();
+        button.hover();
 
-        var label = App.ElementCreateService.CreateByName<Button>("ebuttonHovered");
-        Assert.AreEqual("ebuttonHovered", label.InnerText);
+        var label = app().create().byName(Button.class, "ebuttonHovered");
+        Assert.assertEquals(label.getText(), "ebuttonHovered");
     }
 }
 ```
 
 Explanations
-If it is turned on the engine will capture a screenshot in case the test failed.
+------------
+If it is turned on the engine will capture a screenshot in case the test failed. The screenshots are taken by the **DesktopScreenshotPlugin**, which the **DesktopTest** base class registers for you.
 
 Configuration
 -------------
-If you open the **testFrameworkSettings.json** file, you find the screenshotsSettings section that controls this behaviour.
+If you open the **testFrameworkSettings.\<env\>.json** file, you find the screenshot properties under the **desktopSettings** section that control this behaviour.
 ```json
-"screenshotsSettings": {
-    "isEnabled": "true",
-    "filePath": "C:\\Troubleshooting\\Screenshots"
+"desktopSettings": {
+    "screenshotsOnFailEnabled": "true",
+    "screenshotsSaveLocation": "${user.home}/BELLATRIX/screenshots"
 }
 ```
 You can turn off the making of screenshots for all tests and specify where the screenshots to be saved.

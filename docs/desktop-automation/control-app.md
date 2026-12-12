@@ -13,89 +13,79 @@ Overview
 --------
 
 This is how one BELLATRIX test class looks like.
-```csharp
-[TestClass]
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-public class ControlAppTests : DesktopTest
-{
-    [TestMethod]
-    public void MessageChanged_When_ButtonHovered_Wpf()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("E Button");
+```java
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class ControlAppTests extends DesktopTest {
+    @Test
+    public void messageChanged_When_ButtonHovered_Wpf() {
+        var button = app().create().byName(Button.class, "E Button");
 
-        button.Hover();
+        button.hover();
 
-        var label = App.ElementCreateService.CreateByName<Button>("ebuttonHovered");
-        Assert.AreEqual("ebuttonHovered", label.InnerText);
+        var label = app().create().byName(Button.class, "ebuttonHovered");
+        Assert.assertEquals(label.getText(), "ebuttonHovered");
     }
 
-    [TestMethod]
-    [App(Constants.WpfAppPath, Lifecycle.RestartOnFail)]
-    public void MessageChanged_When_ButtonClicked_Wpf()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("E Button");
+    @Test
+    @ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_ON_FAIL)
+    public void messageChanged_When_ButtonClicked_Wpf() {
+        var button = app().create().byName(Button.class, "E Button");
 
-        button.Click();
+        button.click();
 
-        var label = App.ElementCreateService.CreateByName<Button>("ebuttonClicked");
-        Assert.AreEqual("ebuttonClicked", label.InnerText);
+        var label = app().create().byName(Button.class, "ebuttonClicked");
+        Assert.assertEquals(label.getText(), "ebuttonClicked");
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-[TestClass]
+```java
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 ```
-This is the main attribute that you need to mark each class that contains MSTest tests.
-```csharp
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-```
-This is the attribute for automatic start/control of WebDriver applications by BELLATRIX. If you have to do it manually properly, you will need thousands of lines of code.
-**appPath**- sets the path where your application is.
-**Lifecycle** enum controls when the app is started and stopped. This can drastically increase or decrease the tests execution time, depending on your needs.
+This is the annotation for automatic start/control of desktop applications by BELLATRIX. If you have to do it manually properly, you will need thousands of lines of code.
+**appPath** - sets the path where your application is.
+**lifecycle** - uses the **Lifecycle** enum to control when the app is started and stopped. This can drastically increase or decrease the tests execution time, depending on your needs.
 However you need to be careful because in case of tests failures the app may need to be restarted.
 **Available options:**
 
-- **RestartEveryTime**- for each test a separate WebDriver instance is created and the previous app instance is
-- **RestartOnFail**- the app is only restarted if the previous test failed. Alternatively, if the previous test's app was different.
-- **ReuseIfStarted**- the app is only restarted if the previous test's app was different. In all other cases, the app is reused if possible.
+- **RESTART_EVERY_TIME**- for each test a separate WebDriver instance is created and the previous app instance is closed.
+- **RESTART_ON_FAIL**- the app is only restarted if the previous test failed. Alternatively, if the previous test's app was different.
+- **REUSE_IF_STARTED**- the app is only restarted if the previous test's app was different. In all other cases, the app is reused if possible.
 
 **Note**: However, use this option with caution since in some rare cases if you have not properly setup your tests you may need to restart the app if the test fails otherwise all other tests may fail too.
 
-There are even more things you can do with this attribute, but we look into them in the next sections.
+If a test class has no **@ExecutionApp** annotation, BELLATRIX uses the **defaultAppPath** and **defaultLifeCycle** values from the **desktopSettings** section of the **testFrameworkSettings.\<env\>.json** file.
 
-```csharp
-public class ControlAppTests : DesktopTest
+```java
+public class ControlAppTests extends DesktopTest
 ```
-All desktop BELLATRIX test classes should inherit from the DesktopTest base class. This way you can use all built-in BELLATRIX tools and functionalities.
-```csharp
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-public class ControlAppTests : DesktopTest
+All desktop BELLATRIX test classes should inherit from the **DesktopTest** base class. This way you can use all built-in BELLATRIX tools and functionalities. The examples use the TestNG base class **solutions.bellatrix.desktop.infrastructure.testng.DesktopTest**.
+```java
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class ControlAppTests extends DesktopTest
 ```
-If you place attribute over the class all tests inherit the behaviour. It is possible to place it over each test and this way it overrides the class behaviour only for this particular test.
-```csharp
-[TestMethod]
-public void PromotionsPageOpened_When_PromotionsButtonClicked()
+If you place the annotation over the class all tests inherit the behaviour. It is possible to place it over each test and this way it overrides the class behaviour only for this particular test.
+```java
+@Test
+public void messageChanged_When_ButtonHovered_Wpf()
 ```
-All MSTest tests should be marked with the TestMethod attribute.
-```csharp
-var button = App.ElementCreateService.CreateByName<Button>("E Button");
+All TestNG tests should be marked with the **@Test** annotation from **org.testng.annotations**.
+```java
+var button = app().create().byName(Button.class, "E Button");
 ```
-Use the element creation service to create an instance of the button. There are much more details about this process in the next sections.
-```csharp
-[TestMethod]
-[App(Constants.WpfAppPath, Lifecycle.RestartOnFail)]
-public void MessageChanged_When_ButtonClicked_Wpf()
-{
-    var button = App.ElementCreateService.CreateByName<Button>("E Button");
+Use the component creation service, returned by **app().create()**, to create an instance of the button. There are much more details about this process in the next sections.
+```java
+@Test
+@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_ON_FAIL)
+public void messageChanged_When_ButtonClicked_Wpf() {
+    var button = app().create().byName(Button.class, "E Button");
 
-    button.Click();
+    button.click();
 
-    var label = App.ElementCreateService.CreateByName<Button>("ebuttonClicked");
-    Assert.AreEqual("ebuttonClicked", label.InnerText);
+    var label = app().create().byName(Button.class, "ebuttonClicked");
+    Assert.assertEquals(label.getText(), "ebuttonClicked");
 }
 ```
-As mentioned above you can override the app behaviour for a particular test. The global behaviour for all tests in the class is to reuse the app instance. Only for this particular test, BELLATRIX opens it and restarts it only on fail.
-
+As mentioned above you can override the app behaviour for a particular test. The global behaviour for all tests in the class is to restart the app every time. Only for this particular test, BELLATRIX restarts the app only on fail.

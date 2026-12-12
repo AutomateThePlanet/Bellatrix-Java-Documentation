@@ -11,70 +11,79 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestMethod]
-public void CommonActionsWithDesktopControls_Wpf()
-{
-    var calendar = App.ElementCreateService.CreateByAutomationId<Calendar>("calendar");
+```java
+@Test
+public void commonActionsWithDesktopControls_Wpf() {
+    var button = app().create().byName(Button.class, "E Button");
 
-    Assert.AreEqual(false, calendar.IsDisabled);
+    Assert.assertFalse(button.isDisabled());
 
-    var checkBox = App.ElementCreateService.CreateByName<CheckBox>("BellaCheckBox");
+    var checkBox = app().create().byName(CheckBox.class, "BellaCheckBox");
 
-    checkBox.Check();
+    checkBox.check();
 
-    Assert.IsTrue(checkBox.IsChecked);
+    Assert.assertTrue(checkBox.isChecked());
 
-    var comboBox = App.ElementCreateService.CreateByAutomationId<ComboBox>("select");
+    var comboBox = app().create().byAutomationId(ComboBox.class, "select");
 
-    comboBox.SelectByText("Item2");
+    comboBox.selectByText("Item2");
 
-    Assert.AreEqual("Item2", comboBox.InnerText);
+    Assert.assertEquals(comboBox.getText(), "Item2");
 
-    var label = App.ElementCreateService.CreateByName<Label>("Result Label");
+    var label = app().create().byName(Label.class, "Result Label");
 
-    Assert.IsTrue(label.IsPresent);
+    Assert.assertTrue(label.isVisible());
 
-    var radioButton = App.ElementCreateService.CreateByName<RadioButton>("RadioButton");
+    var radioButton = app().create().byName(RadioButton.class, "RadioButton");
 
-    radioButton.Click();
+    radioButton.click();
 
-    Assert.IsTrue(radioButton.IsChecked);
+    Assert.assertTrue(radioButton.isChecked());
 
-	Bellatrix.Assertions.Assert.Multiple(
-        () => Assert.IsTrue(radioButton.IsChecked),
-        () => Assert.AreEqual("Item2", comboBox.InnerText));
+    SoftAssert softAssert = new SoftAssert();
+    softAssert.assertTrue(radioButton.isChecked());
+    softAssert.assertEquals(comboBox.getText(), "Item2");
+    softAssert.assertAll();
 }
 ```
 
 Explanations
 ------------
-```csharp
-Assert.AreEqual(false, calendar.IsDisabled);
+```java
+Assert.assertFalse(button.isDisabled());
 ```
-We can assert weather the control is disabled. The different BELLATRIX desktop elements classes contain lots of these properties which are a representation of the most important app element attributes.The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. This is so because most unit testing frameworks are created for much simpler and shorter unit tests. In next chapter, there is information how BELLATRIX solves the problems with the introduction of Ensure methods. 
-If the bellow assertion fails the following message is displayed: "*Message: Assert.AreEqual failed. Expected:<false>. Actual:<true>.*" You can guess what happened, but you do not have information which element failed and on which page.
-```csharp
-Assert.IsTrue(checkBox.IsChecked);
+We can assert whether the control is disabled. The different BELLATRIX desktop component classes contain lots of these methods which are a representation of the most important app element attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. This is so because most unit testing frameworks are created for much simpler and shorter unit tests. In next chapter, there is information how BELLATRIX solves the problems with the introduction of **validate** methods.
+If the below assertion fails the following message is displayed:
+```text
+expected [false] but found [true]
 ```
-Here we assert that the checkbox is checked. On fail the following message is displayed: "*Message: Assert.IsTrue failed.*" Cannot learn much about what happened.
-```csharp
-Assert.AreEqual("Item2", comboBox.InnerText);
+You can guess what happened, but you do not have information which element failed and on which page.
+```java
+Assert.assertTrue(checkBox.isChecked());
+```
+Here we assert that the checkbox is checked. On fail the following message is displayed:
+```text
+expected [true] but found [false]
+```
+Cannot learn much about what happened.
+```java
+Assert.assertEquals(comboBox.getText(), "Item2");
 ```
 Assert that the proper item is selected from the combobox items.
-```csharp
-Assert.IsTrue(label.IsPresent);
+```java
+Assert.assertTrue(label.isVisible());
 ```
-See if the element is present or not using the IsPresent property.
-```csharp
-Assert.IsTrue(radioButton.IsChecked);
+See if the element is visible or not using the **isVisible** method.
+```java
+Assert.assertTrue(radioButton.isChecked());
 ```
 Assert that the radio button is clicked.
-```csharp
-Bellatrix.Assertions.Assert.Multiple(
-        () => Assert.IsTrue(radioButton.IsChecked),
-        () => Assert.AreEqual("Item2", comboBox.InnerText));
+```java
+SoftAssert softAssert = new SoftAssert();
+softAssert.assertTrue(radioButton.isChecked());
+softAssert.assertEquals(comboBox.getText(), "Item2");
+softAssert.assertAll();
 ```
-You can execute multiple assertions failing only once viewing all results.
+You can execute multiple assertions with TestNG's **SoftAssert**, failing only once (on **assertAll()**) and viewing all results.
 
-One more thing you need to keep in mind is that normal assertion methods do not include BDD logging and any available hooks. BELLATRIX provides you with a full BDD logging support for ensure assertions and gives you a way to hook your logic in multiple places.
+One more thing you need to keep in mind is that normal assertion methods do not include BDD logging and any available hooks. BELLATRIX provides you with a full BDD logging support for **validate** assertions and gives you a way to hook your logic in multiple places.

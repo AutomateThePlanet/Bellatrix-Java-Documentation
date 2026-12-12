@@ -11,44 +11,36 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-public class ExtendExistingElementWithChildElementsTests : DesktopTest
-{
-    [TestMethod]
-    [App(Constants.WpfAppPath, Lifecycle.RestartOnFail)]
-    [ScreenshotOnFail(false)]
-    public void MessageChanged_When_ButtonClicked_Wpf()
-    {
-        var button = App.ElementCreateService.CreateByName<ExtendedButton>("E Button");
+```java
+public class ExtendExistingElementWithChildElementsTests extends DesktopTest {
+    @Test
+    public void messageChanged_When_ButtonClicked_Wpf() {
+        var button = app().create().byName(ExtendedButton.class, "E Button");
 
-        button.SubmitButtonWithEnter();
+        button.submitButtonWithEnter();
 
-        var label = App.ElementCreateService.CreateByName<Button>("ebuttonClicked");
-        Assert.AreEqual("ebuttonClicked", label.InnerText);
+        var label = app().create().byName(Label.class, "ebuttonClicked");
+        Assert.assertEquals(label.getText(), "ebuttonClicked");
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-public class ExtendedButton : Button
-{
-    public void SubmitButtonWithEnter()
-    {
-        var action = new Actions(WrappedDriver);
-        action.MoveToElement(WrappedElement).SendKeys(Keys.Enter).Perform();
+```java
+public class ExtendedButton extends Button {
+    public void submitButtonWithEnter() {
+        var action = new Actions(getWrappedDriver());
+        action.moveToElement(getWrappedElement()).sendKeys(Keys.ENTER).perform();
     }
 }
 ```
-The second way of extending an existing element is to create a child element. Inherit the element you want to extend. In this case, two methods are added to the standard Button element. Next in your tests, use the ** ** instead of regular Button to have access to these methods. The same strategy can be used to create a completely new element that BELLATRIX does not provide. You need to extend the '**Element**' as a base class.
-```csharp
-var button = App.ElementCreateService.CreateByName<ExtendedButton>("E Button");
+The way of extending an existing element is to create a child element. Extend the element class you want to extend. In this case, a new method is added to the standard **Button** element. It uses the inherited **getWrappedDriver()** and **getWrappedElement()** methods to access the native driver and element. Next in your tests, use the **ExtendedButton** instead of regular **Button** to have access to this method. The same strategy can be used to create a completely new element that BELLATRIX does not provide. You need to extend **DesktopComponent** as a base class.
+```java
+var button = app().create().byName(ExtendedButton.class, "E Button");
 ```
 Instead of the regular button, we create the **ExtendedButton**, this way we can use its new methods.
-```csharp
-button.SubmitButtonWithEnter();
+```java
+button.submitButtonWithEnter();
 ```
 Use the new custom method provided by the **ExtendedButton** class.

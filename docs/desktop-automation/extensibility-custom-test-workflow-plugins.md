@@ -12,47 +12,42 @@ anchors:
 ---
 Introduction
 ------------
-The test workflow plugins are way to execute your logic before each test. For example- taking screenshots or videos on test failures, creating custom logs and so on. In the example you can find a plugin that integrates a **ManualTestCase** attribute for the automated tests, containing the ID to the corresponding manual test case. The main purpose of the test workflow is to fail the test if the **ManualTestCase** attribute is not set.
+The test workflow plugins are way to execute your logic before each test. For example- taking screenshots or videos on test failures, creating custom logs and so on. In the example you can find a plugin that integrates a **ManualTestCase** annotation for the automated tests, containing the ID to the corresponding manual test case. The main purpose of the test workflow is to fail the test if the **ManualTestCase** annotation is not set.
  
 Example
 -------
-```csharp
-[AttributeUsage(AttributeTargets.Method)]
-public class ManualTestCaseAttribute : Attribute
-{
-    public ManualTestCaseAttribute(int testCaseId) => TestCaseId = testCaseId;
-
-    public int TestCaseId { get; set; }
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface ManualTestCase {
+    int id();
 }
 ```
-```csharp
-public class AssociatedPlugin : Plugin
-{
-    protected override void PreTestInit(object sender, PluginEventArgs e)
-    {
-        base.PreTestInit(sender, e);
-        ValidateManualTestCaseAttribute(e.TestMethodMemberInfo);
+```java
+public class AssociatedPlugin extends Plugin {
+    @Override
+    public void preBeforeTest(TestResult testResult, Method memberInfo) throws Exception {
+        super.preBeforeTest(testResult, memberInfo);
+        validateManualTestCaseAnnotation(memberInfo);
     }
 
-    private void ValidateManualTestCaseAttribute(MemberInfo memberInfo)
-    {
-        if (memberInfo == null)
-        {
-            throw new ArgumentNullException();
+    @Override
+    public void beforeTestFailed(Exception e) throws Exception {
+        throw e;
+    }
+
+    private void validateManualTestCaseAnnotation(Method memberInfo) {
+        if (memberInfo == null) {
+            throw new IllegalArgumentException("The test method is not available.");
         }
 
-        var methodBrowserAttributes = memberInfo.GetCustomAttributes<ManualTestCaseAttribute>(true).ToList();
-        if (methodBrowserAttributes.Count == 0)
-        {
-            throw new ArgumentException("No manual test case is associated with the BELLATRIX test.");
+        var manualTestCase = memberInfo.getAnnotation(ManualTestCase.class);
+        if (manualTestCase == null) {
+            throw new IllegalArgumentException("No manual test case is associated with the BELLATRIX test.");
         }
-        else if (methodBrowserAttributes.Count > 1)
-        {
-            throw new ArgumentException("You cannot associate two manual test cases with a single BELLATRIX test.");
-        }
-        else if (methodBrowserAttributes.First().TestCaseId <= 0)
-        {
-            throw new ArgumentException("The associated manual test case ID cannot be <= 0.");
+
+        if (manualTestCase.id() <= 0) {
+            throw new IllegalArgumentException("The associated manual test case ID cannot be <= 0.");
         }
     }
 }
@@ -60,99 +55,77 @@ public class AssociatedPlugin : Plugin
 
 Explanations
 ------------
-```csharp
-public class AssociatedPlugin : Plugin
+```java
+public class AssociatedPlugin extends Plugin
 ```
 To create a custom test workflow plugin:
 
-- Create a new class that derives from the 'Plugin' base class.
-- Then override some of the workflow's protected methods adding there your logic.
-- Register the workflow plugin using the AddPlugin method of the App service.
+- Create a new class that extends the **Plugin** base class.
+- Then override some of the workflow's methods adding there your logic.
+- Register the workflow plugin using the **addPlugin** method in the **configure** method of your test class.
 
-```csharp
-protected override void PreTestInit(object sender, PluginEventArgs e)
-{
-    base.PreTestInit(sender, e);
-    ValidateManualTestCaseAttribute(e.TestMethodMemberInfo);
+```java
+@Override
+public void preBeforeTest(TestResult testResult, Method memberInfo) throws Exception {
+    super.preBeforeTest(testResult, memberInfo);
+    validateManualTestCaseAnnotation(memberInfo);
 }
 ```
-You can override all mentioned test workflow method hooks in your custom handlers. The method uses reflection to find out if the ManualTestCase attribute is set to the run test. If the attribute is not set or is set more than once an exception is thrown. The logic executes before the actual test run, during the **PreTestInit** phase.
-```csharp
-[TestClass]
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-public class CustomTestCaseExtensionTests : WebTest
-{
-    public override void TestInit()
-    {
-        App.AddPlugin<AssociatedTestCaseExtension>();
+You can override all mentioned test workflow method hooks in your custom plugins. The method uses reflection to find out if the **ManualTestCase** annotation is set to the run test. If the annotation is missing or its ID is not positive, an exception is thrown. Java does not allow the same annotation twice on a method, so there is no need to check for duplicates. The logic executes before the actual test run, during the **preBeforeTest** phase. BELLATRIX catches exceptions thrown in this phase and passes them to the **beforeTestFailed** method of all plugins. **AssociatedPlugin** rethrows the exception there, so the test does not run.
+```java
+public class CustomTestCaseExtensionTests extends DesktopTest {
+    @Override
+    protected void configure() {
+        super.configure();
+        addPlugin(AssociatedPlugin.class);
     }
 
-    [TestMethod]
-    [ManualTestCase(1532)]
-    public void MessageChanged_When_ButtonHovered_Wpf()
-    {
-        // ...
+    @Test
+    @ManualTestCase(id = 1532)
+    public void messageChanged_When_ButtonHovered_Wpf() {
+        var button = app().create().byName(Button.class, "E Button");
+
+        button.hover();
     }
 }
 ```
-Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **App** service's method **AddPlugin**.
-```csharp
-public static void AssemblyInitialize(TestContext testContext)
-{
-    App.AddPlugin<AssociatedTestCaseExtension>();
+Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **addPlugin** method inside the **configure** method. Always call **super.configure()** first, it registers the default desktop plugins such as the app lifecycle, screenshots and videos.
+```java
+public class ProjectDesktopTest extends DesktopTest {
+    @Override
+    protected void configure() {
+        super.configure();
+        addPlugin(AssociatedPlugin.class);
+        addListener(FailureArtifactsListener.class);
+    }
 }
 ```
-It doesn't need to be added multiple times as will happen here with the **TestInit** method. Usually this is done in the **TestsInitialize** file in the **AssemblyInitialize** method.
+You don't need to register the plugin in every test class. Create a base class for your project that extends **DesktopTest**, register your plugins and listeners in its **configure** method and inherit it in your test classes.
+
 Screenshot and Video Generation Plug-ins
 ---------------------------------------
-Your plug-ins can plug in the screenshots and video generation on fail.
-To do a post-screenshot generation action, implement the **IScreenshotPlugin** interface and add your logic to **ScreenshotGenerated** method.
-To do a post-video generation action, implement the **IVideoPlugin** interface and add your logic to **VideoGenerated** method.
-Bellow you can find a sample usage from BELLATRIX Allure plug-in.
-```csharp
-public class AllureWorkflowPlugin : Plugin, IScreenshotPlugin, IVideoPlugin
-{
-    private static AllureLifecycle _allureLifecycle => AllureLifecycle.Instance;
-    private string _testContainerId;
-    private string _testResultId;
-    private bool _hasStarted = false;
-
-    public void SubscribeScreenshotPlugin(IScreenshotPluginProvider provider)
-    {
-        provider.ScreenshotGeneratedEvent += ScreenshotGenerated;
-    }
-
-    public void UnsubscribeScreenshotPlugin(IScreenshotPluginProvider provider)
-    {
-        provider.ScreenshotGeneratedEvent -= ScreenshotGenerated;
-    }
-
-    public void ScreenshotGenerated(object sender, ScreenshotPluginEventArgs e)
-    {
-        if (File.Exists(e.ScreenshotPath))
-        {
-            _allureLifecycle.AddAttachment("image on fail", "image/png", e.ScreenshotPath);
+You can plug in your logic after the screenshots and videos on fail are generated.
+To do a post-screenshot generation action, add a listener to the **SCREENSHOT_GENERATED** event of the **ScreenshotPlugin** class. The event arguments give you the file path through **getScreenshotPath()**.
+To do a post-video generation action, add a listener to the **VIDEO_GENERATED** event of the **VideoPlugin** class. The event arguments give you the file path through **getVideoPath()**.
+A convenient place for the subscription is a class that extends **Listener**, registered with **addListener** in the **configure** method as shown above. Screenshots and videos on fail are turned on with the **screenshotsOnFailEnabled** and **videosOnFailEnabled** keys of the **desktopSettings** section in **testFrameworkSettings.<env>.json**.
+```java
+public class FailureArtifactsListener extends Listener {
+    private static final Consumer<ScreenshotPluginEventArgs> SCREENSHOT_GENERATED_HANDLER = e -> {
+        if (new File(e.getScreenshotPath()).exists()) {
+            Log.info("screenshot on fail saved to %s", e.getScreenshotPath());
         }
-    }
+    };
 
-    public void SubscribeVideoPlugin(IVideoPluginProvider provider)
-    {
-        provider.VideoGeneratedEvent += VideoGenerated;
-    }
-
-    public void UnsubscribeVideoPlugin(IVideoPluginProvider provider)
-    {
-        provider.VideoGeneratedEvent -= VideoGenerated;
-    }
-
-    public void VideoGenerated(object sender, VideoPluginEventArgs e)
-    {
-        if (File.Exists(e.VideoPath))
-        {
-            _allureLifecycle.AddAttachment("video on fail", "video/mpg", e.VideoPath);
+    private static final Consumer<VideoPluginEventArgs> VIDEO_GENERATED_HANDLER = e -> {
+        if (new File(e.getVideoPath()).exists()) {
+            Log.info("video on fail saved to %s", e.getVideoPath());
         }
-    }
+    };
 
-    // rest of the code...
+    @Override
+    public void addListener() {
+        ScreenshotPlugin.SCREENSHOT_GENERATED.addListener(SCREENSHOT_GENERATED_HANDLER);
+        VideoPlugin.VIDEO_GENERATED.addListener(VIDEO_GENERATED_HANDLER);
+    }
 }
 ```
