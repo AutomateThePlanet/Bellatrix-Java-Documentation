@@ -11,19 +11,13 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[IOSWebAttribute(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.ReuseIfStarted)]
-public class WebServiceTests : IOSTest
-{
-    [TestMethod]
-    public void HtmlSourceContainsShop_When_OpenWebPageWithChrome()
-    {
-        App.Web.NavigationService.Navigate("http://demos.bellatrix.solutions/");
-        Assert.IsTrue(App.Web.BrowserService.HtmlSource.Contains("Shop"));
+```java
+@ExecutionApp(isMobileWebTest = true)
+public class WebServiceTests extends IOSTest {
+    @Test
+    public void htmlSourceContainsShop_When_OpenWebPage() {
+        app().web().navigate().to("http://demos.bellatrix.solutions/");
+        Assert.assertTrue(app().web().browser().getPageSource().contains("Shop"));
     }
 }
 ```
@@ -32,20 +26,16 @@ Explanations
 ------------
 BELLATRIX gives you an interface for easier work with web apps. Using it, you can access most of the features
 of BELLATRIX web APIs.
-```csharp
-[TestClass]
-[IOSWebAttribute(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.ReuseIfStarted)]
-public class WebServiceTests : IOSTest
+```java
+@ExecutionApp(isMobileWebTest = true)
+public class WebServiceTests extends IOSTest
 ```
-To test web apps, you can start Chrome browser using the IOSWeb attribute.
-```csharp
-App.Web.NavigationService.Navigate("http://demos.bellatrix.solutions/");
+To test web apps, you can start the mobile browser by setting the **isMobileWebTest** property of the **ExecutionApp** annotation to *true*. BELLATRIX starts the browser set in **defaultBrowser** in the **iOSSettings** section of **testFrameworkSettings.\<env\>.json**.
+```java
+app().web().navigate().to("http://demos.bellatrix.solutions/");
 ```
-Opens Chrome browser and navigates to the mentioned page.
-```csharp
-Assert.IsTrue(App.Web.BrowserService.HtmlSource.Contains("Shop"));
+Opens the browser and navigates to the mentioned page.
+```java
+Assert.assertTrue(app().web().browser().getPageSource().contains("Shop"));
 ```
-Through **Web** property you can access almost all BELLATRIX Web APIs.
+Through the **web** method you can access almost all BELLATRIX Web APIs.

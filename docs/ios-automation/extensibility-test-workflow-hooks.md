@@ -11,111 +11,107 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[IOS(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.RestartEveryTime)]
-public class TestWorkflowHooksTests : IOSTest
-{
-    private static TextField _textField;
-    private static Button _button;
+```java
+@ExecutionApp(lifecycle = Lifecycle.REUSE_IF_STARTED)
+public class TestWorkflowHooksTests extends IOSTest {
+    private TextField textField;
+    private Button button;
 
-    public override void TestsArrange()
-    {
-        _textField = App.ElementCreateService.CreateById<TextField>("IntegerA");
-        _button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+    @Override
+    protected void beforeAll() throws Exception {
+        textField = app().create().byId(TextField.class, "IntegerA");
+        button = app().create().byName(Button.class, "ComputeSumButton");
+
+        textField.setText("1");
+        button.click();
     }
 
-    public override void TestsAct()
-    {
-        _textField.SetText("1");
-        _button.Click();
-    }
-
-    public override void TestInit()
-    {
+    @Override
+    protected void beforeEach() throws Exception {
         // Executes a logic before each test in the test class.
     }
 
-    public override void TestCleanup()
-    {
+    @Override
+    protected void afterEach() {
         // Executes a logic after each test in the test class.
     }
 
-    [TestMethod]
-    public void ButtonIsAboveOfCheckBox()
-    {
-        _textField.AssertAboveOf(_button);
+    @Override
+    protected void afterAll() throws Exception {
+        // Executes a logic once after all tests in the test class.
     }
 
-    [TestMethod]
-    public void ButtonIsAboveOfCheckBox_105px()
-    {
-        _textField.AssertAboveOf(_button, 105);
+    @Test
+    public void textFieldIsAboveOfButton() {
+        textField.above(button).validate();
+    }
+
+    @Test
+    public void textFieldIsAboveOfButton_105px() {
+        textField.above(button).equal(105).validate();
     }
 }
 ```
 
 Explanations
 ------------
-One of the greatest features of BELLATRIX is test workflow hooks. It gives you the possibility to execute your logic in every part of the test workflow. Also, as you can read in the next chapter write plug-ins that execute code in different places of the workflow every time. This is happening no matter what test framework you use- MSTest or NUnit. As you know, MSTest is not extension friendly.
+One of the greatest features of BELLATRIX is test workflow hooks. It gives you the possibility to execute your logic in every part of the test workflow. Also, as you can read in the next chapter write plug-ins that execute code in different places of the workflow every time. BELLATRIX provides an **IOSTest** base class for TestNG and one for JUnit 5. The examples use the TestNG one.
 
 **BELLATRIX Default Test Workflow.**
 
 The following methods are called once for test class:
 
-1. All plug-ins **PreAssemblyInitialize** logic executes
-2. Current Project **AssemblyInitialize** executes
-3. All plug-ins **PostAssemblyInitialize** logic executes
-4. All plug-ins **PreTestsArrange** logic executes.
-5. Current class **TestsArrange** method executes. By default it is empty, but you can override it in each class and execute your logic. This is the place where you can set up data for your tests, call internal API services, SQL scripts and so on.
-6. All plug-ins **PostTestsArrange** logic executes.
-7. All plug-ins **PreTestsAct** logic executes.
-8. Current class **TestsAct** method executes. By default it is empty, but you can override it in each class and execute your logic. This is the place where you can execute the primary actions for your test case. This is useful if you want later include only assertions in the tests.
-9. All plug-ins **PostTestsAct** logic executes.
+1. Current class **configure** method executes, registering all plug-ins.
+2. All plug-ins **preBeforeClass** logic executes. This is where BELLATRIX starts the app.
+3. Current class **beforeAll** method executes. By default it is empty, but you can override it in each class and execute your logic. This is the place where you can set up data for your tests, call internal API services, SQL scripts and so on.
+4. All plug-ins **postBeforeClass** logic executes.
+
+In case there is an exception thrown in one of the above phases **beforeClassFailed** logic of all plug-ins is run.
 
 The following methods are called once for each test in the class:
 
-10. All plug-ins **PreTestInit** logic executes.
-11. Current class **TestInit** method executes. By default it is empty, but you can override it in each class and execute your logic. You can add some logic that is executed for each test instead of copy pasting it for each test. For example- navigating to a specific Android activity.
-11.1. In case there is an exception thrown in the TestInit phase **TestInitFailed** logic of all plug-ins is run.
-12. All plug-ins **PostTestInit** logic executes.
-13. All plug-ins **PreTestCleanup** logic executes.
-14. Current class **TestCleanup** method executes. By default it is empty, but you can override it in each class and execute your logic.
+5. All plug-ins **preBeforeTest** logic executes.
+6. Current class **beforeEach** method executes. By default it is empty, but you can override it in each class and execute your logic. You can add some logic that is executed for each test instead of copy pasting it for each test. For example- navigating to a specific screen of the app.
+7. All plug-ins **postBeforeTest** logic executes.
+
+In case there is an exception thrown in one of the above phases **beforeTestFailed** logic of all plug-ins is run.
+
+8. All plug-ins **preAfterTest** logic executes.
+9. Current class **afterEach** method executes. By default it is empty, but you can override it in each class and execute your logic.
 You can add some logic that is executed after each test instead of copy pasting it. For example- deleting some entity from DB.
-15. All plug-ins **PostTestCleanup** logic executes.
-16. All plug-ins **PostAssemblyCleanup** logic executes
-17. Current Project **AssemblyCleanup** executes
-18. All plug-ins **PostAssemblyCleanup** logic executes
+10. All plug-ins **postAfterTest** logic executes.
 
-**Note**: ***TestsArrange** and **TestsAct** are similar to MSTest **TestClassInitialize** and **OneTimeSetup** in NUnit. We decided to split them into two methods to make the code more readable and two allow customization of the workflow.*
+In case there is an exception thrown in one of the above phases **afterTestFailed** logic of all plug-ins is run.
 
-```csharp
-public override void TestsArrange()
-{
-    _textField = App.ElementCreateService.CreateById<TextField>("IntegerA");
-    _button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
-}
+The following methods are called once after all tests in the class:
 
-public override void TestsAct()
-{
-    _textField.SetText("1");
-    _button.Click();
+11. All plug-ins **preAfterClass** logic executes.
+12. Current class **afterAll** method executes. By default it is empty, but you can override it in each class and execute your logic.
+13. All plug-ins **postAfterClass** logic executes.
+
+In case there is an exception thrown in one of the above phases **afterClassFailed** logic of all plug-ins is run.
+
+```java
+@Override
+protected void beforeAll() throws Exception {
+    textField = app().create().byId(TextField.class, "IntegerA");
+    button = app().create().byName(Button.class, "ComputeSumButton");
+
+    textField.setText("1");
+    button.click();
 }
 ```
-This is one of the ways you can use **TestsArrange** and **TestsAct**. You can find create all elements in the **TestsArrange** and create all necessary data for the tests. Then in the **TestsAct** execute the actual tests logic but without asserting anything. Then in each separate test execute single assert or ensure method. Following the best testing practices- having a single assertion in a test. If you execute multiple assertions and if one of them fails, the next ones are not executed which may lead to missing some major clue about a bug in your product. Anyhow, BELLATRIX allows you to write your tests the standard way of executing the primary logic in the tests or reuse some of it through the usage of **TestInit** and **TestCleanup** methods.
-```csharp
-public override void TestInit()
-{
+This is one of the ways you can use **beforeAll**. You can create all elements in the **beforeAll**, create all necessary data for the tests and execute the actual tests logic but without asserting anything. Then in each separate test execute single assert or validate method. Following the best testing practices- having a single assertion in a test. If you execute multiple assertions and if one of them fails, the next ones are not executed which may lead to missing some major clue about a bug in your product. The test class uses **Lifecycle.REUSE_IF_STARTED**, so the app is not restarted between the tests and keeps the state from **beforeAll**. Anyhow, BELLATRIX allows you to write your tests the standard way of executing the primary logic in the tests or reuse some of it through the usage of **beforeEach** and **afterEach** methods.
+```java
+@Override
+protected void beforeEach() throws Exception {
     // ...
 }
 ```
 Executes a logic before each test in the test class.
-```csharp
-public override void TestCleanup()
-{
+```java
+@Override
+protected void afterEach() {
     // ...
 }
 ```

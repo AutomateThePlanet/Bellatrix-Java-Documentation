@@ -11,37 +11,31 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[IOS(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.RestartEveryTime)]
-public class CustomWebDriverCapabilitiesTests : IOSTest
-{
-    public override void TestsArrange()
-    {
-        App.AddAdditionalCapability("autoAcceptAlerts", "true");
-        App.AddAdditionalCapability("showIOSLog", "true");
-        App.AddAdditionalCapability("remoteDebugProxy", "12000");
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class CustomAppiumDriverCapabilitiesTests extends IOSTest {
+    @Override
+    protected void configure() {
+        super.configure();
+        app().addDriverOptions("autoAcceptAlerts", "true");
+        app().addDriverOptions("showIOSLog", "true");
+        app().addDriverOptions("remoteDebugProxy", "12000");
     }
 
-    [TestMethod]
-    public void ButtonClicked_When_CallClickMethod()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+    @Test
+    public void buttonClicked_When_CallClickMethod() {
+        var button = app().create().byName(Button.class, "ComputeSumButton");
 
-        button.Click();
+        button.click();
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-App.AddAdditionalCapability("autoAcceptAlerts", "true");
-App.AddAdditionalCapability("showIOSLog", "true");
-App.AddAdditionalCapability("remoteDebugProxy", "12000");
+```java
+app().addDriverOptions("autoAcceptAlerts", "true");
+app().addDriverOptions("showIOSLog", "true");
+app().addDriverOptions("remoteDebugProxy", "12000");
 ```
-BELLATRIX hides the complexity of initialisation of WebDriver/Appium and all related services. In some cases, you need to customise the set up of a Appium with using custom Appium options. Using the **App** service methods you can add all of these with ease. Make sure to call them in the **TestsArrange** which is called before the execution of the tests placed in the test class. These options are used only for the tests in this particular class.
-**Note**: You can use all of these methods no matter which attributes you use- **IOS**, **IOSSauceLabs**, **IOSBrowserStack** or **IOSCrossBrowserTesting**.
+BELLATRIX hides the complexity of initialisation of WebDriver/Appium and all related services. In some cases, you need to customise the set up of Appium with custom Appium options. Using the **addDriverOptions** method of **app()** you can add all of these with ease. Make sure to call them in the overridden **configure** method, which BELLATRIX calls once for the test class before the app is started. Call **super.configure()** first so that the default iOS plugins of the **IOSTest** base class stay registered.

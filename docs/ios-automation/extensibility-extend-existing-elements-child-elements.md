@@ -11,45 +11,34 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[IOS(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.RestartEveryTime)]
-public class ExtendExistingElementWithChildElementsTests : IOSTest
-{
-    [TestMethod]
-    [Ignore]
-    public void ButtonClicked_When_CallClickMethod()
-    {
-        var button = App.ElementCreateService.CreateByName<ExtendedButton>("ComputeSumButton");
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class ExtendExistingElementWithChildElementsTests extends IOSTest {
+    @Test
+    public void buttonClicked_When_CallSubmitWhenVisibleMethod() {
+        var button = app().create().byName(ExtendedButton.class, "ComputeSumButton");
 
-        button.SubmitButtonWithScroll();
+        button.submitWhenVisible();
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-public class ExtendedButton : Button
-{
-    public void SubmitButtonWithScroll()
-    {
-         this.ToExists().ToBeClickable().WaitToBe();
-         ScrollToVisible(ScrollDirection.Down);
-         Click();
+```java
+public class ExtendedButton extends Button {
+    public void submitWhenVisible() {
+        this.toBeVisible().toBeClickable().waitToBe();
+        click();
     }
 }
 ```
-The second way of extending an existing element is to create a child element. Inherit the element you want to extend. In this case, a new method is added to the standard **Button** element. Next in your tests, use the **ExtendedButton** instead of regular **Button** to have access to this method. The same strategy can be used to create a completely new element that BELLATRIX does not provide.
-    // You need to extend the 'Element' as a base class.
-```csharp
-var button = App.ElementCreateService.CreateByName<ExtendedButton>("ComputeSumButton");
+The second way of extending an existing element is to create a child element. Extend the element you want to extend. In this case, a new method is added to the standard **Button** element. It waits for the button to be visible and clickable and then clicks it. Next in your tests, use the **ExtendedButton** instead of regular **Button** to have access to this method. The same strategy can be used to create a completely new element that BELLATRIX does not provide. You need to extend the **IOSComponent** as a base class.
+```java
+var button = app().create().byName(ExtendedButton.class, "ComputeSumButton");
 ```
 Instead of the regular button, we create the **ExtendedButton**, this way we can use its new methods.
-```csharp
-button.SubmitButtonWithScroll();
+```java
+button.submitWhenVisible();
 ```
 Use the new custom method provided by the **ExtendedButton** class.

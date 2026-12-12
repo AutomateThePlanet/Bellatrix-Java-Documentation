@@ -11,86 +11,77 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestMethod]
-public void CommonAssertionsIOSControls()
-{
-    var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+```java
+@Test
+public void commonAssertionsIOSControls() {
+    var button = app().create().byName(Button.class, "ComputeSumButton");
 
-    button.Click();
+    button.click();
 
-    button.ValidateIsNotDisabled();
+    button.validateNotDisabled();
 
-    var answerLabel = App.ElementCreateService.CreateByName<Label>("Answer");
+    var password = app().create().byId(PasswordField.class, "IntegerB");
 
-    answerLabel.ValidateIsVisible();
+    password.setPassword("9");
 
-    var password = App.ElementCreateService.CreateById<Password>("IntegerB");
+    var textField = app().create().byId(TextField.class, "IntegerA");
 
-    password.SetPassword("9");
+    textField.setText("1");
 
-    var textField = App.ElementCreateService.CreateById<TextField>("IntegerA");
+    textField.validateTextIs("1");
 
-    textField.SetText("1");
+    var checkBox = app().create().byIOSNsPredicate(CheckBox.class,
+            "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
 
-    textField.ValidateTextIs("1");
+    checkBox.check();
 
-    var checkBox = 
-	App.ElementCreateService.CreateByIOSNsPredicate<CheckBox>(
-		"type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+    checkBox.validateIsChecked();
 
-    checkBox.Check();
+    var radioButton = app().create().byIOSNsPredicate(RadioButton.class,
+            "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
 
-    checkBox.ValidateIsChecked();
+    radioButton.click();
 
-    var radioButton = 
-	App.ElementCreateService.CreateByIOSNsPredicate<RadioButton>(
-		"type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-
-    radioButton.Click();
-
-    radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2);
-
-	Bellatrix.Assertions.Assert.Multiple(
-               () => radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2),
-               () => radioButton.ValidateIsChecked());
+    radioButton.validateIsChecked();
 }
 ```
 
 Explanations
 ------------
-```csharp
-button.ValidateIsNotDisabled();
-//Assert.AreEqual(false, button.IsDisabled);
+```java
+button.validateNotDisabled();
+// Assert.assertFalse(button.isDisabled());
 ```
-We can assert whether the control is disabled. The different BELLATRIX iOS elements classes contain lots of these properties which are a representation of the most important app element attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. If the bellow assertion fails the following message is displayed: "*Message: Assert.AreEqual failed. Expected:<false>. Actual:<true>.*" You can guess what happened, but you do not have information which element failed and on which page. If we use the Validate extension methods, BELLATRIX waits some time for the condition to pass. After this period if it is not successful, a beatified meaningful exception message is displayed: "***The control should be disabled but it was NOT.***"
-```csharp
-var checkBox = App.ElementCreateService.CreateByIOSNsPredicate<CheckBox>(
-					"type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-checkBox.ValidateIsChecked();
+We can assert whether the control is disabled. The different BELLATRIX iOS component classes contain lots of these methods which are a representation of the most important app element attributes. The biggest drawback of using vanilla assertions is that the messages displayed on failure are not meaningful at all. If the commented assertion fails the following message is displayed:
+```text
+expected [false] but found [true]
 ```
-Here we assert that the checkbox is checked. On fail the following message is displayed: "*Message: Assert.IsTrue failed.*" Cannot learn much about what happened. Now if we use the ValidateIsChecked method and the assertion does not succeed the following error message is displayed: "***The control should be checked but was NOT.***"
-```csharp
-var answerLabel = App.ElementCreateService.CreateByName<Label>("Answer");
-answerLabel.ValidateIsVisible();
+You can guess what happened, but you do not have information which element failed and on which screen. If we use the **validate** methods and the check does not pass, BELLATRIX fails the test with a meaningful message that names the component and its locator:
+```text
+The Button (name = ComputeSumButton) should be 'disabled' but was. The test failed
 ```
-See if the element is present or not using the IsPresent property.
-```csharp
-var textField = App.ElementCreateService.CreateById<TextField>("IntegerA");
-textField.ValidateTextIs("1");
+```java
+var checkBox = app().create().byIOSNsPredicate(CheckBox.class,
+        "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+checkBox.validateIsChecked();
+```
+Here we assert that the checkbox is checked. With **Assert.assertTrue(checkBox.isChecked())** on fail the following message is displayed: "*expected [true] but found [false]*". Cannot learn much about what happened. Now if we use the **validateIsChecked** method and the assertion does not succeed the following error message is displayed:
+```text
+The CheckBox (IOSNsPredicate = type == "XCUIElementTypeSwitch" AND name == "All-day") should be 'checked' but wasn't. The test failed
+```
+```java
+var textField = app().create().byId(TextField.class, "IntegerA");
+textField.validateTextIs("1");
 ```
 Assert that the proper text is set.
-```csharp
-var radioButton = App.ElementCreateService.CreateByIOSNsPredicate<RadioButton>(
-						"type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2);
+```json
+"iOSSettings": {
+    "timeoutSettings": {
+        "sleepInterval": "1",
+        "validationsTimeout": "30"
+    }
+}
 ```
-By default, all **Validate** methods have 5 seconds timeout. However, you can specify a custom timeout and sleep interval (period for checking again).
-```csharp
-Bellatrix.Assertions.Assert.Multiple(
-               () => radioButton.ValidateIsChecked(timeout: 30, sleepInterval: 2),
-               () => radioButton.ValidateIsChecked());
-```
-You can execute multiple validate assertions failing only once viewing all results.
+All **validate** methods use the **validationsTimeout** (in seconds) and the **sleepInterval** (period for checking again) from the **timeoutSettings** in the **iOSSettings** section of **testFrameworkSettings.\<env\>.json**.
 
-**Note**: BELLATRIX provides you with a full BDD logging support for Validate assertions and gives you a way to hook your logic in multiple places.
+**Note**: BELLATRIX provides you with a full BDD logging support for **validate** assertions and gives you a way to hook your logic in multiple places.

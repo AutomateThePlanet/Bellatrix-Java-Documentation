@@ -12,83 +12,60 @@ anchors:
 ---
 Introduction
 ------------
-Imagine that you want to wait for an element to have a specific content. First, you need to create a new 'WaitStrategy' class that inheriting the **WaitStrategy** class.
+Imagine that you want to wait for an element to have a specific content. First, you need to create a new wait strategy class that extends the **WaitStrategy** class.
 
 Example
 -------
-```csharp
-public class WaitHaveSpecificContentStrategy<TDriver, TDriverElement> : WaitStrategy<TDriver, TDriverElement>
-    where TDriver : IOSDriver<TDriverElement>
-    where TDriverElement : AppiumWebElement
-{
-    private readonly string _elementContent;
+```java
+public class ToHaveSpecificContentWaitStrategy extends WaitStrategy {
+    private final String elementContent;
 
-    public WaitHaveSpecificContentStrategy(string elementContent, int? timeoutInterval = null, int? sleepInterval = null)
-        : base(timeoutInterval, sleepInterval)
-    {
-        _elementContent = elementContent;
-        TimeoutInterval = timeoutInterval ?? Bellatrix.ConfigurationService.GetSection<MobileSettings>().ElementToHaveContentTimeout;
+    public ToHaveSpecificContentWaitStrategy(String elementContent) {
+        timeoutInterval = ConfigurationService.get(IOSSettings.class).getTimeoutSettings().getElementToHaveContentTimeout();
+        sleepInterval = ConfigurationService.get(IOSSettings.class).getTimeoutSettings().getSleepInterval();
+        this.elementContent = elementContent;
     }
 
-    public override void WaitUntil<TBy>(TBy by) => WaitUntil(ElementHasSpecificContent(WrappedWebDriver, by), TimeoutInterval, SleepInterval);
-
-    private Func<TDriver, bool> ElementHasSpecificContent<TBy>(TDriver searchContext, TBy by)
-        where TBy : FindStrategy<TDriver, TDriverElement>
-    {
-        return driver =>
-        {
-            try
-            {
-                var element = by.FindElement(searchContext);
-                return element.Text == _elementContent;
-            }
-            catch (NoSuchElementException)
-            {
-                return false;
-            }
-            catch (InvalidOperationException)
-            {
-                return false;
-            }
-        };
+    public static ToHaveSpecificContentWaitStrategy of(String elementContent) {
+        return new ToHaveSpecificContentWaitStrategy(elementContent);
     }
-}
-```
-After **UntilHaveSpecificContent** is created, it is important to be passed on to the element’s EnsureState method.
 
-Usage
-------------
-```csharp
-using Bellatrix.Mobile.IOS.GettingStarted.ExtensionMethodsWaitMethods;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+    @Override
+    public <TFindStrategy extends FindStrategy> void waitUntil(TFindStrategy findStrategy) {
+        Function<WebDriver, Boolean> func = (w) -> elementHasSpecificContent(DriverService.getWrappedIOSDriver(), findStrategy);
+        waitUntil(func);
+    }
 
-namespace Bellatrix.Mobile.IOS.GettingStarted
-{
-    [TestClass]
-    [IOS(Constants.IOSNativeAppPath,
-        Constants.IOSDefaultVersion,
-        Constants.IOSDefaultDeviceName,
-        Lifecycle.RestartEveryTime)]
-    public class AddNewElementWaitMethodsTests : IOSTest
-    {
-        [TestMethod]
-        [Ignore]
-        public void MessageChanged_When_ButtonHovered_Wpf()
-        {
-            var button = 
-				App.ElementCreateService.CreateByName<Button>("ComputeSumButton").ToHaveSpecificContent("button");
-
-            button.Click();
+    private <TFindStrategy extends FindStrategy> Boolean elementHasSpecificContent(IOSDriver driver, TFindStrategy findStrategy) {
+        try {
+            var element = findStrategy.findElement(driver);
+            return element != null && elementContent.equals(element.getText());
+        } catch (Exception e) {
+            return false;
         }
     }
 }
 ```
-You need to add a using statement to the namespace where the new wait extension methods are situated.
+The constructor reads the timeout and the sleep interval from the **timeoutSettings** section of the iOS settings in **testFrameworkSettings.<env>.json**. In the **waitUntil** method, find the element and compare its text with the expected content. The internal **waitUntil** will wait until the condition is true in the specified time.
 
-```csharp
-using Bellatrix.Mobile.IOS.GettingStarted.ExtensionMethodsWaitMethods;
+After **ToHaveSpecificContentWaitStrategy** is created, pass an instance of it to the component's **ensureState** method.
+
+Usage
+------------
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class AddNewElementWaitMethodsTests extends IOSTest {
+    @Test
+    public void buttonClicked_When_ButtonHasSpecificContent() {
+        var button = app().create().byName(Button.class, "ComputeSumButton");
+
+        button.ensureState(ToHaveSpecificContentWaitStrategy.of("button"));
+        button.click();
+    }
+}
 ```
-After that, you can use the new wait method as it was originally part of BELLATRIX.
-```csharp
-var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton").ToHaveSpecificContent("button");
+After that, you can use the new wait strategy as it was originally part of BELLATRIX. BELLATRIX runs it the next time the component is located, before the action.
+```java
+var button = app().create().byName(Button.class, "ComputeSumButton");
+button.ensureState(ToHaveSpecificContentWaitStrategy.of("button"));
 ```

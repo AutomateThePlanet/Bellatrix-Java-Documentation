@@ -12,47 +12,41 @@ anchors:
 ---
 Introduction
 ------------
-The test workflow plugins are way to execute your logic before each test. For example- taking screenshots or videos on test failures, creating custom logs and so on. In the example you can find a plugin that integrates a **ManualTestCase** attribute for the automated tests, containing the ID to the corresponding manual test case. The main purpose of the test workflow is to fail the test if the **ManualTestCase** attribute is not set.
+The test workflow plugins are way to execute your logic before each test. For example- taking screenshots or videos on test failures, creating custom logs and so on. In the example you can find a plugin that integrates a **ManualTestCase** annotation for the automated tests, containing the ID to the corresponding manual test case. The main purpose of the test workflow plugin is to fail the test if the **ManualTestCase** annotation is not set.
  
 Example
 -------
-```csharp
-[AttributeUsage(AttributeTargets.Method)]
-public class ManualTestCaseAttribute : Attribute
-{
-    public ManualTestCaseAttribute(int testCaseId) => TestCaseId = testCaseId;
-
-    public int TestCaseId { get; set; }
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface ManualTestCase {
+    int id() default 0;
 }
 ```
-```csharp
-public class AssociatedPlugin : Plugin
-{
-    protected override void PreTestInit(object sender, PluginEventArgs e)
-    {
-        base.PreTestInit(sender, e);
-        ValidateManualTestCaseAttribute(e.TestMethodMemberInfo);
+```java
+public class AssociatedPlugin extends Plugin {
+    @Override
+    public void preBeforeTest(TestResult testResult, Method memberInfo) {
+        validateManualTestCaseAnnotation(memberInfo);
     }
 
-    private void ValidateManualTestCaseAttribute(MemberInfo memberInfo)
-    {
-        if (memberInfo == null)
-        {
-            throw new ArgumentNullException();
+    @Override
+    public void beforeTestFailed(Exception e) throws Exception {
+        throw e;
+    }
+
+    private void validateManualTestCaseAnnotation(Method memberInfo) {
+        if (memberInfo == null) {
+            throw new IllegalArgumentException("The test method cannot be null.");
         }
 
-        var methodBrowserAttributes = memberInfo.GetCustomAttributes<ManualTestCaseAttribute>(true).ToList();
-        if (methodBrowserAttributes.Count == 0)
-        {
-            throw new ArgumentException("No manual test case is associated with the BELLATRIX test.");
+        var manualTestCase = memberInfo.getDeclaredAnnotation(ManualTestCase.class);
+        if (manualTestCase == null) {
+            throw new IllegalArgumentException("No manual test case is associated with the BELLATRIX test.");
         }
-        else if (methodBrowserAttributes.Count > 1)
-        {
-            throw new ArgumentException("You cannot associate two manual test cases with a single BELLATRIX test.");
-        }
-        else if (methodBrowserAttributes.First().TestCaseId <= 0)
-        {
-            throw new ArgumentException("The associated manual test case ID cannot be <= 0.");
+
+        if (manualTestCase.id() <= 0) {
+            throw new IllegalArgumentException("The associated manual test case ID cannot be <= 0.");
         }
     }
 }
@@ -60,104 +54,77 @@ public class AssociatedPlugin : Plugin
 
 Explanations
 ------------
-```csharp
-public class AssociatedPlugin : Plugin
+```java
+public class AssociatedPlugin extends Plugin
 ```
 To create a custom test workflow plugin:
 
-- Create a new class that derives from the 'Plugin' base class.
-- Then override some of the workflow's protected methods adding there your logic.
-- Register the workflow plugin using the AddPlugin method of the App service.
+- Create a new class that extends the **Plugin** base class.
+- Then override some of the workflow's methods adding there your logic.
+- Register the workflow plugin using the **addPlugin** method in the **configure** method of your test class.
 
-```csharp
-protected override void PreTestInit(object sender, PluginEventArgs e)
-{
-    base.PreTestInit(sender, e);
-    ValidateManualTestCaseAttribute(e.TestMethodMemberInfo);
+```java
+@Override
+public void preBeforeTest(TestResult testResult, Method memberInfo) {
+    validateManualTestCaseAnnotation(memberInfo);
 }
 ```
-You can override all mentioned test workflow method hooks in your custom handlers. The method uses reflection to find out if the ManualTestCase attribute is set to the run test. If the attribute is not set or is set more than once an exception is thrown. The logic executes before the actual test run, during the **PreTestInit** phase.
-```csharp
-[TestClass]
-[IOS(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.RestartEveryTime)]
-public class CustomTestCaseExtensionTests : IOSTest
-{
-    public override void TestInit()
-    {
-         App.AddPlugin<AssociatedPlugin>();
+You can override all mentioned test workflow method hooks in your custom plugins. The method uses reflection to find out if the **ManualTestCase** annotation is set to the run test. If the annotation is not set or its ID is not positive, an exception is thrown. The logic executes before the actual test run, during the **preBeforeTest** phase. BELLATRIX passes the exception to the **beforeTestFailed** method of all plugins; **AssociatedPlugin** rethrows it there, so the test fails.
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class CustomTestCaseExtensionTests extends IOSTest {
+    @Override
+    protected void configure() {
+        super.configure();
+        addPlugin(AssociatedPlugin.class);
     }
 
-    [TestMethod]
-    [ManualTestCase(1532)]
-    public void ButtonClicked_When_CallClickMethod()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+    @Test
+    @ManualTestCase(id = 1532)
+    public void buttonClicked_When_CallClickMethod() {
+        var button = app().create().byName(Button.class, "ComputeSumButton");
 
-        button.Click();
+        button.click();
     }
 }
 ```
-Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **App** service's method **AddPlugin**.
-```csharp
-public static void AssemblyInitialize(TestContext testContext)
-{
-    App.AddPlugin<AssociatedTestCaseExtension>();
+Once we created the test workflow plugin, we need to add it to the existing test workflow. It is done using the **addPlugin** method in the overridden **configure** method. Call **super.configure()** first, so the default plugins of **IOSTest** stay registered.
+```java
+public class ProjectIOSTest extends IOSTest {
+    @Override
+    protected void configure() {
+        super.configure();
+        addPlugin(AssociatedPlugin.class);
+    }
 }
 ```
-It doesn't need to be added multiple times as will happen here with the **TestInit** method. Usually this is done in the **TestsInitialize** file in the **AssemblyInitialize** method.
+BELLATRIX calls **configure** before the **beforeAll** method of the test class. To have the plugin in all your tests without repeating the registration in each class, register it in a common base class that extends **IOSTest** and make your test classes extend it.
+
 Screenshot and Video Generation Plug-ins
 ---------------------------------------
 Your plug-ins can plug in the screenshots and video generation on fail.
-To do a post-screenshot generation action, implement the **IScreenshotPlugin** interface and add your logic to **ScreenshotGenerated** method.
-To do a post-video generation action, implement the **IVideoPlugin** interface and add your logic to **VideoGenerated** method.
-Bellow you can find a sample usage from BELLATRIX Allure plug-in.
-```csharp
-public class AllureWorkflowPlugin : Plugin, IScreenshotPlugin, IVideoPlugin
-{
-    private static AllureLifecycle _allureLifecycle => AllureLifecycle.Instance;
-    private string _testContainerId;
-    private string _testResultId;
-    private bool _hasStarted = false;
-
-    public void SubscribeScreenshotPlugin(IScreenshotPluginProvider provider)
-    {
-        provider.ScreenshotGeneratedEvent += ScreenshotGenerated;
+To do a post-screenshot generation action, add a listener to the **SCREENSHOT_GENERATED** event of the **ScreenshotPlugin** class.
+To do a post-video generation action, add a listener to the **VIDEO_GENERATED** event of the **VideoPlugin** class.
+Bellow you can find a sample plugin that logs the paths of the generated files.
+```java
+public class FailureArtifactsPlugin extends Plugin {
+    public FailureArtifactsPlugin() {
+        ScreenshotPlugin.SCREENSHOT_GENERATED.addListener(this::screenshotGenerated);
+        VideoPlugin.VIDEO_GENERATED.addListener(this::videoGenerated);
     }
 
-    public void UnsubscribeScreenshotPlugin(IScreenshotPluginProvider provider)
-    {
-        provider.ScreenshotGeneratedEvent -= ScreenshotGenerated;
-    }
-
-    public void ScreenshotGenerated(object sender, ScreenshotPluginEventArgs e)
-    {
-        if (File.Exists(e.ScreenshotPath))
-        {
-            _allureLifecycle.AddAttachment("image on fail", "image/png", e.ScreenshotPath);
+    private void screenshotGenerated(ScreenshotPluginEventArgs e) {
+        var file = new File(e.getScreenshotPath());
+        if (file.exists()) {
+            Log.info("Screenshot on fail: %s", file.getAbsolutePath());
         }
     }
 
-    public void SubscribeVideoPlugin(IVideoPluginProvider provider)
-    {
-        provider.VideoGeneratedEvent += VideoGenerated;
-    }
-
-    public void UnsubscribeVideoPlugin(IVideoPluginProvider provider)
-    {
-        provider.VideoGeneratedEvent -= VideoGenerated;
-    }
-
-    public void VideoGenerated(object sender, VideoPluginEventArgs e)
-    {
-        if (File.Exists(e.VideoPath))
-        {
-            _allureLifecycle.AddAttachment("video on fail", "video/mpg", e.VideoPath);
+    private void videoGenerated(VideoPluginEventArgs e) {
+        var file = new File(e.getVideoPath());
+        if (file.exists()) {
+            Log.info("Video on fail: %s", file.getAbsolutePath());
         }
     }
-
-    // rest of the code...
 }
 ```

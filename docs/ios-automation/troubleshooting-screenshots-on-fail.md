@@ -12,20 +12,14 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[IOS(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.RestartEveryTime)]
-public class ScreenshotsOnFailTests : IOSTest
-{
-    [TestMethod]
-    public void ButtonClicked_When_CallClickMethod()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class ScreenshotsOnFailTests extends IOSTest {
+    @Test
+    public void buttonClicked_When_CallClickMethod() {
+        var button = app().create().byName(Button.class, "ComputeSumButton");
 
-        button.Click();
+        button.click();
     }
 }
 ```
@@ -36,11 +30,11 @@ If it is turned on the engine will capture a screenshot in case the test failed.
 
 Configuration
 -------------
-If you open the **testFrameworkSettings.json** file, you find the screenshotsSettings section that controls this behaviour.
+If you open the **testFrameworkSettings.\<env\>.json** file, you find the screenshot properties in the **iOSSettings** section that control this behaviour.
 ```json
-"screenshotsSettings": {
-    "isEnabled": "true",
-    "filePath": "C:\\Troubleshooting\\Screenshots"
+"iOSSettings": {
+    "screenshotsOnFailEnabled": "true",
+    "screenshotsSaveLocation": "${user.home}/BELLATRIX/Screenshots"
 }
 ```
 You can turn off the making of screenshots for all tests and specify where the screenshots to be saved.

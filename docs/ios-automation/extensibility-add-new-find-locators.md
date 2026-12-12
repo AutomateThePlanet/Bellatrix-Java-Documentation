@@ -12,104 +12,73 @@ anchors:
 ---
 Introduction
 ------------
-Imagine that you want to create a new locator for finding all elements with name starting with specific value. First, you need to create a new 'FindStrategy' class.
+Imagine that you want to create a new locator for finding all elements with name starting with specific value. First, you need to create a new class that extends the **FindStrategy** class.
 
 Example
 -------
-```csharp
-public class FindNameStartingWithStrategy : FindStrategy<IOSDriver<IOSElement>, IOSElement>
-{
-    private readonly string _locatorValue;
-
-    public FindNameStartingWithStrategy(string name)
-        : base(name)
-    {
-        _locatorValue = $"//*[starts-with(@name, '{Value}')]";
+```java
+public class NameStartingWithFindStrategy extends FindStrategy {
+    public NameStartingWithFindStrategy(String value) {
+        super(value);
     }
 
-    public override IOSElement FindElement(IOSDriver<IOSElement> searchContext)
-    {
-        return searchContext.FindElementByXPath(_locatorValue);
+    @Override
+    public WebElement findElement(IOSDriver driver) {
+        return driver.findElement(convert());
     }
 
-    public override IEnumerable<IOSElement> FindAllElements(IOSDriver<IOSElement> searchContext)
-    {
-        return searchContext.FindElementsByXPath(_locatorValue);
+    @Override
+    public List<WebElement> findAllElements(IOSDriver driver) {
+        return driver.findElements(convert());
     }
 
-    public override AppiumWebElement FindElement(IOSElement element)
-    {
-        return element.FindElementByXPath(_locatorValue);
+    @Override
+    public WebElement findElement(WebElement element) {
+        return element.findElement(convert());
     }
 
-    public override IEnumerable<AppiumWebElement> FindAllElements(IOSElement element)
-    {
-        return element.FindElementsByXPath(_locatorValue);
+    @Override
+    public List<WebElement> findAllElements(WebElement element) {
+        return element.findElements(convert());
     }
 
-    public override string ToString()
-    {
-        return $"Name starting with = {Value}";
+    @Override
+    public String toString() {
+        return String.format("name starting with = %s", getValue());
+    }
+
+    private By convert() {
+        return By.xpath(String.format("//*[starts-with(@name, '%s')]", getValue()));
     }
 }
 ```
-We override all available methods and use XPath expression for finding an element with name starting with.
+We override all four abstract methods of **FindStrategy** (finding one or all elements from the driver or from a parent element) and use an XPath expression for finding an element with name starting with the given value.
 
-To ease the usage of the locator, we need to create an extension methods for ElementCreateService and Element classes.
-
-```csharp
-public static class ElementRepositoryExtensions
-{
-    public static TElement CreateByNameStartingWith<TElement>(this ElementCreateService repo, string id)
-        where TElement : Element<IOSDriver<IOSElement>, IOSElement> => repo.Create<TElement, FindNameStartingWithStrategy, IOSDriver<IOSElement>, IOSElement>(new FindNameStartingWithStrategy(id));
-
-    public static ElementsList<TElement, FindNameStartingWithStrategy, IOSDriver<IOSElement>, IOSElement> CreateAllByNameStartingWith<TElement>(this ElementCreateService repo, string id)
-        where TElement : Element<IOSDriver<IOSElement>, IOSElement> => new ElementsList<TElement, FindNameStartingWithStrategy, IOSDriver<IOSElement>, IOSElement>(new FindNameStartingWithStrategy(id), null);
-}
+You do not need any extra wrapper methods to use the new locator. Pass an instance of it to the generic **by** and **allBy** methods of the component create service:
+```java
+var button = app().create().by(Button.class, new NameStartingWithFindStrategy("Compute"));
+var buttons = app().create().allBy(Button.class, new NameStartingWithFindStrategy("Compute"));
 ```
-
-```csharp
-public static class ElementCreateExtensions
-{
-    public static TElement CreateByNameStartingWith<TElement>(this Element<IOSDriver<IOSElement>, IOSElement> element, string id)
-        where TElement : Element<IOSDriver<IOSElement>, IOSElement> => element.Create<TElement, FindNameStartingWithStrategy>(new FindNameStartingWithStrategy(id));
-
-    public static ElementsList<TElement, FindNameStartingWithStrategy, IOSDriver<IOSElement>, IOSElement> CreateAllByNameStartingWith<TElement>(this Element<IOSDriver<IOSElement>, IOSElement> element, string id)
-        where TElement : Element<IOSDriver<IOSElement>, IOSElement> => new ElementsList<TElement, FindNameStartingWithStrategy, IOSDriver<IOSElement>, IOSElement>(new FindNameStartingWithStrategy(id), element.WrappedElement);
-}
+To find elements inside an existing component, pass the class of the new find strategy and its constructor arguments to the component's **create** and **createAll** methods:
+```java
+var childButton = parent.create(NameStartingWithFindStrategy.class, Button.class, "Compute");
+var childButtons = parent.createAll(NameStartingWithFindStrategy.class, Button.class, "Compute");
 ```
 
 Usage
 ------------
-```csharp
-using Bellatrix.Mobile.IOS.GettingStarted.ExtensionMethodsLocators;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class AddNewFindLocatorsTests extends IOSTest {
+    @Test
+    public void buttonClicked_When_CallClickMethod() {
+        var button = app().create().by(Button.class, new NameStartingWithFindStrategy("Compute"));
 
-namespace Bellatrix.Mobile.IOS.GettingStarted
-{
-    [TestClass]
-    [IOS(Constants.IOSNativeAppPath,
-        Constants.IOSDefaultVersion,
-        Constants.IOSDefaultDeviceName,
-        Lifecycle.RestartEveryTime)]
-    public class AddNewFindLocatorsTests : IOSTest
-    {
-        [TestMethod]
-        public void ButtonClicked_When_CallClickMethod()
-        {
-            var button = App.ElementCreateService.CreateByNameStartingWith<Button>("Compute");
-
-            button.Click();
-        }
+        button.click();
     }
 }
 ```
-You need to add a using statement to the namespace where the extension methods for new locator are situated.
-
-```csharp
-using Bellatrix.Mobile.IOS.GettingStarted.ExtensionMethodsLocators;
-```
 After that, you can use the new locator as it was originally part of BELLATRIX.
-```csharp
-var button = App.ElementCreateService.CreateByNameStartingWith<Button>("Compute");
+```java
+var button = app().create().by(Button.class, new NameStartingWithFindStrategy("Compute"));
 ```

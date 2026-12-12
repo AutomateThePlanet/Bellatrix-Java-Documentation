@@ -12,137 +12,125 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestMethod]
-public void CommonActionsWithIOSControls()
-{
-    var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+```java
+@Test
+public void commonActionsWithIOSControls() {
+    var button = app().create().byName(Button.class, "ComputeSumButton");
 
-    button.Click();
+    button.click();
 
-    var seekBar = App.ElementCreateService.CreateByName<SeekBar>("AppElem");
+    var seekBar = app().create().byName(SeekBar.class, "AppElem");
 
-    seekBar.Set(9);
+    seekBar.set(9.0);
 
-    seekBar.ToExists().WaitToBe();
+    seekBar.toExist().waitToBe();
 
-    var answerLabel = App.ElementCreateService.CreateByName<Label>("Answer");
+    var password = app().create().byId(PasswordField.class, "IntegerB");
 
-    Assert.IsTrue(answerLabel.IsPresent);
+    password.setPassword("9");
 
-    var password = App.ElementCreateService.CreateById<Password>("IntegerB");
+    var textField = app().create().byId(TextField.class, "IntegerA");
 
-    password.SetPassword("9");
+    textField.setText("1");
 
-    var textField = App.ElementCreateService.CreateById<TextField>("IntegerA");
+    Assert.assertEquals(textField.getText(), "1");
 
-    textField.SetText("1");
+    var checkBox = app().create().byIOSNsPredicate(CheckBox.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
 
-    Assert.AreEqual("1", textField.GetText());
+    checkBox.check();
 
-    var checkBox = App.ElementCreateService.CreateByIOSNsPredicate<CheckBox>("type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+    Assert.assertTrue(checkBox.isChecked());
 
-    checkBox.Check();
+    checkBox.uncheck();
 
-    Assert.IsTrue(checkBox.IsChecked);
+    Assert.assertFalse(checkBox.isChecked());
 
-    checkBox.Uncheck();
+    var radioButton = app().create().byIOSNsPredicate(RadioButton.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
 
-    Assert.IsFalse(checkBox.IsChecked);
+    Assert.assertFalse(radioButton.isChecked());
 
-    var radioButton = App.ElementCreateService.CreateByIOSNsPredicate<RadioButton>("type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+    radioButton.click();
 
-    Assert.IsFalse(radioButton.IsChecked);
-
-    radioButton.Click();
-
-    Assert.IsTrue(radioButton.IsChecked);
+    Assert.assertTrue(radioButton.isChecked());
 }
 ```
 
 Explanations
 ------------
-As mentioned before BELLATRIX exposes 15+ iOS controls. All of them implement Proxy design pattern which means that they are not located immediately when they are created. Another benefit is that each of them includes only the actions that you should be able to do with the specific control and nothing more. For example, you cannot type into a button. Moreover, this way all of the actions has meaningful names- Type not **SendKeys** as in vanilla WebDriver.
-```csharp
-var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+As mentioned before BELLATRIX exposes 15+ iOS controls. All of them implement Proxy design pattern which means that they are not located immediately when they are created. Another benefit is that each of them includes only the actions that you should be able to do with the specific control and nothing more. For example, you cannot type into a button. Moreover, this way all of the actions has meaningful names- **setText** not **sendKeys** as in vanilla WebDriver.
+```java
+var button = app().create().byName(Button.class, "ComputeSumButton");
 ```
-Create methods accept a generic parameter the type of the iOS control. Then only the methods for this specific control are accessible. Here we tell BELLATRIX to find your element by name equals the value 'button'.
-```csharp
-button.Click();
+The create methods accept the class of the iOS control as their first argument. Then only the methods for this specific control are accessible. Here we tell BELLATRIX to find your element by name equals the value 'ComputeSumButton'.
+```java
+button.click();
 ```
 Clicking the button. At this moment BELLATRIX locates the element.
-```csharp
-var seekBar = App.ElementCreateService.CreateByName<SeekBar>("AppElem");
-seekBar.Set(9);
+```java
+var seekBar = app().create().byName(SeekBar.class, "AppElem");
+seekBar.set(9.0);
 ```
-Moves the seekbar.
-```csharp
-seekBar.ToExists().WaitToBe();
+Moves the seekbar to the given percentage of its width.
+```java
+seekBar.toExist().waitToBe();
 ```
-Wait for the element to exists.
-```csharp
-var answerLabel = App.ElementCreateService.CreateByName<Label>("Answer");
-Assert.IsTrue(answerLabel.IsPresent);
+Wait for the element to exist.
+```java
+var password = app().create().byId(PasswordField.class, "IntegerB");
+password.setPassword("9");
 ```
-See if the element is present or not using the IsPresent property.
-```csharp
-var password = App.ElementCreateService.CreateById<Password>("IntegerB");
-password.SetPassword("9");
+Instead of using the non-meaningful method **sendKeys**, BELLATRIX gives you more readable tests through proper methods names. In this case, we set the text in the password field using the **setPassword** method and **setText** for regular text fields.
+```java
+var checkBox = app().create().byIOSNsPredicate(CheckBox.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+checkBox.check();
+checkBox.uncheck();
 ```
-Instead of using the non-meaningful method **SendKeys**, BELLATRIX gives you more readable tests through proper methods and properties names. In this case, we set the text in the password field using the **SetPassword** method and SetText for regular text fields.
-```csharp
-var checkBox = App.ElementCreateService.CreateByIOSNsPredicate<CheckBox>("type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-checkBox.Check();
-checkBox.Uncheck();
-```
-Checking and unchecking the checkbox with **IOSNsPredicate** = **'type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"'**.
-```csharp
-Assert.IsTrue(checkBox.IsChecked);
+Checking and unchecking the checkbox with **IOSNsPredicate** = **'type == "XCUIElementTypeSwitch" AND name == "All-day"'**.
+```java
+Assert.assertTrue(checkBox.isChecked());
 ```
 Asserting whether the check was successful.
-```csharp
-var radioButton = App.ElementCreateService.CreateByIOSNsPredicate<RadioButton>("type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-radioButton.Click();
+```java
+var radioButton = app().create().byIOSNsPredicate(RadioButton.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+radioButton.click();
 ```
 Select the radio button.
-```csharp
-Assert.IsTrue(radioButton.IsChecked);
+```java
+Assert.assertTrue(radioButton.isChecked());
 ```
-Most IOS controls have properties such as checking whether the radio button is enabled or not.
+Most iOS controls have methods such as **isChecked()** and **isDisabled()** that let you check their state.
 
 Full List of All Supported iOS Controls
 ---------------------------------------
-### Element ###
-- By
-- GetAttribute
-- ScrollToVisible
-- Create
-- CreateAll
-- WaitToBe
-- IsPresent
-- IsVisible
-- ElementName
-- PageName
-- Location
-- Size
+### IOSComponent ###
+- getFindStrategy
+- getAttribute
+- create, createByName, createById, createByIOSNsPredicate and the other create methods
+- createAll, createAllByName, createAllById, createAllByIOSNsPredicate and the other createAll methods
+- toExist, toNotExist, toBeVisible, toNotBeVisible, toBeClickable, toBeDisabled, toHaveContent
+- waitToBe
+- hover
+- getComponentName
+- getLocation
+- getSize
 
-**Note**: *All other controls have access to the above methods and properties*
+**Note**: *All other controls have access to the above methods*
 
-Element | Available properties
+Component | Available methods
 ------------ | -------------
-Button | Click, GetText, IsDisabled
-CheckBox | Check, Uncheck, GetText, IsDisabled, IsChecked
-ComboBox | SelectByText, GetText, IsDisabled
-Grid<TElement> | GetAll
-Image | same as element
-ImageButton | Click, GetText, IsDisabled
-Label | GetText
-Number | SetNumber, GetNumber, IsDisabled
-Password | GetPassword, SetPassword, IsDisabled
-Progress | IsDisabled
-RadioButton | Click, IsDisabled, IsChecked, GetText
-RadioGroup | ClickByText, ClickByIndex, GetChecked, GetAll
-SeekBar | Set, IsDisabled
-Tabs<TElement> | GetAll
-TextField | SetText, GetText, IsDisabled
-ToggleButton | TurnOn, TurnOff, GetText, IsDisabled, IsOn
+Button | click, getText, isDisabled
+CheckBox | check, uncheck, getText, isDisabled, isChecked
+ComboBox | selectByText, getText, isDisabled
+Grid | getAll
+Image | same as IOSComponent
+ImageButton | click, getText, isDisabled
+Label | getText
+NumberInput | setNumber, getNumber, isDisabled
+PasswordField | getPassword, setPassword, isDisabled
+Progress | isDisabled
+RadioButton | click, isDisabled, isChecked, getText
+RadioGroup | clickByText, clickByIndex, getChecked, getAll
+SeekBar | set, isDisabled
+Tabs | getAll
+TextField | setText, getText, isDisabled
+ToggleButton | turnOn, turnOff, getText, isDisabled, isOn

@@ -14,24 +14,18 @@ Example
 ```java
 public class TouchActionsServiceTests extends IOSTest {
     @Test
-    public void elementSwiped_When_CallSwipeByCoordinatesMethod() {
+    public void componentSwiped_When_CallSwipeByCoordinatesMethod() {
         var textField = app().create().byId(TextField.class, "IntegerA");
-        Point point = textField.getLocation();
-        Dimension size = textField.getSize();
+        var point = textField.getLocation();
+        var size = textField.getSize();
+        int left = (int)point.getX();
+        int top = (int)point.getY();
+        int width = (int)size.getWidth();
+        int height = (int)size.getHeight();
 
-        app().touch().swipe(
-                point.getY() + 5,
-                point.getY() + 5,
-                point.getX() + size.getWidth() - 5,
-                point.getY() + size.getHeight() - 5,
-                200);
+        app().touch().swipe(left + 5, top + 5, left + width - 5, top + height - 5, 200);
 
-        app().touch().swipe(
-                point.getX() + size.getWidth() - 5,
-                point.getY() + 5,
-                point.getX() + 5,
-                point.getY() + size.getHeight() - 5,
-                2000);
+        app().touch().swipe(left + width - 5, top + 5, left + 5, top + height - 5, 2000);
     }
 
     @Test
@@ -42,81 +36,64 @@ public class TouchActionsServiceTests extends IOSTest {
     }
 
     @Test
-    public void elementSwiped_When_CallPressWaitMoveToAndReleaseByCoordinates() {
-        var element = app().create().byName(IOSComponent.class, "AppElem");
-        int end = element.Size.Width;
-        int y = element.Location.Y;
-        int moveTo = (9 / 100) * end;
+    public void componentSwiped_When_CallPressAndReleaseByCoordinates() {
+        var component = app().create().byName(IOSComponent.class, "AppElem");
+        int end = (int)component.getSize().getWidth();
+        int y = (int)component.getLocation().getY();
+        int moveTo = end * 9 / 100;
 
-        App.TouchActionsService.Press(moveTo, y, 0).Release().Perform();
+        app().touch().press(moveTo, y).release().perform();
     }
 
     @Test
-    public void ElementSwiped_When_CallPressWaitMoveToAndReleaseByCoordinatesMultiAction()
-    {
-        var element = App.ElementCreateService.CreateByName<Element>("AppElem");
-        int end = element.Size.Width;
-        int y = element.Location.Y;
-        int moveTo = (9 / 100) * end;
+    public void pressAndReleasePerformed_When_CallPerformOnStoredService() {
+        var component = app().create().byName(IOSComponent.class, "AppElem");
+        int end = (int)component.getSize().getWidth();
+        int y = (int)component.getLocation().getY();
+        int moveTo = end * 9 / 100;
 
-        var swipe = App.TouchActionsService.Press(moveTo, y, 0).Release();
-        App.TouchActionsService.AddNewAction(swipe);
-        App.TouchActionsService.PerformAllActions();
+        var touch = app().touch();
+        touch.press(moveTo, y).release();
+        touch.perform();
     }
 
     @Test
-    public void TwoTouchActionExecutedInOneMultiAction_When_CallPerformAllActions()
-    {
-        var buttons = App.ElementCreateService.CreateAllByClass<Button>("XCUIElementTypeButton");
+    public void twoTapsExecutedInOneMultiAction_When_CallPerform() {
+        var buttons = app().create().allByClass(Button.class, "XCUIElementTypeButton");
 
-        var tapOne = App.TouchActionsService.Tap(buttons[0], 10);
-        App.TouchActionsService.AddNewAction(tapOne);
-        App.TouchActionsService.AddNewAction(tapOne);
-        App.TouchActionsService.PerformAllActions();
-
-        var tapTwo = App.TouchActionsService.Tap(buttons[0], 10);
-        App.TouchActionsService.AddNewAction(tapTwo);
-        App.TouchActionsService.AddNewAction(tapTwo);
-        App.TouchActionsService.PerformAllActions();
+        app().touch()
+                .tap(buttons.get(0), 10)
+                .tap(buttons.get(1), 10)
+                .perform();
     }
 }
 ```
 
 Explanations
 ------------
-BELLATRIX gives you an interface for easier work with touch actions through TouchActionsService. Performing a series of touch actions can be one of the most complicated jobs in automating mobile apps. BELLATRIX touch APIs are simplified and made to be user-friendly as possible. Their usage can eliminate lots of code duplication and boilerplate code.
-```csharp
-App.TouchActionsService.Swipe(
-    point.X + 5,
-    point.Y + 5,
-    point.X + size.Width - 5,
-    point.Y + size.Height - 5,
-    200);
+BELLATRIX gives you an interface for easier work with touch actions through the **TouchActionsService**, which you get with **app().touch()**. Performing a series of touch actions can be one of the most complicated jobs in automating mobile apps. BELLATRIX touch APIs are simplified and made to be user-friendly as possible. Their usage can eliminate lots of code duplication and boilerplate code.
+```java
+app().touch().swipe(left + 5, top + 5, left + width - 5, top + height - 5, 200);
 ```
-Performs swipe by using coordinates.
-```csharp
-App.TouchActionsService.Tap(buttons[0], 10).Perform();
+Performs swipe by using coordinates. The last argument is the duration of the swipe in milliseconds. The swipe is performed right away, so you do not call **perform** after it. The **getLocation** and **getSize** methods of the component return **java.awt** types with **double** getters, which is why the example casts them to **int**.
+```java
+app().touch().tap(buttons.get(0), 10).perform();
 ```
-Tap 10 times using BELLATRIX UI element directly.
-```csharp
-App.TouchActionsService.Press(moveTo, y, 0).Release().Perform();
+Tap 10 times using BELLATRIX UI component directly.
+```java
+app().touch().press(moveTo, y).release().perform();
 ```
-Performs a series of actions using elements coordinates.
-```csharp
-var swipe = App.TouchActionsService.Press(moveTo, y, 0).Release();
-App.TouchActionsService.AddNewAction(swipe);
-App.TouchActionsService.PerformAllActions();
+Performs a series of actions using the component's coordinates.
+```java
+var touch = app().touch();
+touch.press(moveTo, y).release();
+touch.perform();
 ```
-Performs multiple actions.
-```csharp
-var tapOne = App.TouchActionsService.Tap(buttons[0], 10);
-App.TouchActionsService.AddNewAction(tapOne);
-App.TouchActionsService.AddNewAction(tapOne);
-App.TouchActionsService.PerformAllActions();
-
-var tapTwo = App.TouchActionsService.Tap(buttons[0], 10);
-App.TouchActionsService.AddNewAction(tapTwo);
-App.TouchActionsService.AddNewAction(tapTwo);
-App.TouchActionsService.PerformAllActions();
+Performs multiple actions. Every **press**, **longPress**, **moveTo**, **release** and **tap** call adds an action to the same service instance, and **perform** executes all of them together as one multi action. Each **app().touch()** call returns a new service, so keep the instance in a variable when you add the actions in separate statements.
+```java
+app().touch()
+        .tap(buttons.get(0), 10)
+        .tap(buttons.get(1), 10)
+        .perform();
 ```
-Executes two multi actions.
+Executes two taps in one multi action.

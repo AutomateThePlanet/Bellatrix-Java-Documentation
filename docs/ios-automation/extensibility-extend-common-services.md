@@ -11,65 +11,64 @@ anchors:
 ---
 Example
 -------
-```csharp
-using Bellatrix.Mobile.IOS.GettingStarted.CommonServicesExtensions;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class ExtendExistingCommonServicesTests extends IOSTest {
+    @Override
+    public ExtendedApp app() {
+        return new ExtendedApp();
+    }
 
-namespace Bellatrix.Mobile.IOS.GettingStarted
-{
-    [TestClass]
-    [IOS(Constants.IOSNativeAppPath,
-        Constants.IOSDefaultVersion,
-        Constants.IOSDefaultDeviceName,
-        Lifecycle.RestartEveryTime)]
-    public class ExtendExistingCommonServicesTests : IOSTest
-    {
-        [TestMethod]
-        public void ButtonClicked_When_CallClickMethod()
-        {
-            App.AppService.LoginToApp("bellatrix", "topSecret");
+    @Test
+    public void buttonClicked_When_CallClickMethod() {
+        app().appService().loginToApp("bellatrix", "topSecret");
 
-            var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+        var button = app().create().byName(Button.class, "ComputeSumButton");
 
-            button.Click();
-        }
+        button.click();
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-public static class AppServiceExtensions
-{
-    public static void LoginToApp(this IOSAppService appService, string userName, string password)
-    {
-        var elementCreateService = new ElementCreateService();
-        var userNameField = elementCreateService.CreateById<TextField>("IntegerA");
-        var passwordField = elementCreateService.CreateById<Password>("IntegerB");
-        var loginButton = elementCreateService.CreateById<Button>("ComputeSumButton");
+```java
+public class ExtendedAppService extends AppService {
+    public void loginToApp(String userName, String password) {
+        var componentCreateService = new ComponentCreateService();
+        var userNameField = componentCreateService.byId(TextField.class, "IntegerA");
+        var passwordField = componentCreateService.byId(PasswordField.class, "IntegerB");
+        var loginButton = componentCreateService.byId(Button.class, "ComputeSumButton");
 
-        userNameField.SetText(userName);
-        passwordField.SetPassword(password);
-        loginButton.Click();
+        userNameField.setText(userName);
+        passwordField.setPassword(password);
+        loginButton.click();
     }
 }
 ```
-One way to extend the BELLATRIX common services is to create an extension method for the additional action.
-1. Place it in a static class like this one.
-2. Create a static method for the action.
-3. Pass the common service as a parameter with the keyword 'this'.
-4. Access the native driver via WrappedDriver.
-
-Later to use the method in your tests, add a using statement containing this class's namespace.
-```csharp
-using Bellatrix.Mobile.IOS.GettingStarted.CommonServicesExtensions;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace Bellatrix.Mobile.IOS.GettingStarted
+```java
+public class ExtendedApp extends App {
+    @Override
+    public ExtendedAppService appService() {
+        return new ExtendedAppService();
+    }
+}
 ```
-To use the additional method you created, add a using statement to the extension methods' namespace.
-```csharp
-App.AppService.LoginToApp("bellatrix", "topSecret");
+One way to extend the BELLATRIX common services is to create a class that extends the service and adds the additional action.
+1. Create a class that extends the service, in this case **AppService**.
+2. Add a public method for the action.
+3. Create a class that extends **App** and override the method that returns the service, so it returns the extended service.
+4. Access the native driver via **getWrappedIOSDriver()** if the action needs it.
+
+Later to use the method in your tests, override the **app** method of your test class so it returns the extended **App**.
+```java
+@Override
+public ExtendedApp app() {
+    return new ExtendedApp();
+}
+```
+Then **appService()** returns an **ExtendedAppService** instance and you can call the additional method you created.
+```java
+app().appService().loginToApp("bellatrix", "topSecret");
 ```
 Use newly added login method which is not part of the original implementation of the common service.

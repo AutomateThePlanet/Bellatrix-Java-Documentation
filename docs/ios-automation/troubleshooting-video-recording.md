@@ -12,20 +12,14 @@ anchors:
 ---
 Example
 -------
-```csharp
-[TestClass]
-[IOS(Constants.IOSNativeAppPath,
-    Constants.IOSDefaultVersion,
-    Constants.IOSDefaultDeviceName,
-    Lifecycle.RestartEveryTime)]
-public class VideoRecordingTests : IOSTest
-{
-    [TestMethod]
-    public void ButtonClicked_When_CallClickMethod()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("ComputeSumButton");
+```java
+@ExecutionApp(lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class VideoRecordingTests extends IOSTest {
+    @Test
+    public void buttonClicked_When_CallClickMethod() {
+        var button = app().create().byName(Button.class, "ComputeSumButton");
 
-        button.Click();
+        button.click();
     }
 }
 ```
@@ -36,12 +30,11 @@ If it is turned on the engine will capture video for every test and keep them in
 
 Configuration
 -------------
-If you open the **testFrameworkSettings.json** file, you find the **videoRecordingSettings** section that controls this behaviour.
+If you open the **testFrameworkSettings.\<env\>.json** file, you find the video properties in the **iOSSettings** section that control this behaviour.
 ```json
-"videoRecordingSettings": {
-       "isEnabled": "true",
-        "waitAfterFinishRecordingMilliseconds": "500",
-        "filePath": "C:\\Troubleshooting\\Videos"
+"iOSSettings": {
+    "videosOnFailEnabled": "true",
+    "videosSaveLocation": "${user.home}/BELLATRIX/Videos"
 }
 ```
-You can turn off the making of videos for all tests and specify where the videos to be saved. **waitAfterFinishRecordingMilliseconds** adds some time to the end of the test, making the video not going black immediately. In the extensibility chapters read more about how you can create custom video recorder or change the saving strategy.
+You can turn off the making of videos for all tests and specify where the videos to be saved. In the extensibility chapters read more about how you can create custom video recorder or change the saving strategy.
