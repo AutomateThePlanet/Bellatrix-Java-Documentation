@@ -36,7 +36,7 @@ public void actionsWithoutPageObjects_Wpf() {
 
     Assert.assertEquals(items.getText(), "Item2");
 
-    var returnItemAfter = app().create().byName(Button.class, "DisappearAfterButton1");
+    var returnItemAfter = app().create().byName(Button.class, "DisappearAfterButton");
 
     returnItemAfter.toNotExist().waitToBe();
 
@@ -60,7 +60,7 @@ public void actionsWithoutPageObjects_Wpf() {
 
     byName.click();
 
-    var label = app().create().byName(Label.class, "Result Label");
+    var label = app().create().byAutomationId(Label.class, "ResultLabelId");
 
     Assert.assertTrue(label.isVisible());
 }
@@ -102,11 +102,11 @@ public class Map extends PageMap {
     }
 
     public Button returnItemAfter() {
-        return create().byName(Button.class, "DisappearAfterButton1");
+        return create().byName(Button.class, "DisappearAfterButton");
     }
 
     public Label results() {
-        return create().byName(Label.class, "Result Label");
+        return create().byAutomationId(Label.class, "ResultLabelId");
     }
 
     public PasswordField password() {

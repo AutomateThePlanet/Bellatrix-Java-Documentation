@@ -75,7 +75,7 @@ app().create().byName(Button.class, "E Button");
 Searches the element by its name.
 ### byAccessibilityId ###
 ```java
-app().create().byAccessibilityId(Button.class, "myCustomButton");
+app().create().byAccessibilityId(Button.class, "ButtonId");
 ```
 Searches the element by its accessibility ID.
 ### byAutomationId ###
@@ -129,7 +129,7 @@ app().create().allByName(Button.class, "E Button");
 Searches the elements by their name.
 ### allByAccessibilityId ###
 ```java
-app().create().allByAccessibilityId(Button.class, "myCustomButton");
+app().create().allByAccessibilityId(Button.class, "ButtonId");
 ```
 Searches the elements by their accessibility ID.
 ### allByAutomationId ###
@@ -184,7 +184,7 @@ element.createByName(Button.class, "E Button");
 Searches the element by its name.
 ### createByAccessibilityId ###
 ```java
-element.createByAccessibilityId(Button.class, "myCustomButton");
+element.createByAccessibilityId(Button.class, "ButtonId");
 ```
 Searches the element by its accessibility ID.
 ### createByAutomationId ###
@@ -219,7 +219,7 @@ element.createAllByName(Button.class, "E Button");
 Searches the elements by their name.
 ### createAllByAccessibilityId ###
 ```java
-element.createAllByAccessibilityId(Button.class, "myCustomButton");
+element.createAllByAccessibilityId(Button.class, "ButtonId");
 ```
 Searches the elements by their accessibility ID.
 ### createAllByAutomationId ###

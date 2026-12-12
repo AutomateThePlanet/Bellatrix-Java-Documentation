@@ -21,7 +21,7 @@ public class VideoRecordingTests extends DesktopTest {
 
         button.hover();
 
-        var label = app().create().byName(Button.class, "ebuttonHovered");
+        var label = app().create().byAutomationId(Label.class, "ResultLabelId");
         Assert.assertEquals(label.getText(), "ebuttonHovered");
     }
 }

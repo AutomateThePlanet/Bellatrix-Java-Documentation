@@ -21,7 +21,7 @@ public class ExtendExistingElementWithChildElementsTests extends DesktopTest {
 
         button.submitButtonWithEnter();
 
-        var label = app().create().byName(Label.class, "ebuttonClicked");
+        var label = app().create().byAutomationId(Label.class, "ResultLabelId");
         Assert.assertEquals(label.getText(), "ebuttonClicked");
     }
 }

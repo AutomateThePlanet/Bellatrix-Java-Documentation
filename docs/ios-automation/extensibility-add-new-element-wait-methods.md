@@ -59,7 +59,7 @@ public class AddNewElementWaitMethodsTests extends IOSTest {
     public void buttonClicked_When_ButtonHasSpecificContent() {
         var button = app().create().byName(Button.class, "ComputeSumButton");
 
-        button.ensureState(ToHaveSpecificContentWaitStrategy.of("button"));
+        button.ensureState(ToHaveSpecificContentWaitStrategy.of("Compute Sum"));
         button.click();
     }
 }
@@ -67,5 +67,5 @@ public class AddNewElementWaitMethodsTests extends IOSTest {
 After that, you can use the new wait strategy as it was originally part of BELLATRIX. BELLATRIX runs it the next time the component is located, before the action.
 ```java
 var button = app().create().byName(Button.class, "ComputeSumButton");
-button.ensureState(ToHaveSpecificContentWaitStrategy.of("button"));
+button.ensureState(ToHaveSpecificContentWaitStrategy.of("Compute Sum"));
 ```

@@ -49,7 +49,7 @@ Available create.by() Methods
 BELLATRIX extends the vanilla WebDriver selectors and give you additional ones.
 ### byId ###
 ```java
-app().create().byId(Button.class, "myId");
+app().create().byId(Button.class, "ComputeSumButton");
 ```
 Searches the component by its ID.
 ### byName ###
@@ -64,12 +64,12 @@ app().create().byValueContaining(Label.class, "SumLabel");
 Searches the component by its value if it contains specified value.
 ### byIOSClassChain ###
 ```java
-app().create().byIOSClassChain(Button.class, ".**/XCUIElementTypeCell[`name BEGINSWITH \"C\"`]/XCUIElementTypeButton[10]");
+app().create().byIOSClassChain(Button.class, "**/XCUIElementTypeButton[`name BEGINSWITH \"Compute\"`]");
 ```
 Searches the component by iOS Class Chain expressions.
 ### byIOSNsPredicate ###
 ```java
-app().create().byIOSNsPredicate(RadioButton.class, "type == 'XCUIElementTypeSwitch' AND name == 'All-day'");
+app().create().byIOSNsPredicate(Button.class, "type == 'XCUIElementTypeButton' AND name == 'ComputeSumButton'");
 ```
 Searches the component by iOS NsPredicate expression.
 ### byClass ###
@@ -79,12 +79,12 @@ app().create().byClass(TextField.class, "XCUIElementTypeTextField");
 Searches the component by its class.
 ### byXPath ###
 ```java
-app().create().byXPath(TextField.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
+app().create().byXPath(Button.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
 ```
 Searches the component by XPath locator.
 ### byAccessibilityIdContaining ###
 ```java
-app().create().byAccessibilityIdContaining(TextField.class, "SomeAccessibilityID");
+app().create().byAccessibilityIdContaining(TextField.class, "Integer");
 ```
 Searches the component by Accesibility ID if it contains specified value.
  
@@ -107,7 +107,7 @@ Available create().allBy Methods
 ------------------------
 ### allById ###
 ```java
-app().create().allById(Button.class, "myId");
+app().create().allById(Button.class, "ComputeSumButton");
 ```
 Searches the components by their ID.
 ### allByName ###
@@ -122,12 +122,12 @@ app().create().allByValueContaining(Label.class, "SumLabel");
 Searches the components by their value if it contains specified value.
 ### allByIOSClassChain ###
 ```java
-app().create().allByIOSClassChain(Button.class, ".**/XCUIElementTypeCell[`name BEGINSWITH \"C\"`]/XCUIElementTypeButton[10]");
+app().create().allByIOSClassChain(Button.class, "**/XCUIElementTypeButton[`name BEGINSWITH \"Compute\"`]");
 ```
 Searches the components by iOS Class Chain expressions.
 ### allByIOSNsPredicate ###
 ```java
-app().create().allByIOSNsPredicate(RadioButton.class, "type == 'XCUIElementTypeSwitch' AND name == 'All-day'");
+app().create().allByIOSNsPredicate(Button.class, "type == 'XCUIElementTypeButton' AND name == 'ComputeSumButton'");
 ```
 Searches the components by iOS NsPredicate expression.
 ### allByClass ###
@@ -137,12 +137,12 @@ app().create().allByClass(TextField.class, "XCUIElementTypeTextField");
 Searches the components by their class.
 ### allByXPath ###
 ```java
-app().create().allByXPath(TextField.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
+app().create().allByXPath(Button.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
 ```
 Searches the components by XPath locator.
 ### allByAccessibilityId ###
 ```java
-app().create().allByAccessibilityId(TextField.class, "SomeAccessibilityID");
+app().create().allByAccessibilityId(TextField.class, "IntegerA");
 ```
 Searches the components by their accessibility ID.
 
@@ -167,7 +167,7 @@ Available Create Methods for Finding Nested Components
 ----------------------------------------------------
 ### createById ###
 ```java
-element.createById(Button.class, "myId");
+element.createById(Button.class, "ComputeSumButton");
 ```
 Searches the component by its ID.
 ### createByName ###
@@ -182,27 +182,27 @@ element.createByValueContaining(Label.class, "SumLabel");
 Searches the component by its value if it contains specified value.
 ### createByIOSClassChain ###
 ```java
-element.createByIOSClassChain(Button.class, ".**/XCUIElementTypeCell[`name BEGINSWITH \"C\"`]/XCUIElementTypeButton[10]");
+element.createByIOSClassChain(Button.class, "**/XCUIElementTypeButton[`name BEGINSWITH \"Compute\"`]");
 ```
 Searches the component by iOS Class Chain expressions.
 ### createByIOSNsPredicate ###
 ```java
-element.createByIOSNsPredicate(RadioButton.class, "type == 'XCUIElementTypeSwitch' AND name == 'All-day'");
+element.createByIOSNsPredicate(Button.class, "type == 'XCUIElementTypeButton' AND name == 'ComputeSumButton'");
 ```
 Searches the component by iOS NsPredicate expression.
 ### createByXPath ###
 ```java
-element.createByXPath(TextField.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
+element.createByXPath(Button.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
 ```
 Searches the component by XPath locator.
 ### createByAccessibilityId ###
 ```java
-element.createByAccessibilityId(TextField.class, "SomeAccessibilityID");
+element.createByAccessibilityId(TextField.class, "IntegerA");
 ```
 Searches the component by its accessibility ID.
 ### createAllById ###
 ```java
-element.createAllById(Button.class, "myId");
+element.createAllById(Button.class, "ComputeSumButton");
 ```
 Searches the components by their ID.
 ### createAllByName ###
@@ -217,21 +217,21 @@ element.createAllByValueContaining(Label.class, "SumLabel");
 Searches the components by their value if it contains specified value.
 ### createAllByIOSClassChain ###
 ```java
-element.createAllByIOSClassChain(Button.class, ".**/XCUIElementTypeCell[`name BEGINSWITH \"C\"`]/XCUIElementTypeButton[10]");
+element.createAllByIOSClassChain(Button.class, "**/XCUIElementTypeButton[`name BEGINSWITH \"Compute\"`]");
 ```
 Searches the components by iOS Class Chain expressions.
 ### createAllByIOSNsPredicate ###
 ```java
-element.createAllByIOSNsPredicate(RadioButton.class, "type == 'XCUIElementTypeSwitch' AND name == 'All-day'");
+element.createAllByIOSNsPredicate(Button.class, "type == 'XCUIElementTypeButton' AND name == 'ComputeSumButton'");
 ```
 Searches the components by iOS NsPredicate expression.
 ### createAllByXPath ###
 ```java
-element.createAllByXPath(TextField.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
+element.createAllByXPath(Button.class, "//XCUIElementTypeButton[@name='ComputeSumButton']");
 ```
 Searches the components by XPath locator.
 ### createAllByAccessibilityId ###
 ```java
-element.createAllByAccessibilityId(TextField.class, "SomeAccessibilityID");
+element.createAllByAccessibilityId(TextField.class, "IntegerA");
 ```
 Searches the components by their accessibility ID.

@@ -19,7 +19,7 @@ public class TestWorkflowHooksTests extends DesktopTest {
     @Override
     protected void beforeAll() throws Exception {
         mainButton = app().create().byName(Button.class, "E Button");
-        resultsLabel = app().create().byName(Label.class, "ebuttonHovered");
+        resultsLabel = app().create().byAutomationId(Label.class, "ResultLabelId");
     }
 
     @Override
@@ -93,7 +93,7 @@ In case there is an exception thrown in one of the above phases **afterClassFail
 @Override
 protected void beforeAll() throws Exception {
     mainButton = app().create().byName(Button.class, "E Button");
-    resultsLabel = app().create().byName(Label.class, "ebuttonHovered");
+    resultsLabel = app().create().byAutomationId(Label.class, "ResultLabelId");
 }
 
 @Override

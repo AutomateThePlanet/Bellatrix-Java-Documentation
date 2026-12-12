@@ -30,7 +30,7 @@ public void commonActionsWithDesktopControls_Wpf() {
 
     Assert.assertEquals(comboBox.getText(), "Item2");
 
-    var label = app().create().byName(Label.class, "Result Label");
+    var label = app().create().byAutomationId(Label.class, "ResultLabelId");
 
     Assert.assertTrue(label.isVisible());
 

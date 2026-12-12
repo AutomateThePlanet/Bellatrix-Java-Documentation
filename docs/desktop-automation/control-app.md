@@ -22,7 +22,7 @@ public class ControlAppTests extends DesktopTest {
 
         button.hover();
 
-        var label = app().create().byName(Button.class, "ebuttonHovered");
+        var label = app().create().byAutomationId(Label.class, "ResultLabelId");
         Assert.assertEquals(label.getText(), "ebuttonHovered");
     }
 
@@ -33,7 +33,7 @@ public class ControlAppTests extends DesktopTest {
 
         button.click();
 
-        var label = app().create().byName(Button.class, "ebuttonClicked");
+        var label = app().create().byAutomationId(Label.class, "ResultLabelId");
         Assert.assertEquals(label.getText(), "ebuttonClicked");
     }
 }
@@ -84,7 +84,7 @@ public void messageChanged_When_ButtonClicked_Wpf() {
 
     button.click();
 
-    var label = app().create().byName(Button.class, "ebuttonClicked");
+    var label = app().create().byAutomationId(Label.class, "ResultLabelId");
     Assert.assertEquals(label.getText(), "ebuttonClicked");
 }
 ```
