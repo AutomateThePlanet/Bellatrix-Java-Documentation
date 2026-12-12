@@ -9,6 +9,7 @@ anchors:
   example: Example
   explanations: Explanations
 ---
+<!-- Hidden until DriverService options bug is fixed (DriverService.java:53 vs :129) -->
 Example
 -------
 ```java

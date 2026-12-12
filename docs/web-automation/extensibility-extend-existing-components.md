@@ -5,6 +5,8 @@ excerpt: "Learn how to extend BELLATRIX web components."
 date:   2018-06-23 06:50:17 +0200
 parent: web-automation
 permalink: /web-automation/extensibility-extend-existing-components/
+redirect_from:
+  - /web-automation/extensibility-extend-existing-components-extension-methods/
 anchors:
   example: Example
   explanations: Explanations

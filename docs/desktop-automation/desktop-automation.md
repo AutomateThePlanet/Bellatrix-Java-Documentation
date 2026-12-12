@@ -26,4 +26,4 @@ Checks after each test, its result, depending on the specified video saves the v
 - [**Plugin hooks**](extensibility-test-workflow-hooks/)
 - [**Plugins**](extensibility-custom-test-workflow-plugins/)
 - [**Component action hooks**](extensibility-element-action-hooks/)
-- [**Extend existing components – extension methods**](extensibility-extend-existing-elements-extension-methods/)
+- [**Extend existing components – child components**](extensibility-extend-existing-elements-child-elements/)

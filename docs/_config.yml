@@ -37,6 +37,9 @@ permalink: /:title
 # Build settings
 markdown: kramdown
 highlighter: rouge
+# redirect_from front matter on a page that replaces a removed one (GitHub Pages supports this plugin)
+plugins:
+  - jekyll-redirect-from
 kramdown:
   input: GFM
   syntax_highlighter: rouge
@@ -118,22 +121,14 @@ navigation:
             #     title: Capture HTTP Traffic
             "execute-tests-grid":
                 title: Execute Tests in a Grid
-            # "execute-tests-saucelabs":
-            #     title: Execute Tests in SauceLabs
             # "execute-tests-browserstack":
             #     title: Execute Tests in BrowserStack
-            # "execute-tests-crossbrowsertesting":
-            #     title: Execute Tests in CrossBrowserTesting
             # "execute-tests-selenoid":
             #     title: Execute Tests in Docker Containers
-            # "add-custom-webdriver-capabilities-options":                      // PARTIALLY IMPLEMENTED
-            #     title: Add Custom WebDriver Capabilities and Options          // PARTIALLY IMPLEMENTED
             # "static-analysis":
             #     title: Static Analysis
             "logging":
                 title: Logging
-            # "measure-test-execution-times": 
-            #     title: Measure Response Times
             # "image-recognition": 
             #     title: Image Recognition
             "extensibility-test-workflow-hooks":
@@ -144,8 +139,6 @@ navigation:
                 title: Extensibility – Component Action Hooks
             # "extensibility-common-services-action-hooks":
             #     title: Extensibility – Common Services Action Hooks
-            # "extensibility-extend-existing-components-extension-methods":
-            #     title: Extensibility – Extend Components Extension Methods
             "extensibility-extend-existing-components":
                 title: Extensibility – Extend Components
             "extensibility-extend-common-services":
@@ -207,16 +200,12 @@ navigation:
                 title: Execute Tests in a Grid
             # "execute-tests-browserstack":
             #     title: Execute Tests in BrowserStack
-            # "execute-tests-crossbrowsertesting":
-            #     title: Execute Tests in CrossBrowserTesting
             "add-custom-appium-options":
                 title: Add Custom Appium Capabilities
             # "static-analysis":
             #     title: Static Analysis
             "logging":
                 title: Logging
-            # "measure-test-execution-times": 
-            #     title: Measure Response Times
             "extensibility-test-workflow-hooks":
                 title: Extensibility – Plugin Hooks
             "extensibility-custom-test-workflow-plugins":
@@ -225,8 +214,6 @@ navigation:
             #     title: Extensibility – Component Action Hooks
             # "extensibility-common-services-action-hooks":
             #     title: Extensibility – Common Services Action Hooks
-            # "extensibility-extend-existing-elements-extension-methods":
-            #     title: Extensibility – Extend Elements Extension Methods
             "extensibility-extend-existing-components":
                 title: Extensibility – Extend Components
             "extensibility-extend-common-services":
@@ -276,16 +263,12 @@ navigation:
                 title: Troubleshooting – Video Recording
             # "custom-code":
             #     title: Custom
-            # "execute-tests-crossbrowsertesting":
-            #     title: Execute Tests in CrossBrowserTesting
-            "add-custom-appium-options":
-                title: Add Custom Appium Capabilities
+            # "add-custom-appium-options":                  # hidden until the DriverService options bug is fixed
+            #     title: Add Custom Appium Capabilities
             # "static-analysis":
             #     title: Static Analysis
             "logging":
                 title: Logging
-            # "measure-test-execution-times": 
-            #     title: Measure Response Times
             "extensibility-test-workflow-hooks":
                 title: Extensibility – Plugin Hooks
             "extensibility-custom-test-workflow-plugins":
@@ -294,8 +277,6 @@ navigation:
             #     title: Extensibility – Component Action Hooks
             # "extensibility-common-services-action-hooks":
             #     title: Extensibility – Common Services Action Hooks
-            # "extensibility-extend-existing-components-extension-methods":
-            #     title: Extensibility – Extend Components Extension Methods
             "extensibility-extend-existing-elements-child-elements":
                 title: Extensibility – Extend Components
             "extensibility-extend-common-services":
@@ -331,20 +312,16 @@ navigation:
                 title: Page Objects
             "layout-testing":
                 title: Layout Testing
-            "image-recognition":
-                title: Image Recognition
             "troubleshooting-screenshots-on-fail":
                 title: Troubleshooting – Screenshots on Fail
             "troubleshooting-video-recording":
                 title: Troubleshooting – Video Recording
-            "add-custom-webdriver-capabilities":
-                title: Add Custom WebDriver Capabilities
+            # "add-custom-webdriver-capabilities":          # hidden until the DriverService options bug is fixed
+            #     title: Add Custom WebDriver Capabilities
             "static-analysis":
                 title: Static Analysis
             "logging":
                 title: Logging
-            "measure-test-execution-times": 
-                title: Measure Response Times
             "extensibility-test-workflow-hooks":
                 title: Extensibility – Plugin Hooks
             "extensibility-custom-test-workflow-plugins":
@@ -353,8 +330,6 @@ navigation:
                 title: Extensibility – Component Action Hooks
             "extensibility-common-services-action-hooks":
                 title: Extensibility – Common Services Action Hooks
-            "extensibility-extend-existing-elements-extension-methods":
-                title: Extensibility – Extend Components Extension Methods
             "extensibility-extend-existing-elements-child-elements":
                 title: Extensibility – Extend Components Child Components
             "extensibility-extend-common-services":
@@ -372,16 +347,6 @@ navigation:
     #             title: Create Simple Get Request
     #         "all-request-types":
     #             title: All Request Types
-    #         "assertions":
-    #             title: Assertions
-    #         "bdd-logging":
-    #             title: BDD Logging
-    #         "authentication":
-    #             title: Authentication
-    #         "retry-failed-requests":
-    #             title: Retry Failed Requests
-    #         "validate-json-and-xml-schema":
-    #             title: Validate JSON and XML Schema
     #         "static-analysis":
     #             title: Static Analysis
     #         "logging":
@@ -390,14 +355,6 @@ navigation:
     #             title: Extensibility- Plugin Hooks
     #         "extensibility-custom-test-workflow-plugins":
     #             title: Extensibility- Plugins
-    #         "extensibility-api-client-hooks":
-    #             title: Extensibility- API Client Hooks
-    #         "extensibility-assertion-hooks":
-    #             title: Extensibility- Assertion Hooks
-    #         "load-testing":
-    #             title: Load Testing
-    #         "measure-response-times":
-    #             title: Measure Response Times
     #         "folder-and-file-structure":
     #             title: Folder and File Structure    
     "product-integrations":

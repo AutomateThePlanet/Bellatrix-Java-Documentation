@@ -5,6 +5,8 @@ excerpt: "Learn how to extend BELLATRIX Android components."
 date:   2018-10-23 06:50:17 +0200
 parent: android-automation
 permalink: /android-automation/extensibility-extend-existing-components/
+redirect_from:
+  - /android-automation/extensibility-extend-existing-elements-extension-methods/
 anchors:
   example: Example
   explanations: Explanations

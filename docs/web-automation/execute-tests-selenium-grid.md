@@ -5,6 +5,9 @@ excerpt: "Learn to use BELLATRIX to execute tests in a grid."
 date:   2018-06-23 06:50:17 +0200
 parent: web-automation
 permalink: /web-automation/execute-tests-grid/
+redirect_from:
+  - /web-automation/execute-tests-crossbrowsertesting/
+  - /web-automation/execute-tests-saucelabs/
 anchors:
   example: Example
   explanations: Explanations

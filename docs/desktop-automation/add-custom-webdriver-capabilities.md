@@ -9,48 +9,36 @@ anchors:
   example: Example
   explanations: Explanations
 ---
+<!-- Hidden until DriverService options bug is fixed (DriverService.java:53 vs :129) -->
 Example
 -------
-```csharp
-[TestClass]
-[App(Constants.WpfAppPath, Lifecycle.RestartEveryTime)]
-public class AddCustomWebDriverCapabilitiesTests : DesktopTest
-{
-    public override void TestsArrange()
-    {
-        App.AddAdditionalCapability("appArguments", @"MyTestFile.txt");
-        App.AddAdditionalCapability("appWorkingDir", @"C:\MyTestFolder\");
+```java
+@ExecutionApp(appPath = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+public class AddCustomWebDriverCapabilitiesTests extends DesktopTest {
+    @Override
+    protected void configure() {
+        super.configure();
+        app().addDriverOptions("appArguments", "MyTestFile.txt");
+        app().addDriverOptions("appWorkingDir", "C:\\MyTestFolder\\");
     }
 
-    [TestMethod]
-    public void MessageChanged_When_ButtonHovered_Wpf()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("E Button");
+    @Test
+    public void addition() {
+        app().create().byName(Button.class, "Five").click();
+        app().create().byName(Button.class, "Plus").click();
+        app().create().byName(Button.class, "Seven").click();
+        app().create().byName(Button.class, "Equals").click();
 
-        button.Hover();
-
-        var label = App.ElementCreateService.CreateByName<Button>("ebuttonHovered");
-        Assert.AreEqual("ebuttonHovered", label.InnerText);
-    }
-
-    [TestMethod]
-    [App(Constants.WpfAppPath, Lifecycle.RestartOnFail)]
-    public void MessageChanged_When_ButtonClicked_Wpf()
-    {
-        var button = App.ElementCreateService.CreateByName<Button>("E Button");
-
-        button.Click();
-
-        var label = App.ElementCreateService.CreateByName<Button>("ebuttonClicked");
-        Assert.AreEqual("ebuttonClicked", label.InnerText);
+        var result = app().create().byAccessibilityId(TextField.class, "CalculatorResults").getText();
+        Assert.assertEquals(result.replace("Display is", "").trim(), "12");
     }
 }
 ```
 
 Explanations
 ------------
-```csharp
-App.AddAdditionalCapability("appArguments", @"MyTestFile.txt");
-App.AddAdditionalCapability("appWorkingDir", @"C:\MyTestFolder\");
+```java
+app().addDriverOptions("appArguments", "MyTestFile.txt");
+app().addDriverOptions("appWorkingDir", "C:\\MyTestFolder\\");
 ```
-BELLATRIX hides the complexity of initialisation of WebDriver and all related services. In some cases, you need to customise the set up of the app with adding driver capabilities. Using the **App** service methods you can add all of these with ease. Make sure to call them in the **TestsArrange** which is called before the execution of the tests placed in the test class. These options are used only for the tests in this particular class.
+BELLATRIX hides the complexity of initialisation of WebDriver and all related services. In some cases, you need to customise the set up of the app with additional driver capabilities. Using the **addDriverOptions** method of **app()** you can add them with ease. Make sure to call it in the overridden **configure** method, which BELLATRIX calls once for the test class before the app is started. Call **super.configure()** first so that the default desktop plugins of the **DesktopTest** base class stay registered.

@@ -5,6 +5,8 @@ excerpt: "Learn how to extend BELLATRIX web elements using child elements."
 date:   2018-06-23 06:50:17 +0200
 parent: desktop-automation
 permalink: /desktop-automation/extensibility-extend-existing-elements-child-elements/
+redirect_from:
+  - /desktop-automation/extensibility-extend-existing-elements-extension-methods/
 anchors:
   example: Example
   explanations: Explanations

@@ -9,22 +9,14 @@ permalink: /api-automation/
 ---
 Overview
 --------
-Speed up by predefined project templates, better API discoverability and go ready-to-go solution. Support advanced test case scenario like authentication strategies and retry failed requests.
+BELLATRIX Java API test classes extend the **ApiTest** base class and send their requests with REST Assured. The base URI and base path are read from the **apiSettings** section of **testFrameworkSettings.<env>.json**. [**Learn more**](create-simple-get-request/).
 
-### Assertions ###
-BELLATRIX gives you many convenient assertion methods on top of RestSharp with BDD logging and extensibility hooks support. [**Learn more**](assertions/).
+### Request Types ###
+GET, PUT, POST and DELETE requests, with test data from **app().getFaker()**. [**Learn more**](all-request-types/).
 
-### Static Analysis ###
-Set of rules and guidelines for the formatting of source code. [**Learn more**](static-analysis/).
-
-### Load Testing ###
-Time-based load tests or number of times-based, When your code executes the specified number of times between the specified number of processes. [**Learn more**](load-testing/).
-
-### Functional Testing ###
-To measure performance you are able to specify a timeout and if the test is executed over it the test will fail. [**Learn more**](measure-response-times/).
+### Logging ###
+Write your own messages to the BELLATRIX log. [**Learn more**](logging/).
 
 ### API Extensibility ###
 - [**Test workflow hooks**](extensibility-test-workflow-hooks/)
 - [**Custom test workflow plugins**](extensibility-custom-test-workflow-plugins/)
-- [**API client hooks**](extensibility-api-client-hooks/)
-- [**Assertion hooks**](extensibility-assertion-hooks/)

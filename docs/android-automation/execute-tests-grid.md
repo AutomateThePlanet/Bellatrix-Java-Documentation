@@ -5,6 +5,9 @@ excerpt: "Learn to use BELLATRIX to execute Android tests in a grid."
 date:   2018-10-23 06:50:17 +0200
 parent: android-automation
 permalink: /android-automation/execute-tests-grid/
+redirect_from:
+  - /android-automation/execute-tests-crossbrowsertesting/
+  - /android-automation/execute-tests-saucelabs/
 anchors:
   example: Example
   explanations: Explanations

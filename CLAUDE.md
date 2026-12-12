@@ -2,7 +2,8 @@
 
 Jekyll site in `docs/`, published by GitHub Pages (legacy build, branch `main`, folder `/docs`) at
 https://docs.java.bellatrix.solutions. GitHub Pages builds with its own Jekyll 3.x: keep Liquid Jekyll-3 compatible,
-no plugins.
+no plugins except `jekyll-redirect-from` (supported by GitHub Pages): a page that replaces a removed one lists
+the old URL in `redirect_from`. A removed page without a Java page for the same need is left to 404.
 
 ## Commits
 
