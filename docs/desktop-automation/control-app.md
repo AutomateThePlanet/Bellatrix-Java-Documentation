@@ -39,6 +39,7 @@ public class ControlAppTests extends DesktopTest {
 The class has no **@ExecutionApp** annotation, so BELLATRIX starts the app set in the **desktopSettings** section of the **testFrameworkSettings.\<env\>.json** file.
 ```json
 "desktopSettings": {
+    "serviceUrl": "http://127.0.0.1:4722",
     "defaultAppPath": "${user.home}/WPFSampleApp.exe",
     "defaultLifeCycle": "restart every time"
 }
@@ -46,6 +47,10 @@ The class has no **@ExecutionApp** annotation, so BELLATRIX starts the app set i
 
 Explanations
 ------------
+```json
+"serviceUrl": "http://127.0.0.1:4722"
+```
+**serviceUrl** - the address of the Appium server that BELLATRIX connects to. You need Appium 3 with the Windows driver (**appium driver install windows**), started on this address, for example with **appium --port 4722**. The standalone WinAppDriver 1.x does not work with BELLATRIX Java, because BELLATRIX sends the application in the **appium:app** capability. See [System Requirements](../../general-information/system-requirements/).
 ```json
 "defaultAppPath": "${user.home}/WPFSampleApp.exe"
 ```

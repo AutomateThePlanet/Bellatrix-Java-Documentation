@@ -18,7 +18,7 @@ Customize and extend our cross-platform Java framework to perfectly fit your nee
 
 Contains the full source code of BELLATRIX Test Automation Framework and Templates for faster usage
 
-BELLATRIX is not a single thing it contains multiple framework libraries, extensions and tools. The tool is built to be cross-platform, however the desktop module works only under Windows since it automates Windows applications through WinAppDriver.
+BELLATRIX is not a single thing it contains multiple framework libraries, extensions and tools. The tool is built to be cross-platform, however the desktop module works only under Windows since it automates Windows applications through Appium and its Windows driver.
 
 Simple Installation
 ------------------
