@@ -281,6 +281,11 @@
   "Covers Maven dependencies and EditorConfig.",
   "Covers Maven dependencies."
  ],
+ "/api-automation/": [
+  "Covers request types, logging and API extensibility.",
+  "Covers request types and logging.",
+  "Covers request types."
+ ],
  "/product-integrations/": [
   "Covers ReportPortal, AWS services, email testing services and Jira Zephyr integration.",
   "Covers ReportPortal, AWS services and email testing services.",
