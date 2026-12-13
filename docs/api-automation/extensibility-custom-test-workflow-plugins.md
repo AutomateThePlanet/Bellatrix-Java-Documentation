@@ -9,6 +9,8 @@ anchors:
   example: Example
   explanations: Explanations
 ---
+<!-- Hidden until ApiTest requestSpecification bug is fixed -->
+
 Introduction
 ------------
 The test workflow plugins are way to execute your logic before each test. For example, log something in 3rd party system on test failures, creating custom logs and so on. In the example you can find a plugin that integrates a **ManualTestCase** annotation for the automated tests, containing the ID to the corresponding manual test case. The main purpose of the test workflow plugin is to stop the test if the **ManualTestCase** annotation is not set.

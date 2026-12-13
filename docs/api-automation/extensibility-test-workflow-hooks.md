@@ -9,6 +9,8 @@ anchors:
   example: Example
   explanations: Explanations
 ---
+<!-- Hidden until ApiTest requestSpecification bug is fixed -->
+
 Example
 -------
 ```java
