@@ -127,8 +127,8 @@ navigation:
                 title: Execute Tests in BrowserStack
             "execute-tests-selenoid":
                 title: Execute Tests in Docker Containers
-            # "static-analysis":
-            #     title: Static Analysis
+            "static-analysis":
+                title: Static Analysis
             "logging":
                 title: Logging
             "image-recognition":
@@ -204,8 +204,8 @@ navigation:
             #     title: Execute Tests in BrowserStack
             "add-custom-appium-options":
                 title: Add Custom Appium Capabilities
-            # "static-analysis":
-            #     title: Static Analysis
+            "static-analysis":
+                title: Static Analysis
             "logging":
                 title: Logging
             "extensibility-test-workflow-hooks":
@@ -349,6 +349,8 @@ navigation:
                 title: Create Simple GET Request
             "all-request-types":
                 title: All Request Types
+            "static-analysis":
+                title: Static Analysis
             "logging":
                 title: Logging
             "extensibility-test-workflow-hooks":
