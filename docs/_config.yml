@@ -103,34 +103,34 @@ navigation:
                 title: Normal Assertions
             "validate-assertions":
                 title: Validate Assertions
-            # "angular":
-            #     title: Angular Support
+            "angular":
+                title: Angular Support
             "bdd-logging":
                 title: BDD Logging
             "page-objects":
                 title: Page Objects
             "layout-testing":
                 title: Layout Testing
-            # "style-testing":
-            #     title: Style Testing
+            "style-testing":
+                title: Style Testing
             "troubleshooting-full-page-screenshots-on-fail":
                 title: Troubleshooting – Full Page Screenshots on Fail
             "troubleshooting-video-recording":
                 title: Troubleshooting – Video Recording
-            # "capture-http-traffic":
-            #     title: Capture HTTP Traffic
+            "capture-http-traffic":
+                title: Capture HTTP Traffic
             "execute-tests-grid":
                 title: Execute Tests in a Grid
-            # "execute-tests-browserstack":
-            #     title: Execute Tests in BrowserStack
-            # "execute-tests-selenoid":
-            #     title: Execute Tests in Docker Containers
+            "execute-tests-browserstack":
+                title: Execute Tests in BrowserStack
+            "execute-tests-selenoid":
+                title: Execute Tests in Docker Containers
             # "static-analysis":
             #     title: Static Analysis
             "logging":
                 title: Logging
-            # "image-recognition": 
-            #     title: Image Recognition
+            "image-recognition":
+                title: Image Recognition
             "extensibility-test-workflow-hooks":
                 title: Extensibility – Plugin Hooks
             "extensibility-custom-test-workflow-plugins":
@@ -273,8 +273,8 @@ navigation:
                 title: Extensibility – Plugin Hooks
             "extensibility-custom-test-workflow-plugins":
                 title: Extensibility – Plugins
-            # "extensibility-component-action-hooks":
-            #     title: Extensibility – Component Action Hooks
+            "extensibility-element-action-hooks":
+                title: Extensibility – Component Action Hooks
             # "extensibility-common-services-action-hooks":
             #     title: Extensibility – Common Services Action Hooks
             "extensibility-extend-existing-elements-child-elements":
