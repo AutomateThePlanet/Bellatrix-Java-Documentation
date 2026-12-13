@@ -35,23 +35,9 @@ public void commonActionsWithIOSControls() {
 
     Assert.assertEquals(textField.getText(), "1");
 
-    var checkBox = app().create().byIOSNsPredicate(CheckBox.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+    var disabledButton = app().create().byName(Button.class, "DisabledButton");
 
-    checkBox.check();
-
-    Assert.assertTrue(checkBox.isChecked());
-
-    checkBox.uncheck();
-
-    Assert.assertFalse(checkBox.isChecked());
-
-    var radioButton = app().create().byIOSNsPredicate(RadioButton.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-
-    Assert.assertFalse(radioButton.isChecked());
-
-    radioButton.click();
-
-    Assert.assertTrue(radioButton.isChecked());
+    Assert.assertTrue(disabledButton.isDisabled());
 }
 ```
 
@@ -81,24 +67,10 @@ password.setPassword("9");
 ```
 Instead of using the non-meaningful method **sendKeys**, BELLATRIX gives you more readable tests through proper methods names. In this case, we set the text in the password field using the **setPassword** method and **setText** for regular text fields.
 ```java
-var checkBox = app().create().byIOSNsPredicate(CheckBox.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-checkBox.check();
-checkBox.uncheck();
+var disabledButton = app().create().byName(Button.class, "DisabledButton");
+Assert.assertTrue(disabledButton.isDisabled());
 ```
-Checking and unchecking the checkbox with **IOSNsPredicate** = **'type == "XCUIElementTypeSwitch" AND name == "All-day"'**.
-```java
-Assert.assertTrue(checkBox.isChecked());
-```
-Asserting whether the check was successful.
-```java
-var radioButton = app().create().byIOSNsPredicate(RadioButton.class, "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-radioButton.click();
-```
-Select the radio button.
-```java
-Assert.assertTrue(radioButton.isChecked());
-```
-Most iOS controls have methods such as **isChecked()** and **isDisabled()** that let you check their state.
+The test app has a disabled button named 'DisabledButton'. Most iOS controls have methods such as **isChecked()** and **isDisabled()** that let you check their state.
 
 Full List of All Supported iOS Controls
 ---------------------------------------

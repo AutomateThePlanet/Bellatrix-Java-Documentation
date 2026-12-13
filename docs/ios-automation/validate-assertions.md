@@ -30,19 +30,9 @@ public void commonAssertionsIOSControls() {
 
     textField.validateTextIs("1");
 
-    var checkBox = app().create().byIOSNsPredicate(CheckBox.class,
-            "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+    var disabledButton = app().create().byName(Button.class, "DisabledButton");
 
-    checkBox.check();
-
-    checkBox.validateIsChecked();
-
-    var radioButton = app().create().byIOSNsPredicate(RadioButton.class,
-            "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-
-    radioButton.click();
-
-    radioButton.validateIsChecked();
+    disabledButton.validateIsDisabled();
 }
 ```
 
@@ -61,13 +51,12 @@ You can guess what happened, but you do not have information which element faile
 The Button (name = ComputeSumButton) should be 'disabled' but was. The test failed
 ```
 ```java
-var checkBox = app().create().byIOSNsPredicate(CheckBox.class,
-        "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-checkBox.validateIsChecked();
+var disabledButton = app().create().byName(Button.class, "DisabledButton");
+disabledButton.validateIsDisabled();
 ```
-Here we assert that the checkbox is checked. With **Assert.assertTrue(checkBox.isChecked())** on fail the following message is displayed: "*expected [true] but found [false]*". Cannot learn much about what happened. Now if we use the **validateIsChecked** method and the assertion does not succeed the following error message is displayed:
+Here we assert that the button named 'DisabledButton' is disabled. With **Assert.assertTrue(disabledButton.isDisabled())** on fail the following message is displayed: "*expected [true] but found [false]*". Cannot learn much about what happened. Now if we use the **validateIsDisabled** method and the assertion does not succeed the following error message is displayed:
 ```text
-The CheckBox (IOSNsPredicate = type == "XCUIElementTypeSwitch" AND name == "All-day") should be 'checked' but wasn't. The test failed
+The Button (name = DisabledButton) should be 'disabled' but wasn't. The test failed
 ```
 ```java
 var textField = app().create().byId(TextField.class, "IntegerA");

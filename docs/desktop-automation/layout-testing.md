@@ -19,7 +19,6 @@ public class LayoutTestingTests extends DesktopTest {
     public void commonActionsWithDesktopControls_Wpf() {
         var button = app().create().byName(Button.class, "E Button");
         var calendar = app().create().byAutomationId(DesktopComponent.class, "calendar");
-        var calendarDay = calendar.createByClass(Button.class, "CalendarDayButton");
         var radioButton = app().create().byName(RadioButton.class, "RadioButton");
         var selectedRadioButton = app().create().byName(RadioButton.class, "SelectedRadioButton");
 
@@ -39,8 +38,6 @@ public class LayoutTestingTests extends DesktopTest {
         radioButton.alignedVerticallyLeft(selectedRadioButton).validate();
         radioButton.alignedVerticallyCentered(selectedRadioButton).validate();
         radioButton.alignedVerticallyRight(selectedRadioButton).validate();
-
-        calendarDay.inside(calendar).validate();
 
         button.height().lessThan(100).validate();
     }
@@ -85,10 +82,6 @@ radioButton.alignedVerticallyCentered(selectedRadioButton).validate();
 radioButton.alignedVerticallyRight(selectedRadioButton).validate();
 ```
 You can check vertical alignment as well. You can pass as many elements as you like.
-```java
-calendarDay.inside(calendar).validate();
-```
-You can check that some element is inside in another.
 ```java
 button.height().lessThan(100).validate();
 ```

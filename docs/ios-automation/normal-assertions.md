@@ -30,26 +30,12 @@ public void commonAssertionsIOSControls() {
 
     Assert.assertEquals(textField.getText(), "1");
 
-    var checkBox = app().create().byIOSNsPredicate(CheckBox.class,
-            "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
+    var disabledButton = app().create().byName(Button.class, "DisabledButton");
 
-    checkBox.check();
-
-    Assert.assertTrue(checkBox.isChecked());
-
-    checkBox.uncheck();
-
-    Assert.assertFalse(checkBox.isChecked());
-
-    var radioButton = app().create().byIOSNsPredicate(RadioButton.class,
-            "type == \"XCUIElementTypeSwitch\" AND name == \"All-day\"");
-
-    radioButton.click();
-
-    Assert.assertTrue(radioButton.isChecked());
+    Assert.assertTrue(disabledButton.isDisabled());
 
     SoftAssert multipleAssert = new SoftAssert();
-    multipleAssert.assertTrue(radioButton.isChecked());
+    multipleAssert.assertTrue(disabledButton.isDisabled());
     multipleAssert.assertFalse(button.isDisabled());
     multipleAssert.assertAll();
 }
@@ -66,9 +52,9 @@ expected [false] but found [true]
 ```
 You can guess what happened, but you do not have information which element failed and on which screen.
 ```java
-Assert.assertTrue(checkBox.isChecked());
+Assert.assertTrue(disabledButton.isDisabled());
 ```
-Asserts that the checkbox is checked. On fail the following message is displayed:
+Asserts that the button named 'DisabledButton' is disabled. On fail the following message is displayed:
 ```text
 expected [true] but found [false]
 ```
@@ -78,12 +64,8 @@ Assert.assertEquals(textField.getText(), "1");
 ```
 Assert the correct text is set.
 ```java
-Assert.assertTrue(radioButton.isChecked());
-```
-Assert that the radio button is clicked.
-```java
 SoftAssert multipleAssert = new SoftAssert();
-multipleAssert.assertTrue(radioButton.isChecked());
+multipleAssert.assertTrue(disabledButton.isDisabled());
 multipleAssert.assertFalse(button.isDisabled());
 multipleAssert.assertAll();
 ```

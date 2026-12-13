@@ -55,7 +55,7 @@ app().create().byTag(Button.class, "button");
 Searches the element by its tag (control type).
 ### byIdContaining ###
 ```java
-app().create().byIdContaining(Button.class, "myId");
+app().create().byIdContaining(Label.class, "ResultLabel");
 ```
 Searches the element by an ID attribute containing the specified value.
 ### byXPath ###
@@ -109,7 +109,7 @@ app().create().allByTag(Button.class, "button");
 Searches the elements by their tag (control type).
 ### allByIdContaining ###
 ```java
-app().create().allByIdContaining(Button.class, "myId");
+app().create().allByIdContaining(Label.class, "ResultLabel");
 ```
 Searches the elements by an ID attribute containing the specified value.
 ### allByXPath ###
@@ -164,7 +164,7 @@ element.createByTag(Button.class, "button");
 Searches the element by its tag (control type).
 ### createByIdContaining ###
 ```java
-element.createByIdContaining(Button.class, "myId");
+element.createByIdContaining(Label.class, "ResultLabel");
 ```
 Searches the element by an ID attribute containing the specified value.
 ### createByXPath ###
@@ -199,7 +199,7 @@ element.createAllByTag(Button.class, "button");
 Searches the elements by their tag (control type).
 ### createAllByIdContaining ###
 ```java
-element.createAllByIdContaining(Button.class, "myId");
+element.createAllByIdContaining(Label.class, "ResultLabel");
 ```
 Searches the elements by an ID attribute containing the specified value.
 ### createAllByXPath ###
