@@ -9,7 +9,7 @@ permalink: /api-automation/
 ---
 Overview
 --------
-BELLATRIX Java API test classes extend the **ApiTest** base class and send their requests with REST Assured. The base URI and base path are read from the **apiSettings** section of **testFrameworkSettings.<env>.json**. [**Learn more**](create-simple-get-request/).
+BELLATRIX Java API test classes extend the **ApiTest** base class and send their requests with REST Assured. The base URI and base path are read from the **apiSettings** section of **testFrameworkSettings.\<env\>.json**. [**Learn more**](create-simple-get-request/).
 
 ### Request Types ###
 GET, PUT, POST and DELETE requests, with test data from **app().getFaker()**. [**Learn more**](all-request-types/).

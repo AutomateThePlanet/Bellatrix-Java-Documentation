@@ -6,7 +6,7 @@ sitemap: false
 ---
 # BELLATRIX Java Documentation
 
-> Documentation of BELLATRIX for Java. BELLATRIX is an open-source (Apache-2.0), cross-platform test automation framework for web, desktop and mobile (Android and iOS) testing, built and maintained by Automate The Planet Ltd. These docs cover installation, writing and running tests for each platform, extensibility, product integrations and writing tests with an AI coding agent through the BELLATRIX Agent.
+> Documentation of BELLATRIX for Java. BELLATRIX is an open-source (Apache-2.0), cross-platform test automation framework for web, desktop, mobile (Android and iOS) and API testing, built and maintained by Automate The Planet Ltd. These docs cover installation, writing and running tests for each platform, extensibility, product integrations and writing tests with an AI coding agent through the BELLATRIX Agent.
 
 Both TestNG and JUnit are supported. The recommended editor is IntelliJ; install the latest stable JDK.
 {%- comment -%} Page lists below are built from the navigation in _config.yml; titles and notes come from each page's front matter (title, excerpt). {%- endcomment %}

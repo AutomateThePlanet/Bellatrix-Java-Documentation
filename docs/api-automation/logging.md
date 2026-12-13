@@ -9,7 +9,7 @@ anchors:
   example: Example
   explanations: Explanations
 ---
-<!-- Hidden until ApiTest requestSpecification bug is fixed -->
+Requires BELLATRIX Java 4.7.0.0 or later.
 
 Example
 -------
@@ -18,9 +18,7 @@ public class LoggingTests extends ApiTest {
     @Test
     public void getAlbumById() {
         Log.info("Before GET request. CUSTOM MESSAGE ###");
-        var album = RestAssured.given()
-                .baseUri(getBaseUri())
-                .basePath(getBasePath())
+        var album = givenRequest()
                 .get("api/Albums/10")
                 .as(Album.class);
 
@@ -38,4 +36,6 @@ Sometimes is useful to add information to the generated test log. To do it you c
 ```java
 Log.info("Album with ID %d requested.", 10);
 ```
+**givenRequest()** logs each request (method, URI, headers and body) to the console as well, so your messages appear next to the requests they describe.
+
 Each logged message is also broadcast to the **LOGGED_INFO** (or **LOGGED_ERROR**) and **LOGGED_ENTRY** event listeners of the **Log** class, so a plugin can forward the messages to another system.

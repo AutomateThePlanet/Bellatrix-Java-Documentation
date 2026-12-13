@@ -340,23 +340,19 @@ navigation:
                 title: Extensibility – Add New Component Wait Methods
             "folder-and-file-structure":
                 title: Folder and File Structure
-    # "api-automation":
-    #     title: API
-    #     submenu:
-    #         "create-simple-get-request":
-    #             title: Create Simple Get Request
-    #         "all-request-types":
-    #             title: All Request Types
-    #         "static-analysis":
-    #             title: Static Analysis
-    #         "logging":
-    #             title: Logging
-    #         "extensibility-test-workflow-hooks":
-    #             title: Extensibility- Plugin Hooks
-    #         "extensibility-custom-test-workflow-plugins":
-    #             title: Extensibility- Plugins
-    #         "folder-and-file-structure":
-    #             title: Folder and File Structure    
+    "api-automation":
+        title: API
+        submenu:
+            "create-simple-get-request":
+                title: Create Simple GET Request
+            "all-request-types":
+                title: All Request Types
+            "logging":
+                title: Logging
+            "extensibility-test-workflow-hooks":
+                title: Extensibility – Plugin Hooks
+            "extensibility-custom-test-workflow-plugins":
+                title: Extensibility – Plugins
     "product-integrations":
         title: Product Integrations
         submenu:

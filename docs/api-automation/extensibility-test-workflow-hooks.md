@@ -1,6 +1,6 @@
 ---
 layout: default
-title:  "Extensibility- Plugin Hooks"
+title:  "Extensibility – Plugin Hooks"
 excerpt: "Learn how to extend the BELLATRIX plugins using hooks."
 date:   2018-06-23 06:50:17 +0200
 parent: api-automation
@@ -9,7 +9,7 @@ anchors:
   example: Example
   explanations: Explanations
 ---
-<!-- Hidden until ApiTest requestSpecification bug is fixed -->
+Requires BELLATRIX Java 4.7.0.0 or later.
 
 Example
 -------
@@ -20,15 +20,15 @@ public class TestWorkflowHooksTests extends ApiTest {
 
     @Override
     protected void beforeAll() throws Exception {
-        var album = request().get("api/Albums/11").as(Album.class);
+        var album = beforeAllRequest().get("api/Albums/11").as(Album.class);
 
         album.setTitle("Unique Title");
 
-        putResponse = request().contentType(ContentType.JSON)
+        putResponse = beforeAllRequest()
                 .body(album)
                 .put("api/Albums/11");
 
-        updatedAlbum = request().get("api/Albums/11").as(Album.class);
+        updatedAlbum = beforeAllRequest().get("api/Albums/11").as(Album.class);
     }
 
     @Override
@@ -68,10 +68,19 @@ public class TestWorkflowHooksTests extends ApiTest {
         Assert.assertEquals(putResponse.statusCode(), 200);
     }
 
-    private RequestSpecification request() {
+    @Test
+    public void albumReturned_When_GetUpdatedAlbum() {
+        var album = givenRequest().get("api/Albums/11").as(Album.class);
+
+        Assert.assertEquals(album.getTitle(), "Unique Title");
+    }
+
+    // givenRequest() is not ready in beforeAll: ApiTest builds its specification in beforeEach.
+    private RequestSpecification beforeAllRequest() {
         return RestAssured.given()
                 .baseUri(getBaseUri())
-                .basePath(getBasePath());
+                .basePath(getBasePath())
+                .contentType(ContentType.JSON);
     }
 }
 ```
@@ -94,7 +103,7 @@ In case there is an exception thrown in one of the above phases **beforeClassFai
 The following methods are called once for each test in the class:
 
 5. All plugins **preBeforeTest** logic executes.
-6. Current class **beforeEach** method executes. **ApiTest** uses it to prepare the REST Assured configuration, so call **super.beforeEach()** when you override it. You can add some logic that is executed for each test instead of copy pasting it for each test.
+6. Current class **beforeEach** method executes. **ApiTest** uses it to build the request specification behind **givenRequest()**, so call **super.beforeEach()** when you override it. You can add some logic that is executed for each test instead of copy pasting it for each test.
 7. All plugins **postBeforeTest** logic executes.
 
 In case there is an exception thrown in one of the above phases **beforeTestFailed** logic of all plugins is run.
@@ -116,18 +125,27 @@ In case there is an exception thrown in one of the above phases **afterClassFail
 ```java
 @Override
 protected void beforeAll() throws Exception {
-    var album = request().get("api/Albums/11").as(Album.class);
+    var album = beforeAllRequest().get("api/Albums/11").as(Album.class);
 
     album.setTitle("Unique Title");
 
-    putResponse = request().contentType(ContentType.JSON)
+    putResponse = beforeAllRequest()
             .body(album)
             .put("api/Albums/11");
 
-    updatedAlbum = request().get("api/Albums/11").as(Album.class);
+    updatedAlbum = beforeAllRequest().get("api/Albums/11").as(Album.class);
 }
 ```
 This is one of the ways you can use **beforeAll**. You can create all necessary data for the tests and execute the actual test logic once, without asserting anything. Then in each separate test execute a single assertion. Following the best testing practices, having a single assertion in a test. If you execute multiple assertions and if one of them fails, the next ones are not executed which may lead to missing some major clue about a bug in your product. Anyhow, BELLATRIX allows you to write your tests the standard way of executing the primary logic in the tests or reuse some of it through the usage of **beforeEach** and **afterEach** methods.
+```java
+private RequestSpecification beforeAllRequest() {
+    return RestAssured.given()
+            .baseUri(getBaseUri())
+            .basePath(getBasePath())
+            .contentType(ContentType.JSON);
+}
+```
+In the tests use **givenRequest()**, as in **albumReturned_When_GetUpdatedAlbum**. It is not available in **beforeAll** yet, because **ApiTest** builds the request specification behind it in **beforeEach**, which runs after **beforeAll**. For the requests in **beforeAll**, build the request yourself from **getBaseUri()** and **getBasePath()**, which return the values of the **apiSettings** section.
 ```java
 @Override
 protected void beforeEach() {

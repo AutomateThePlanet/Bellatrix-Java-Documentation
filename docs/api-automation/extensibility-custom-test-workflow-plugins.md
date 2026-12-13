@@ -1,6 +1,6 @@
 ---
 layout: default
-title:  "Extensibility- Plugins"
+title:  "Extensibility – Plugins"
 excerpt: "Learn how to plugin your logic in BELLATRIX test workflow using plugins."
 date:   2018-06-23 06:50:17 +0200
 parent: api-automation
@@ -9,7 +9,7 @@ anchors:
   example: Example
   explanations: Explanations
 ---
-<!-- Hidden until ApiTest requestSpecification bug is fixed -->
+Requires BELLATRIX Java 4.7.0.0 or later.
 
 Introduction
 ------------
