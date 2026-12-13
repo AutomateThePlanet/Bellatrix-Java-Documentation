@@ -32,7 +32,7 @@ The test code is the same as for a local run. Whether the browser starts locally
 
 Configuration
 -------------
-In the **testFrameworkSettings.<env>.json** file, set the **executionType** in the **webSettings** section to **browserstack**.
+In the **testFrameworkSettings.\<env\>.json** file, set the **executionType** in the **webSettings** section to **browserstack**.
 ```json
 "webSettings": {
     "executionType": "browserstack"
@@ -52,19 +52,19 @@ Then add an entry to the **gridSettings** array whose **providerName** matches t
                 "browserVersion": "latest",
                 "resolution": "1280x800",
                 "projectName": "bellatrix",
-                "buildName": "{randomNumber}",
+                "buildName": "bellatrix-web",
                 "debug": "true"
             }
         ]
     }
 ]
 ```
-- **url** is the BrowserStack hub. A **{env_<name>}** placeholder in the URL is replaced with the value of the environment variable **<name>** (written in lower case), so your user name and access key stay out of the file.
+- **url** is the BrowserStack hub. A **{env_\<name\>}** placeholder in the URL is replaced with the value of the environment variable **\<name\>** (written in lower case), so your user name and access key stay out of the file.
 - **optionsName** is the name of the capability that holds the BrowserStack options, **bstack:options**.
 - Every key in **arguments** is added to **bstack:options**. A value that starts with **{env_** is read from an environment variable as well.
-- For every argument whose name contains **build**, BELLATRIX uses the build name from the **buildName** system property (for example **-DbuildName=nightly**) or, when it is not set, the **buildName** property in **application.properties**. If that value is **{randomNumber}**, BELLATRIX generates a unique build name.
+- For every argument whose name contains **build**, as **buildName** above, BELLATRIX uses the build name from the **buildName** system property (for example **-DbuildName=nightly**) or, when it is not set, the **buildName** property in **src/main/resources/application.properties**. If that value is **{randomNumber}**, BELLATRIX generates a unique build name. When neither is set, BELLATRIX sends the value from the arguments as it is, here **bellatrix-web**.
 
-The **buildName** setting is required when the arguments contain a build key, as **buildName** above does: set it in **src/main/resources/application.properties** or pass **-DbuildName**, otherwise reading the build name throws a **NullPointerException**, the browser does not start and the tests fail.
+The **buildName** argument is optional. Without it, BELLATRIX sends no build name to BrowserStack. To get a unique build name for every run, add it to the arguments and set the property in **application.properties**:
 ```properties
 buildName={randomNumber}
 ```
