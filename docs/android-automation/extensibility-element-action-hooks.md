@@ -12,38 +12,51 @@ anchors:
 ---
 Introduction
 ------------
-Another way to extend BELLATRIX is to use the components' hooks. This is how the BDD logging and highlighting are implemented. For each method of the component, there are two hooks – one that is called before the action and one after. For example, the available hooks for the button are:
-- **CLICKING** - an event executed before button click
-- **CLICKED** - an event executed after the button is clicked
+Another way to extend BELLATRIX is to use the components' hooks. This is how the BDD logging is implemented. For each method of the component, there are two hooks – one that is called before the action and one after. For example, the available hooks for the button are:
+- **Button.CLICKING** - an event executed before button click
+- **Button.CLICKED** - an event executed after the button is clicked
+- **AndroidComponent.HOVERING** - an event executed before a component is hovered
+- **AndroidComponent.HOVERED** - an event executed after a component is hovered
 
-You need to implement the event handlers for these events and add listeners them.
-In the example, **Logger** is called for each button event printing to the console the coordinates of the button. You can call external logging provider, making screenshots before or after each action, the possibilities are limitless.
+The hover hooks are defined in the **AndroidComponent** base class, so they fire for every Android component, not only for buttons.
+
+The hooks are static **EventListener** fields. You need to implement the handlers for these events and add them as listeners. BELLATRIX gives you a shortcut: you can create a class that extends **Listener** and subscribe your handlers in its **addListener** method. In the example, **Log.info** is called for each button event printing to the console the coordinates of the button. You can call external logging provider, making screenshots before or after each action, the possibilities are limitless.
 
 Example
 -------
 ```java
-public class LoggingButtonEvents {
-    public static void addEventListeners() {
-        Button.CLICKING.addListener(arg -> Logger.logInformation(
-                "before clicking button; coordinates: x=%d y=%d",
-                arg.getComponent().getWrappedElement().getLocation().getX(),
-                arg.getComponent().getWrappedElement().getLocation().getY()
-        ));
+public class DebugLoggingButtonEventHandlers extends Listener {
+    public static final Consumer<ComponentActionEventArgs> CLICKING_HANDLER = arg -> Log.info(
+            "before clicking button; coordinates: x=%d y=%d",
+            arg.getComponent().getWrappedElement().getLocation().getX(),
+            arg.getComponent().getWrappedElement().getLocation().getY());
 
-        Button.CLICKED.addListener(arg -> Logger.logInformation(
-                "after button clicked; coordinates: x=%d y=%d",
-                arg.getComponent().getWrappedElement().getLocation().getX(),
-                arg.getComponent().getWrappedElement().getLocation().getY()
-        ));
+    public static final Consumer<ComponentActionEventArgs> CLICKED_HANDLER = arg -> Log.info(
+            "after button clicked; coordinates: x=%d y=%d",
+            arg.getComponent().getWrappedElement().getLocation().getX(),
+            arg.getComponent().getWrappedElement().getLocation().getY());
+
+    public static final Consumer<ComponentActionEventArgs> HOVERING_HANDLER = arg -> Log.info(
+            "before hovering %s", arg.getComponent().getComponentName());
+
+    public static final Consumer<ComponentActionEventArgs> HOVERED_HANDLER = arg -> Log.info(
+            "after %s hovered", arg.getComponent().getComponentName());
+
+    @Override
+    public void addListener() {
+        Button.CLICKING.addListener(CLICKING_HANDLER);
+        Button.CLICKED.addListener(CLICKED_HANDLER);
+        AndroidComponent.HOVERING.addListener(HOVERING_HANDLER);
+        AndroidComponent.HOVERED.addListener(HOVERED_HANDLER);
     }
 }
 ```
 ```java
-public class ElementActionHooksTests extends AndroidTest {
+public class ComponentActionHooksTests extends AndroidTest {
     @Override
-    public void configure() {
+    protected void configure() {
         super.configure();
-        LoggingButtonEvents.addEventListeners();
+        addListener(DebugLoggingButtonEventHandlers.class);
     }
 
     @Test
@@ -59,16 +72,17 @@ Explanations
 ------------
 ```java
 @Override
-public void configure() {
+protected void configure() {
     super.configure();
-    LoggingButtonEvents.addEventListeners();
+    addListener(DebugLoggingButtonEventHandlers.class);
 }
 ```
-Once you have created the class, you need to tell BELLATRIX to use it. To do so call the **addEventListeners** method that you created in the **configure** phase.
+Once you have created the **Listener** class, you need to tell BELLATRIX to use it. To do so call the **addListener** method in the **configure** method of your test class. Always call **super.configure()** first, it registers the default Android plugins and the BDD logging listener.
 
-<!-- ```csharp
-App.RemoveElementEventHandler<DebugLoggingButtonEventHandlers>();
+**Note**: *Usually, we register listeners in the **configure** method of a base class for the whole project that extends **AndroidTest**, so you don't repeat it in every test class.*
+
+```java
+Button.CLICKING.removeListener(DebugLoggingButtonEventHandlers.CLICKING_HANDLER);
+Button.CLICKED.removeListener(DebugLoggingButtonEventHandlers.CLICKED_HANDLER);
 ```
-If you need to remove it during the run you can use the method bellow.
-
-Each BELLATRIX Ensure method gives you a hook too. To implement them you can derive the **EnsureExtensionsEventHandlers** base class and override the event handler methods you need. For example for the method **EnsureIsChecked**, **EnsuredIsCheckedEvent** event is called after the check is done. -->
+If you need to remove a handler during the run, pass the same handler instance to the **removeListener** method of the event. This is why the handlers in the example are kept in static fields.

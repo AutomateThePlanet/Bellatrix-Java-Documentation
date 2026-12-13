@@ -261,7 +261,7 @@ public class User {
     @TableHeader(name = "Web Site")
     private String website;
 
-    // getters and setters
+    // constructor, getters and setters
 }
 ```
 In order **getItems** to be able to work you need to map the properties to headers through the **TableHeader** attribute this is how we handle differences between the property name, spaces in the headers and such.
@@ -289,7 +289,7 @@ public class GridTests extends WebTest {
     public void testInit() {
         app().navigate().toLocalPage("testpages/grid/grid.html");
 
-        List<Employee> expectedItems = new ArrayList<>();
+        expectedItems = new ArrayList<>();
         expectedItems.add(new Employee("0", "John", "Doe", "john.doe@gmail.com", "jdoe@corp.com"));
         expectedItems.add(new Employee("1", "Mary", "Moe", "mary@hotmail.com", ""));
         expectedItems.add(new Employee("2", "July", "Dooley", "", "july@mscorp.com"));
@@ -325,7 +325,7 @@ public class GridTests extends WebTest {
         Assertions.assertEquals(3, grid().getRows().size());
         grid().forEachRow(row -> row.createByXPath(Button.class, ".//input[@type='button']").validateIsVisible());
         var secondRow = grid().getRow(1);
-        Assertions.assertEquals(1, secondRow.getCells(TableCell.class, cell -> Objects.equals(cell.getText(), "Mary")).size();
+        Assertions.assertEquals(1, secondRow.getCells(TableCell.class, cell -> Objects.equals(cell.getText(), "Mary")).size());
         var firstRow = grid().getRow(0);
         firstRow = grid().getRows(TableCell.class, cell -> cell.getText().contains("J")).stream().findFirst().orElse(null);
         firstRow = grid().getFirstOrDefaultRow(TableCell.class, cell -> cell.getText().contains("J"));
@@ -436,7 +436,7 @@ firstCell.as(TextInput.class).validateValueIs("0");
 ```
 You can get the cell converted to a specific element and use the element's specific API.
 ```java
-ssertions.assertEquals("0", firstCell.as(TextInput.class).getValue());
+Assertions.assertEquals("0", firstCell.as(TextInput.class).getValue());
 ```
 You can get the cell converted to the element specified.
 ### Rows' Related Methods ###
@@ -536,7 +536,7 @@ public class Employee {
     @TableHeader(name = "Email Personal")
     private String personalEmail;
 
-    // getters and setters
+    // constructor, getters and setters
 }
 ```
 In order **getItems** to be able to work you need to map the properties to headers through the **TableHeader** attribute this is how we handle differences between the property name, spaces in the headers and such.

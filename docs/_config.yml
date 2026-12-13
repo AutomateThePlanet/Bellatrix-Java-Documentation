@@ -211,7 +211,7 @@ navigation:
             "extensibility-custom-test-workflow-plugins":
                 title: Extensibility – Plugins
             "extensibility-component-action-hooks":
-            #     title: Extensibility – Component Action Hooks
+                title: Extensibility – Component Action Hooks
             # "extensibility-common-services-action-hooks":
             #     title: Extensibility – Common Services Action Hooks
             "extensibility-extend-existing-components":
