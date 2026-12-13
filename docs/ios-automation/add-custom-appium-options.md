@@ -9,7 +9,8 @@ anchors:
   example: Example
   explanations: Explanations
 ---
-<!-- Hidden until DriverService options bug is fixed (DriverService.java:53 vs :129) -->
+Requires BELLATRIX Java 4.6.0.0 or later.
+
 Example
 -------
 ```java

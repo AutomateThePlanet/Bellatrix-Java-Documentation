@@ -263,8 +263,8 @@ navigation:
                 title: Troubleshooting – Video Recording
             # "custom-code":
             #     title: Custom
-            # "add-custom-appium-options":                  # hidden until the DriverService options bug is fixed
-            #     title: Add Custom Appium Capabilities
+            "add-custom-appium-options":
+                title: Add Custom Appium Capabilities
             # "static-analysis":
             #     title: Static Analysis
             "logging":
@@ -316,8 +316,8 @@ navigation:
                 title: Troubleshooting – Screenshots on Fail
             "troubleshooting-video-recording":
                 title: Troubleshooting – Video Recording
-            # "add-custom-webdriver-capabilities":          # hidden until the DriverService options bug is fixed
-            #     title: Add Custom WebDriver Capabilities
+            "add-custom-webdriver-capabilities":
+                title: Add Custom WebDriver Capabilities
             "static-analysis":
                 title: Static Analysis
             "logging":
