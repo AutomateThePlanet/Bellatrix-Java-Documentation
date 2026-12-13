@@ -11,10 +11,6 @@ Overview
 --------
 The quality assurance practices such as automated tests usually do not consist only of tools for writing or executing tests. There are multiple tools and systems involved from CI to analyzation of test results. Let’s take a look at how BELLATRIX integrates with such systems.
 
-### ReportPortal ###
-ReportPortal is a service, that provides increased capabilities to speed up results analysis and reporting through the use of built-in analytic features. ReportPortal is a great addition to the Continuous Integration and Continuous Testing process.
-[**Learn more**](reportportal-test-results/)
-
 ### AWS Services ###
 We offer many integrations with Amazon cloud such as Secrets Manager, S3 Cloud Storage and Rekognition for validating PDFs.
 [**Learn more**](aws-s3/)

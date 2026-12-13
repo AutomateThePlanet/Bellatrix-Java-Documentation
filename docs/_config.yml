@@ -358,8 +358,6 @@ navigation:
     "product-integrations":
         title: Product Integrations
         submenu:
-            "reportportal-test-results":
-                title: Test Results ReportPortal
             "aws-rekognition":
                 title: AWS Rekognition
             "aws-rekognition":
