@@ -117,6 +117,8 @@ navigation:
                 title: Troubleshooting – Full Page Screenshots on Fail
             "troubleshooting-video-recording":
                 title: Troubleshooting – Video Recording
+            "add-custom-webdriver-capabilities-options":
+                title: Add Custom WebDriver Capabilities and Options
             "capture-http-traffic":
                 title: Capture HTTP Traffic
             "execute-tests-grid":
