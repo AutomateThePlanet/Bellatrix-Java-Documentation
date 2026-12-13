@@ -107,6 +107,10 @@
   "Covers setup and configuration.",
   "Covers setup."
  ],
+ "/web-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
  "/web-automation/image-recognition/": [
   "Covers configuration."
  ],
@@ -175,6 +179,10 @@
  "/android-automation/execute-tests-grid/": [
   "Covers configuration."
  ],
+ "/android-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
  "/android-automation/extensibility-custom-test-workflow-plugins/": [
   "Covers screenshot and video generation plugins."
  ],
@@ -219,6 +227,10 @@
  ],
  "/ios-automation/troubleshooting-video-recording/": [
   "Covers configuration."
+ ],
+ "/ios-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
  ],
  "/ios-automation/extensibility-custom-test-workflow-plugins/": [
   "Covers screenshot and video generation plug-ins."
@@ -286,16 +298,15 @@
   "Covers request types and logging.",
   "Covers request types."
  ],
- "/product-integrations/": [
-  "Covers ReportPortal, AWS services, email testing services and Jira Zephyr integration.",
-  "Covers ReportPortal, AWS services and email testing services.",
-  "Covers ReportPortal and AWS services.",
-  "Covers ReportPortal."
+ "/api-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
  ],
- "/product-integrations/reportportal-test-results/": [
-  "Covers what ReportPortal is, installation and configuration.",
-  "Covers what ReportPortal is and installation.",
-  "Covers what ReportPortal is."
+ "/product-integrations/": [
+  "Covers AWS services, email testing services, Jira Zephyr Integration and Twilio Integration.",
+  "Covers AWS services, email testing services and Jira Zephyr Integration.",
+  "Covers AWS services and email testing services.",
+  "Covers AWS services."
  ],
  "/product-integrations/aws-rekognition/": [
   "Covers what AWS Rekognition is."
