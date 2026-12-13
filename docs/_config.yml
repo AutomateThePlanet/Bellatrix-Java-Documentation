@@ -139,8 +139,6 @@ navigation:
                 title: Extensibility – Plugins
             "extensibility-component-action-hooks":
                 title: Extensibility – Component Action Hooks
-            # "extensibility-common-services-action-hooks":
-            #     title: Extensibility – Common Services Action Hooks
             "extensibility-extend-existing-components":
                 title: Extensibility – Extend Components
             "extensibility-extend-common-services":
@@ -214,8 +212,6 @@ navigation:
                 title: Extensibility – Plugins
             "extensibility-component-action-hooks":
                 title: Extensibility – Component Action Hooks
-            # "extensibility-common-services-action-hooks":
-            #     title: Extensibility – Common Services Action Hooks
             "extensibility-extend-existing-components":
                 title: Extensibility – Extend Components
             "extensibility-extend-common-services":
@@ -277,8 +273,6 @@ navigation:
                 title: Extensibility – Plugins
             "extensibility-element-action-hooks":
                 title: Extensibility – Component Action Hooks
-            # "extensibility-common-services-action-hooks":
-            #     title: Extensibility – Common Services Action Hooks
             "extensibility-extend-existing-elements-child-elements":
                 title: Extensibility – Extend Components
             "extensibility-extend-common-services":
