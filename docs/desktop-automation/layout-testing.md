@@ -14,7 +14,6 @@ anchors:
 Example
 -------
 ```java
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 public class LayoutTestingTests extends DesktopTest {
     @Test
     public void commonActionsWithDesktopControls_Wpf() {
@@ -50,6 +49,7 @@ public class LayoutTestingTests extends DesktopTest {
 
 Explanations
 ------------
+The test class has no **@ExecutionApp** annotation, so BELLATRIX starts the app set in **defaultAppPath** in **testFrameworkSettings.\<env\>.json**, the WPF sample app at `${user.home}/WPFSampleApp.exe` (see [Control App](../control-app/)).
 Layout testing is a module from BELLATRIX that allows you to test the position and the size of the controls of your app. The layout validation methods are available on every desktop component, because **DesktopComponent** extends **LayoutComponentValidationsBuilder** from the **bellatrix.layout** module, which comes with the desktop module. You do not need any additional imports in your tests.
 ```java
 button.above(calendar).validate();

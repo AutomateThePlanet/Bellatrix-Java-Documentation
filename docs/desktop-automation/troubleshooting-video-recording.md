@@ -13,7 +13,6 @@ anchors:
 Example
 -------
 ```java
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 public class VideoRecordingTests extends DesktopTest {
     @Test
     public void messageChanged_When_ButtonHovered_Wpf() {
@@ -29,6 +28,7 @@ public class VideoRecordingTests extends DesktopTest {
 
 Explanations
 ------------
+The test class has no **@ExecutionApp** annotation, so BELLATRIX starts the app set in **defaultAppPath** in **testFrameworkSettings.\<env\>.json**, the WPF sample app at `${user.home}/WPFSampleApp.exe` (see [Control App](../control-app/)).
 If it is turned on the engine will capture video for every test and keep them in case the test failed. The videos are recorded by the **DesktopVideoPlugin**, which the **DesktopTest** base class registers for you.
 
 Configuration

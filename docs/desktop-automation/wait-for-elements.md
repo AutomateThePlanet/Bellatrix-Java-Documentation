@@ -13,7 +13,6 @@ Example
 -------
 ```java
 @Test
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 public void waitForElementToExist_When_ElementIsNotVisibleInitially_Wpf() {
     Button button = app().create().byName(Button.class, "ShowAfterButton").toExist();
 
@@ -23,7 +22,6 @@ public void waitForElementToExist_When_ElementIsNotVisibleInitially_Wpf() {
 }
 
 @Test
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 public void waitForElementToNotExist_When_ElementIsVisibleInitially_Wpf() {
     var button = app().create().byName(Button.class, "DisappearAfterButton");
 

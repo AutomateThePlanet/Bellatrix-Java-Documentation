@@ -12,7 +12,6 @@ anchors:
 Example
 -------
 ```java
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 public class AppServiceTests extends DesktopTest {
     @Test
     public void messageChanged_When_ButtonClicked_Wpf() {
@@ -32,18 +31,22 @@ public class AppServiceTests extends DesktopTest {
 Explanations
 ------------
 With the BELLATRIX desktop library, you can test various Windows applications written in different technologies such as WPF, WinForms or UWP (Universal Windows Platform).
-```java
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+```json
+"desktopSettings": {
+    "defaultAppPath": "${user.home}/WPFSampleApp.exe"
+}
 ```
-For the first two, you need to pass the path to your application's executable in the **appPath** attribute of the **@ExecutionApp** annotation.
-```java
-@ExecutionApp(appPath = "C:\\demo-apps\\WindowsFormsSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
+For the first two, you point BELLATRIX to the application's executable. The test class above has no **@ExecutionApp** annotation, so BELLATRIX starts the app set in **defaultAppPath** in **testFrameworkSettings.\<env\>.json**, here the WPF sample app in your user home folder (see [Control App](../control-app/)).
+```json
+"desktopSettings": {
+    "defaultAppPath": "${user.home}/WindowsFormsSampleApp.exe"
+}
 ```
-Starts WinForms app.
+Starts the WinForms sample app (from the same [BELLATRIX releases](https://github.com/AutomateThePlanet/BELLATRIX/releases/download/1.1/WindowsFormsSampleApp.exe)). BELLATRIX replaces **${user.home}** in this setting. The **appPath** of the **@ExecutionApp** annotation is used as it is written, so there you give the full path to the executable.
 ```java
 @ExecutionApp(appPath = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 ```
-For UWP applications you set the application's user model ID (the package family name followed by **!App**) instead of a path. The example above starts the Windows Calculator.
+For UWP applications you set the application's user model ID (the package family name followed by **!App**) in the **appPath** of the **@ExecutionApp** annotation instead of a path. The example above starts the Windows Calculator.
 ```java
 Log.info(app().appService().getTitle());
 

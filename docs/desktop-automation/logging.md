@@ -12,7 +12,6 @@ anchors:
 Example
 -------
 ```java
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 public class LoggingTests extends DesktopTest {
     @Test
     public void commonActionsWithDesktopControls_Wpf() {
@@ -45,6 +44,7 @@ public class LoggingTests extends DesktopTest {
 
 Explanations
 ------------
+The test class has no **@ExecutionApp** annotation, so BELLATRIX starts the app set in **defaultAppPath** in **testFrameworkSettings.\<env\>.json**, the WPF sample app at `${user.home}/WPFSampleApp.exe` (see [Control App](../control-app/)).
 ```java
 Log.info("$$$ Before checking the transfer checkbox. $$$");
 ```

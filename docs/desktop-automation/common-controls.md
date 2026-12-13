@@ -13,7 +13,6 @@ anchors:
 Example
 -------
 ```java
-@ExecutionApp(appPath = "C:\\demo-apps\\WPFSampleApp.exe", lifecycle = Lifecycle.RESTART_EVERY_TIME)
 public class CommonControlsTests extends DesktopTest {
     @Test
     public void commonActionsWithDesktopControls_Wpf() {
@@ -45,6 +44,7 @@ public class CommonControlsTests extends DesktopTest {
 
 Explanations
 ------------
+The test class has no **@ExecutionApp** annotation, so BELLATRIX starts the app set in **defaultAppPath** in **testFrameworkSettings.\<env\>.json**, the WPF sample app at `${user.home}/WPFSampleApp.exe` (see [Control App](../control-app/)).
 BELLATRIX gives you a dedicated class for each common desktop control. All of them extend **DesktopComponent** and implement the Proxy design pattern, which means that they are not located immediately when they are created, only when you perform the first action on them. Each class exposes only the actions that make sense for the control: you can **check** a **CheckBox**, but you cannot type into a **Button**.
 ```java
 var checkBox = app().create().byName(CheckBox.class, "BellaCheckBox");
