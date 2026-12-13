@@ -46,7 +46,7 @@ public class ToHaveSpecificContentWaitStrategy extends WaitStrategy {
     }
 }
 ```
-The constructor reads the timeout and the sleep interval from the **timeoutSettings** section of the iOS settings in **testFrameworkSettings.<env>.json**. In the **waitUntil** method, find the element and compare its text with the expected content. The internal **waitUntil** will wait until the condition is true in the specified time.
+The constructor reads the timeout and the sleep interval from the **timeoutSettings** section of the iOS settings in **testFrameworkSettings.\<env\>.json**. In the **waitUntil** method, find the element and compare its text with the expected content. The internal **waitUntil** will wait until the condition is true in the specified time.
 
 After **ToHaveSpecificContentWaitStrategy** is created, pass an instance of it to the component's **ensureState** method.
 

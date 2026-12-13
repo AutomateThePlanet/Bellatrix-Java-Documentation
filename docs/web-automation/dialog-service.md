@@ -87,7 +87,7 @@ Available methods in this **DialogService** are:
 ```java
 Dialog dialog = app().dialogs().runAdnWaitForDialog(() -> clearButton.click(), 1000);
 ```
-Adds an Supplier<Dialog> to the Page which will listen for dialogs and eventually get the **Dialog** as soon as it appears, then performs the action you have specified which will trigger the event **OnDialog** and finally returns the **Dialog** object.
+Adds an Supplier\<Dialog\> to the Page which will listen for dialogs and eventually get the **Dialog** as soon as it appears, then performs the action you have specified which will trigger the event **OnDialog** and finally returns the **Dialog** object.
 ```java
 app().dialogs().accept();
 ```

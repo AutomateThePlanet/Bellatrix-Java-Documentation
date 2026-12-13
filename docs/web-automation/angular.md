@@ -38,7 +38,7 @@ BELLATRIX Java has no Angular specific locators (ng-model, ng-binding, ng-repeat
 
 Configuration
 -------------
-If you open the **testFrameworkSettings.<env>.json** file, you will find the property **waitForAngular** in the **webSettings** section. If it is set to **true**, BELLATRIX automatically waits for Angular every time a component is found, before the action on it.
+If you open the **testFrameworkSettings.\<env\>.json** file, you will find the property **waitForAngular** in the **webSettings** section. If it is set to **true**, BELLATRIX automatically waits for Angular every time a component is found, before the action on it.
 ```json
 "webSettings": {
     "waitForAngular": "true",

@@ -63,7 +63,7 @@ The test code is the same as for a local run: whether the browser starts locally
 
 Configuration
 -------------
-In the **testFrameworkSettings.<env>.json** file, set the **executionType** in the **webSettings** section to **selenoid**.
+In the **testFrameworkSettings.\<env\>.json** file, set the **executionType** in the **webSettings** section to **selenoid**.
 ```json
 "webSettings": {
     "executionType": "selenoid"

@@ -89,7 +89,7 @@ Screenshot and Video Generation Plugins
 You can plug in your logic after the screenshots and videos on fail are generated.
 To do a post-screenshot generation action, add a listener to the **SCREENSHOT_GENERATED** event of the **ScreenshotPlugin** class. The event arguments give you the file path through **getScreenshotPath()**.
 To do a post-video generation action, add a listener to the **VIDEO_GENERATED** event of the **VideoPlugin** class. The event arguments give you the file path through **getVideoPath()**.
-A convenient place for the subscription is a class that extends **Listener**, registered with **addListener** in the **configure** method of your test class (or of a common base class that extends **AndroidTest**). Screenshots and videos on fail are turned on with the **screenshotsOnFailEnabled** and **videosOnFailEnabled** keys of the **androidSettings** section in **testFrameworkSettings.<env>.json**.
+A convenient place for the subscription is a class that extends **Listener**, registered with **addListener** in the **configure** method of your test class (or of a common base class that extends **AndroidTest**). Screenshots and videos on fail are turned on with the **screenshotsOnFailEnabled** and **videosOnFailEnabled** keys of the **androidSettings** section in **testFrameworkSettings.\<env\>.json**.
 ```java
 public class FailureArtifactsListener extends Listener {
     private static final Consumer<ScreenshotPluginEventArgs> SCREENSHOT_GENERATED_HANDLER = e -> {

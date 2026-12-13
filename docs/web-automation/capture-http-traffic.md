@@ -90,4 +90,4 @@ Configuration
     "shouldCaptureHttpTraffic": "true"
 }
 ```
-To turn the capturing on, open the **testFrameworkSettings.<env>.json** file and set **shouldCaptureHttpTraffic** to **true** in the **webSettings** section. The setting applies to all tests. The proxy is used only when the browser runs locally (**executionType** set to **regular**), not in a grid or a cloud provider.
+To turn the capturing on, open the **testFrameworkSettings.\<env\>.json** file and set **shouldCaptureHttpTraffic** to **true** in the **webSettings** section. The setting applies to all tests. The proxy is used only when the browser runs locally (**executionType** set to **regular**), not in a grid or a cloud provider.

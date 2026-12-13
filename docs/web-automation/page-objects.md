@@ -226,13 +226,13 @@ public void increaseProductQuantity(int productNumber, int newQuantity) {
 }
 ```
 Another method that we can add here is the one for updating the quantity of a product. This is an excellent place to put validations in your code. Here we make sure that the specified number of products that we want to update exists.
-**create().allBy** method returns a List<TComponent> in this case List<TextField>. We can use all the default List methods here – in our case, we use get() and size() methods.
+**create().allBy** method returns a List\<TComponent\> in this case List\<TextField\>. We can use all the default List methods here – in our case, we use get() and size() methods.
 ```java
 for (var quantityBox : map().quantityBoxes()){
     quantityBox.setText(String.valueOf(newQuantity));
 }
 ```
-Since List<E> implements Collection<E> interface, we can use it directly in foreach statements.
+Since List\<E\> implements Collection\<E\> interface, we can use it directly in foreach statements.
 ```java
 public TextField couponCodeTextField() {
     return create().byId(TextField.class, "coupon_code");
@@ -244,7 +244,7 @@ public List<TextField> quantityBoxes() {
     return create().allByClassContaining(TextField.class, "input-text qty text");
 }
 ```
-If you want to find multiple elements, you can use List<TComponent>.
+If you want to find multiple elements, you can use List\<TComponent\>.
 ```java
 public void totalPrice(String expectedPrice) {
     map().totalSpan().validateTextIs(expectedPrice + "€");

@@ -51,7 +51,7 @@ public class ToHaveSpecificContentWaitStrategy extends WaitStrategy {
     }
 }
 ```
-Find the element and check its current text. The protected **waitUntil** method of the base class will wait until the text matches in the specified time. The default constructor reads the timeout and the sleep interval from the **elementToHaveContentTimeout** and **sleepInterval** keys of the **timeoutSettings** section in **testFrameworkSettings.<env>.json**. The second constructor lets you pass them explicitly in seconds.
+Find the element and check its current text. The protected **waitUntil** method of the base class will wait until the text matches in the specified time. The default constructor reads the timeout and the sleep interval from the **elementToHaveContentTimeout** and **sleepInterval** keys of the **timeoutSettings** section in **testFrameworkSettings.\<env\>.json**. The second constructor lets you pass them explicitly in seconds.
 
 The next and final step is to pass the new wait strategy to the component's **ensureState** method. The static **of** factory method makes the call shorter. BELLATRIX applies all wait strategies added this way the next time the component looks up its native element.
 

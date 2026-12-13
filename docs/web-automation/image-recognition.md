@@ -138,4 +138,4 @@ Configuration
     "defaultMatchThreshold": "0.9"
 }
 ```
-The **openCvServiceSettings** section of the **testFrameworkSettings.<env>.json** file sets the match threshold for all image locators. **defaultMatchThreshold** is the minimum similarity (from 0 to 1) for an image to count as found; when no match reaches it, the action fails. Without this section, the threshold is 0.8.
+The **openCvServiceSettings** section of the **testFrameworkSettings.\<env\>.json** file sets the match threshold for all image locators. **defaultMatchThreshold** is the minimum similarity (from 0 to 1) for an image to count as found; when no match reaches it, the action fails. Without this section, the threshold is 0.8.
