@@ -61,13 +61,16 @@
   "Covers Playwright."
  ],
  "/web-automation/simple-components/": [
-  "Covers full List of all supported web components."
+  "Covers full list of all supported web components."
  ],
  "/web-automation/complex-components/": [
   "Covers tables, general methods, cells’ related methods and rows’ related methods.",
   "Covers tables, general methods and cells’ related methods.",
   "Covers tables and general methods.",
   "Covers tables."
+ ],
+ "/web-automation/angular/": [
+  "Covers configuration."
  ],
  "/web-automation/page-objects/": [
   "Covers non-page-object test example, how to create BELLATRIX page object, page object example and page methods file.",
@@ -81,14 +84,30 @@
   "Covers BDD logging and all available layout validation methods.",
   "Covers BDD logging."
  ],
+ "/web-automation/style-testing/": [
+  "Covers advanced usages."
+ ],
  "/web-automation/troubleshooting-full-page-screenshots-on-fail/": [
   "Covers configuration."
  ],
  "/web-automation/troubleshooting-video-recording/": [
   "Covers configuration."
  ],
+ "/web-automation/capture-http-traffic/": [
+  "Covers configuration."
+ ],
  "/web-automation/execute-tests-grid/": [
   "Covers configuration and Playwright.",
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-browserstack/": [
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-selenoid/": [
+  "Covers setup and configuration.",
+  "Covers setup."
+ ],
+ "/web-automation/image-recognition/": [
   "Covers configuration."
  ],
  "/web-automation/extensibility-custom-test-workflow-plugins/": [
@@ -133,7 +152,7 @@
   "Covers all available toBe methods."
  ],
  "/android-automation/android-components/": [
-  "Covers full List of all supported Android controls."
+  "Covers full list of all supported Android controls."
  ],
  "/android-automation/page-objects/": [
   "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
@@ -181,7 +200,7 @@
   "Covers all available toBe methods."
  ],
  "/ios-automation/common-controls/": [
-  "Covers full List of all supported iOS controls."
+  "Covers full list of all supported iOS controls."
  ],
  "/ios-automation/page-objects/": [
   "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
@@ -229,7 +248,7 @@
   "Covers all available ToBe methods."
  ],
  "/desktop-automation/common-controls/": [
-  "Covers List of all desktop components."
+  "Covers list of all desktop components."
  ],
  "/desktop-automation/page-objects/": [
   "Covers non-page-object test example, how to create BELLATRIX page object, page object example and page methods file.",
@@ -263,15 +282,10 @@
   "Covers Maven dependencies."
  ],
  "/product-integrations/": [
-  "Covers Allure, ReportPortal, AWS services and email testing services.",
-  "Covers Allure, ReportPortal and AWS services.",
-  "Covers Allure and ReportPortal.",
-  "Covers Allure."
- ],
- "/product-integrations/allure-test-results/": [
-  "Covers what Allure is, installation and configuration.",
-  "Covers what Allure is and installation.",
-  "Covers what Allure is."
+  "Covers ReportPortal, AWS services, email testing services and Jira Zephyr integration.",
+  "Covers ReportPortal, AWS services and email testing services.",
+  "Covers ReportPortal and AWS services.",
+  "Covers ReportPortal."
  ],
  "/product-integrations/reportportal-test-results/": [
   "Covers what ReportPortal is, installation and configuration.",
