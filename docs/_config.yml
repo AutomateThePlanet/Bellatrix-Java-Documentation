@@ -360,8 +360,6 @@ navigation:
     "product-integrations":
         title: Product Integrations
         submenu:
-            "allure-test-results":
-                title: Test Results Allure
             "reportportal-test-results":
                 title: Test Results ReportPortal
             "aws-rekognition":
