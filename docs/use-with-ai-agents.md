@@ -20,12 +20,12 @@ The full guide is at [bellatrix.solutions/agent](https://bellatrix.solutions/age
 
 Install the CLI
 ---------------
-Once per machine. The CLI is a .NET tool, so you need the .NET SDK 8 or later even for Java projects. It is the [Bellatrix.Cli](https://www.nuget.org/packages/Bellatrix.Cli) package on NuGet:
+Once per machine. The CLI is a .NET tool, so you need the .NET SDK 10 or later even for Java projects. It is the [Bellatrix.Cli](https://www.nuget.org/packages/Bellatrix.Cli) package on NuGet:
 ```bash
 dotnet tool install -g Bellatrix.Cli
 bellatrix --version
 ```
-The last command prints the version, for example `{"version":"3.2.0"}`. Details, drivers and updates: [Install and update](https://bellatrix.solutions/agent/install/).
+The last command prints the version, for example `{"version":"3.3.0"}`. Details, drivers and updates: [Install and update](https://bellatrix.solutions/agent/install/).
 
 Set Up Your Agent
 -----------------
